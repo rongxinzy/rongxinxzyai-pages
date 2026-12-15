@@ -1,38 +1,11 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { SiteLocale } from "../shared/site-types";
-import type { EditorialCopy, PetStateId } from "./copy";
+import type { EditorialCopy } from "./copy";
 import { Icon } from "./icons";
-import { SectionHead } from "./SectionHead";
 import { cn } from "../lib/utils";
 import "./desktop-pet-gallery.css";
 
 const BLOG_CHARACTERS = "/blog/2026-10-24-desktop-pet-characters/";
-
-const STATE_TONE: Record<
-  PetStateId,
-  { dot: string; text: string; pillBorder: string }
-> = {
-  idle: {
-    dot: "bg-muted/60",
-    text: "text-muted",
-    pillBorder: "border-hairline",
-  },
-  running: {
-    dot: "bg-accent",
-    text: "text-accent",
-    pillBorder: "border-accent/25",
-  },
-  confirm: {
-    dot: "bg-caution",
-    text: "text-caution",
-    pillBorder: "border-caution/30",
-  },
-  done: {
-    dot: "bg-positive",
-    text: "text-positive",
-    pillBorder: "border-positive/30",
-  },
-};
 
 export function DesktopPetGallery({
   copy,
@@ -42,14 +15,10 @@ export function DesktopPetGallery({
   locale: SiteLocale;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeState, setActiveState] = useState<PetStateId>("running");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const pets = copy.petsItems;
   const activePet = pets[activeIndex] ?? pets[0];
-  const stateObj =
-    copy.petsStates.find((s) => s.id === activeState) ?? copy.petsStates[0];
-  const tone = STATE_TONE[stateObj.id];
   const specimenNum = String(activeIndex + 1).padStart(2, "0");
   const totalNum = String(pets.length).padStart(2, "0");
 
@@ -82,251 +51,154 @@ export function DesktopPetGallery({
     <section
       id="companions"
       aria-labelledby="companions-title"
-      className="bg-ground py-28 md:py-44"
+      className="pet-interlude border-b border-hairline bg-ground py-14 md:py-20"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHead
-          id="companions-title"
-          overline={copy.petsOverline}
-          title={copy.petsTitle}
-          lead={copy.petsLead}
-        />
-
-        {/* Open 12-column architectural exhibition spread — zero outer box */}
-        <div className="mt-12 grid items-center gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
-          {/* Left (6 cols): Open Specimen Plinth */}
-          <div
-            role="tabpanel"
-            id={`pet-panel-${activePet.id}`}
-            aria-labelledby={`pet-tab-${activePet.id}`}
-            className="pet-exhibit-stage relative flex min-h-[320px] flex-col items-center justify-between py-4 sm:min-h-[370px] md:min-h-[390px] lg:col-span-6"
-          >
-            {/* Subtle museum spotlight wash on warm gallery paper */}
-            <div
-              className="pet-plinth-halo pointer-events-none absolute inset-0 m-auto h-[300px] w-[300px] rounded-full sm:h-[360px] sm:w-[360px]"
-              aria-hidden="true"
-            />
-
-            {/* Monumental architectural numeral anchored asymmetrically behind the specimen */}
-            <span
-              className="pet-exhibit-numeral tnum pointer-events-none absolute top-4 left-2 select-none font-serif text-[clamp(110px,14vw,180px)] font-normal leading-none tracking-[-0.04em] sm:top-2 sm:left-6 md:left-8"
-              aria-hidden="true"
-            >
-              {specimenNum}
-            </span>
-
-            {/* Fixed-height live state bubble slot prevents layout jump on idle */}
-            <div className="relative z-10 flex h-9 items-center justify-center">
-              {stateObj.bubble ? (
-                <span
-                  className={cn(
-                    "glass-chip inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-micro font-medium tracking-[0.02em] transition-colors",
-                    tone.pillBorder,
-                    tone.text,
-                  )}
-                >
-                  <span
-                    className={cn("size-1.5 rounded-full", tone.dot)}
-                    aria-hidden="true"
-                  />
-                  {stateObj.bubble}
-                </span>
-              ) : null}
-            </div>
-
-            {/* Floating companion specimen + soft elliptical floor shadow */}
-            <div
-              key={activePet.id}
-              className="pet-sprite-enter relative z-10 my-4 flex flex-col items-center"
-            >
-              <div className="pet-sprite-float">
-                <img
-                  src={`/desktop-pets/${activePet.id}.webp`}
-                  alt={
-                    locale === "en"
-                      ? `${activePet.name} (${activePet.species})`
-                      : `${activePet.name}·${activePet.species}`
-                  }
-                  width={320}
-                  height={320}
-                  decoding="async"
-                  className="h-60 w-60 select-none object-contain sm:h-[264px] sm:w-[264px] md:h-[280px] md:w-[280px]"
-                />
-              </div>
-              <div
-                className="pet-stage-shadow pet-shadow-breathe -mt-3 h-4 w-40 rounded-full sm:w-44"
-                aria-hidden="true"
-              />
-            </div>
-
-            {/* Quiet plinth live status caption */}
-            <p
-              className="relative z-10 inline-flex items-center gap-2 font-mono text-micro tracking-[0.04em] text-muted"
-              aria-live="polite"
-            >
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left (4 cols): quiet interlude heading & single-sentence note */}
+          <div className="lg:col-span-4">
+            <p className="flex items-center gap-2.5 font-mono text-micro font-medium uppercase tracking-[0.16em] text-accent">
               <span
-                className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
+                className="h-px w-4 shrink-0 bg-accent/50"
                 aria-hidden="true"
               />
-              <span>{stateObj.traySuffix}</span>
+              <span>{copy.petsOverline}</span>
             </p>
+
+            <h2
+              id="companions-title"
+              className="mt-3 text-xl font-semibold tracking-tight text-ink md:text-2xl"
+            >
+              {copy.petsTitle}
+            </h2>
+
+            <p className="mt-2.5 max-w-[36ch] text-sm leading-[1.7] text-muted">
+              {copy.petsLead}
+            </p>
+
+            <a
+              href={BLOG_CHARACTERS}
+              className="group mt-4 inline-flex items-center gap-1.5 text-caption font-medium text-accent transition-colors hover:text-ink"
+            >
+              <span>{copy.petsBlogLink}</span>
+              <Icon
+                name="arrow-forward"
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+              />
+            </a>
           </div>
 
-          {/* Right (6 cols): Frameless Gallery Wall Plaque */}
-          <div className="flex flex-col justify-between lg:col-span-6 lg:pl-6">
-            <div>
-              <p className="tnum font-mono text-micro uppercase tracking-[0.14em] text-muted">
-                {specimenNum} / {totalNum}
-                <span className="mx-2 text-ink/25" aria-hidden="true">
+          {/* Right (8 cols): airy horizontal 7-pet strip + understated inline caption */}
+          <div className="min-w-0 lg:col-span-8">
+            <div
+              role="tablist"
+              aria-label={copy.petsRosterLabel}
+              className="grid grid-cols-4 gap-y-2 border-b border-hairline sm:grid-cols-7"
+            >
+              {pets.map((pet, index) => {
+                const selected = index === activeIndex;
+                return (
+                  <button
+                    key={pet.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    id={`pet-tab-${pet.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`pet-panel-${pet.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    className={cn(
+                      "pet-tab group relative flex flex-col items-center px-1.5 pt-2 pb-4 text-center transition-colors focus-visible:z-10 sm:px-2",
+                      selected ? "text-ink" : "text-muted hover:text-ink",
+                    )}
+                  >
+                    <span className="relative flex flex-col items-center">
+                      <img
+                        src={`/desktop-pets/${pet.id}.webp`}
+                        alt=""
+                        width={128}
+                        height={128}
+                        loading="lazy"
+                        decoding="async"
+                        className={cn(
+                          "h-14 w-14 select-none object-contain transition-all duration-200 ease-out motion-reduce:transform-none md:h-16 md:w-16",
+                          selected
+                            ? "-translate-y-1 opacity-100"
+                            : "opacity-80 group-hover:-translate-y-1 group-hover:opacity-100",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "pet-strip-shadow -mt-1 h-1.5 w-9 rounded-full transition-opacity duration-200",
+                          selected
+                            ? "opacity-100"
+                            : "opacity-55 group-hover:opacity-90",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </span>
+
+                    <span
+                      className={cn(
+                        "mt-2 text-caption leading-tight transition-colors",
+                        selected ? "font-semibold text-ink" : "font-medium",
+                      )}
+                    >
+                      {pet.name}
+                    </span>
+
+                    <span className="mt-0.5 text-micro leading-snug text-muted">
+                      {pet.species}
+                    </span>
+
+                    <span
+                      data-selected={selected ? "true" : "false"}
+                      className={cn(
+                        "pet-tab-rule pointer-events-none absolute inset-x-2 -bottom-px h-[2px] transition-colors",
+                        selected ? "bg-accent" : "bg-transparent",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              role="tabpanel"
+              id={`pet-panel-${activePet.id}`}
+              aria-labelledby={`pet-tab-${activePet.id}`}
+              aria-live="polite"
+              className="flex items-baseline justify-between gap-4 pt-3.5"
+            >
+              <p
+                key={activePet.id}
+                className="pet-caption-enter text-caption leading-relaxed text-muted"
+              >
+                <span className="font-medium text-ink">{activePet.name}</span>
+                <span className="mx-1.5" aria-hidden="true">
                   ·
                 </span>
-                {activePet.accessory}
-              </p>
-
-              <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h3 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
-                  {activePet.name}
-                </h3>
-                <span className="text-base font-normal tracking-[0.02em] text-muted md:text-lg">
-                  {activePet.species}
+                <span>{activePet.species}</span>
+                <span className="mx-2 text-ink/30" aria-hidden="true">
+                  —
                 </span>
-              </div>
-
-              <p className="mt-6 max-w-[44ch] text-base leading-[1.8] text-muted md:text-[17px]">
-                {activePet.summary}
+                <span>{activePet.summary}</span>
               </p>
-
-              {/* Unboxed horizontal 4-state projection switcher */}
-              <div className="mt-9 border-t border-hairline pt-7">
-                <span className="block font-mono text-micro uppercase tracking-[0.14em] text-muted">
-                  {copy.petsStateLabel}
-                </span>
-                <div
-                  role="group"
-                  aria-label={copy.petsStateLabel}
-                  className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-hairline"
-                >
-                  {copy.petsStates.map((item) => {
-                    const selected = item.id === activeState;
-                    const itemTone = STATE_TONE[item.id];
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setActiveState(item.id)}
-                        className={cn(
-                          "group relative -mb-px inline-flex items-center gap-2 pb-3 text-caption transition-colors",
-                          selected
-                            ? "font-medium text-ink"
-                            : "text-muted hover:text-ink",
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "size-1.5 rounded-full transition-opacity",
-                            itemTone.dot,
-                            selected
-                              ? "opacity-100"
-                              : "opacity-60 group-hover:opacity-100",
-                          )}
-                          aria-hidden="true"
-                        />
-                        {item.label}
-                        <span
-                          className={cn(
-                            "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] transition-colors",
-                            selected
-                              ? "bg-ink"
-                              : "bg-transparent group-hover:bg-ink/20",
-                          )}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-              <p className="text-caption text-muted">{copy.petsAssurance}</p>
-              <a
-                href={BLOG_CHARACTERS}
-                className="group inline-flex items-center gap-1.5 text-caption font-medium text-accent transition-colors hover:text-ink"
+              <span
+                className="tnum hidden shrink-0 font-mono text-micro text-muted sm:inline"
+                aria-hidden="true"
               >
-                {copy.petsBlogLink}
-                <Icon
-                  name="arrow-forward"
-                  size={14}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                />
-              </a>
+                {specimenNum}/{totalNum}
+              </span>
             </div>
           </div>
-        </div>
-
-        {/* Bottom: Curated frameless 7-companion plinth strip */}
-        <div
-          role="tablist"
-          aria-label={copy.petsRosterLabel}
-          className="mt-12 grid grid-cols-4 border-t border-hairline sm:grid-cols-7 md:mt-16"
-        >
-          {pets.map((pet, index) => {
-            const selected = index === activeIndex;
-            return (
-              <button
-                key={pet.id}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                id={`pet-tab-${pet.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`pet-panel-${pet.id}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActiveIndex(index)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={cn(
-                  "group relative flex flex-col items-center gap-2.5 px-2 pt-6 pb-4 text-center transition-colors focus-visible:z-10 sm:px-3",
-                  selected ? "text-ink" : "text-muted hover:text-ink",
-                )}
-              >
-                <span
-                  className={cn(
-                    "pointer-events-none absolute inset-x-3 top-0 h-[2px] -translate-y-px transition-colors",
-                    selected
-                      ? "bg-ink"
-                      : "bg-transparent group-hover:bg-ink/20",
-                  )}
-                  aria-hidden="true"
-                />
-                <img
-                  src={`/desktop-pets/${pet.id}.webp`}
-                  alt=""
-                  width={112}
-                  height={112}
-                  loading="lazy"
-                  decoding="async"
-                  className={cn(
-                    "h-12 w-12 object-contain transition-all duration-300 ease-out motion-reduce:transform-none sm:h-14 sm:w-14",
-                    selected
-                      ? "-translate-y-1.5 opacity-100"
-                      : "opacity-65 group-hover:-translate-y-1.5 group-hover:opacity-100",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "text-caption leading-tight transition-colors",
-                    selected ? "font-semibold text-ink" : "font-normal",
-                  )}
-                >
-                  {pet.name}
-                </span>
-              </button>
-            );
-          })}
         </div>
       </div>
     </section>
