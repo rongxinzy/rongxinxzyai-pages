@@ -1,5 +1,4 @@
 import type { EditorialCopy } from "./copy";
-import { Icon } from "./icons";
 import { SectionHead } from "./SectionHead";
 import { cn } from "../lib/utils";
 
@@ -19,16 +18,8 @@ function StatusMark({ card }: { card: ModelCard }) {
         status.text,
       )}
     >
-      <span className={cn("size-1.5 rounded-full", status.dot)} />
+      <span className={cn("size-1.5 rounded-full", status.dot)} aria-hidden="true" />
       {card.statusText}
-    </span>
-  );
-}
-
-function ModelChip({ children }: { children: string }) {
-  return (
-    <span className="tnum inline-flex items-center rounded-md border border-hairline bg-mist px-2 py-0.5 font-mono text-micro text-ink">
-      {children}
     </span>
   );
 }
@@ -49,86 +40,79 @@ export function Models({ copy }: { copy: EditorialCopy }) {
         lead={copy.modelsLead}
       />
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-12">
-        {/* 主模型：已安装、正在运行，承载显存读数。 */}
-        <article className="flex flex-col rounded-2xl border border-hairline bg-white p-6 md:p-8 lg:col-span-7">
-          <div className="flex items-center justify-between gap-3">
-            <ModelChip>{featured.chip}</ModelChip>
+      <div className="mt-12 grid gap-5 lg:grid-cols-12">
+        {/* Flagship model card: installed & running with understated read-only telemetry strip */}
+        <article className="flex flex-col rounded-2xl border border-hairline bg-ground p-7 md:p-9 lg:col-span-7">
+          <div className="flex items-center justify-between gap-4">
+            <span className="tnum font-mono text-caption font-medium text-ink">
+              {featured.chip}
+            </span>
             <StatusMark card={featured} />
           </div>
-          <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink md:text-2xl">
+
+          <h3 className="mt-5 text-2xl font-semibold tracking-tight text-ink md:text-[26px]">
             {featured.title}
           </h3>
-          <p className="mt-3 max-w-[46ch] text-base leading-7 text-muted lg:mb-8">
+          <p className="mt-3 max-w-[48ch] text-base leading-7 text-muted">
             {featured.desc}
           </p>
 
-          <div className="mt-8 grid gap-6 rounded-xl bg-mist p-5 sm:grid-cols-2 sm:gap-8 lg:mt-auto">
-            <div>
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-caption text-muted">
-                  {copy.monitorLabel}
-                </span>
-                <span className="tnum font-mono text-caption text-ink">
-                  {copy.monitorValue}
-                </span>
-              </div>
-              <div
-                className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"
-                aria-hidden="true"
-              >
+          {/* Understated read-only memory & context summary strip (no nested box) */}
+          <div className="mt-9 border-t border-hairline pt-6 lg:mt-auto lg:pt-7">
+            <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-caption text-muted">
+                    {copy.monitorLabel}
+                  </span>
+                  <span className="tnum font-mono text-caption text-ink">
+                    {copy.monitorValue}
+                  </span>
+                </div>
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
-                  style={{ width: "57%" }}
-                />
+                  className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-ink/10"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                    style={{ width: "57%" }}
+                  />
+                </div>
               </div>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-micro font-medium text-positive">
-                <span className="size-1.5 rounded-full bg-positive" />
-                {copy.monitorState}
-              </span>
-            </div>
-            {/* 上下文长度：只读读数，不画可拖动的滑块。 */}
-            <div>
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-caption text-muted">
-                  {copy.benchTitle}
-                </span>
-                <span className="tnum font-mono text-caption text-ink">
-                  {copy.benchCurrent}
-                </span>
-              </div>
-              <div
-                className="relative mt-3 h-1.5 rounded-full bg-ink/10"
-                aria-hidden="true"
-              >
+
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-caption text-muted">
+                    {copy.benchTitle}
+                  </span>
+                  <span className="tnum font-mono text-caption text-ink">
+                    {copy.benchCurrent}
+                  </span>
+                </div>
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent to-accent-2"
-                  style={{ width: "25%" }}
-                />
+                  className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-ink/10"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                    style={{ width: "25%" }}
+                  />
+                </div>
               </div>
-              <span className="tnum mt-3 block font-mono text-micro text-muted">
-                {copy.benchMax}
-              </span>
             </div>
-            <p className="flex items-start gap-2 border-t border-hairline pt-4 text-caption leading-6 text-muted sm:col-span-2">
-              <Icon
-                name="memory"
-                size={16}
-                className="mt-0.5 shrink-0 text-accent"
-              />
-              <span>
-                <span className="font-medium text-ink">{copy.benchFlag}</span>
-                {" · "}
-                {copy.benchNote}
-              </span>
+
+            <p className="tnum mt-4 font-mono text-micro text-muted">
+              <span className="text-ink">{copy.benchFlag}</span>
+              {" · "}
+              {copy.benchMax}
             </p>
           </div>
 
-          <dl className="grid grid-cols-1 gap-x-6 gap-y-4 pt-6 sm:grid-cols-3">
+          <dl className="mt-7 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-3">
             {featured.specs.map((spec) => (
-              <div key={spec.key} className="border-t border-hairline pt-3">
-                <dt className="text-caption text-muted">{spec.key}</dt>
-                <dd className="tnum mt-1 font-mono text-sm text-ink">
+              <div key={spec.key}>
+                <dt className="text-micro text-muted">{spec.key}</dt>
+                <dd className="tnum mt-1 font-mono text-caption text-ink">
                   {spec.value}
                 </dd>
               </div>
@@ -136,25 +120,30 @@ export function Models({ copy }: { copy: EditorialCopy }) {
           </dl>
         </article>
 
-        <div className="grid gap-4 lg:col-span-5">
+        {/* Companion model cards */}
+        <div className="flex flex-col gap-5 lg:col-span-5">
           {rest.map((card) => (
             <article
               key={card.chip}
-              className="flex flex-col rounded-2xl border border-hairline bg-white p-6"
+              className="flex flex-1 flex-col rounded-2xl border border-hairline bg-ground p-7 md:p-8"
             >
-              <div className="flex items-center justify-between gap-3">
-                <ModelChip>{card.chip}</ModelChip>
+              <div className="flex items-center justify-between gap-4">
+                <span className="tnum font-mono text-caption font-medium text-ink">
+                  {card.chip}
+                </span>
                 <StatusMark card={card} />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-ink">
+
+              <h3 className="mt-4 text-lg font-semibold tracking-tight text-ink">
                 {card.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-2.5 text-sm leading-6 text-muted">
                 {card.desc}
               </p>
-              <dl className="mt-auto grid grid-cols-1 gap-x-5 gap-y-3 pt-5 sm:grid-cols-3">
+
+              <dl className="mt-auto grid grid-cols-1 gap-x-5 gap-y-3 border-t border-hairline pt-5 sm:grid-cols-3">
                 {card.specs.map((spec) => (
-                  <div key={spec.key} className="border-t border-hairline pt-3">
+                  <div key={spec.key}>
                     <dt className="text-micro text-muted">{spec.key}</dt>
                     <dd className="tnum mt-1 font-mono text-caption text-ink">
                       {spec.value}
@@ -167,7 +156,7 @@ export function Models({ copy }: { copy: EditorialCopy }) {
         </div>
       </div>
 
-      <p className="mt-5 max-w-3xl text-micro leading-relaxed text-muted">
+      <p className="mt-6 max-w-3xl text-micro leading-relaxed text-muted">
         {copy.modelsNote}
       </p>
     </section>

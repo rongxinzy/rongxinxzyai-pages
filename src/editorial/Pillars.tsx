@@ -1,8 +1,5 @@
 import type { EditorialCopy } from "./copy";
-import { Icon } from "./icons";
 import { SectionHead } from "./SectionHead";
-
-const PILLAR_FOOT_ICONS = ["shield-check", "key", "rule"] as const;
 
 /* 原则区：左侧标题吸顶，右侧编号长列表。与模型区的卡片网格区分节奏。 */
 export function Pillars({ copy }: { copy: EditorialCopy }) {
@@ -12,7 +9,7 @@ export function Pillars({ copy }: { copy: EditorialCopy }) {
       id="local-models"
       aria-labelledby="pillars-title"
     >
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionHead
             id="pillars-title"
@@ -26,26 +23,25 @@ export function Pillars({ copy }: { copy: EditorialCopy }) {
           {copy.principles.map((principle, index) => (
             <li
               key={principle.title}
-              className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-hairline py-8 sm:grid-cols-[3.5rem_1fr] md:py-10"
+              className="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-hairline py-10 sm:grid-cols-[4.5rem_1fr] md:py-12"
             >
               <span
-                className="tnum pt-1 font-mono text-sm font-medium text-accent"
+                className="tnum font-mono text-xl font-normal leading-tight tracking-tight text-accent sm:text-2xl"
                 aria-hidden="true"
               >
                 0{index + 1}
               </span>
               <div>
-                <h3 className="text-xl font-semibold tracking-tight text-ink">
+                <h3 className="text-xl font-semibold tracking-[-0.015em] text-ink md:text-[22px]">
                   {principle.title}
                 </h3>
-                <p className="mt-3 max-w-[52ch] text-base leading-7 text-muted">
+                <p className="mt-3 max-w-[50ch] text-base leading-7 text-muted">
                   {principle.body}
                 </p>
-                <p className="mt-5 inline-flex items-center gap-2 text-caption font-medium text-ink">
-                  <Icon
-                    name={PILLAR_FOOT_ICONS[index]}
-                    size={16}
-                    className="text-accent"
+                <p className="mt-5 flex items-center gap-2.5 text-caption font-medium text-ink">
+                  <span
+                    className="h-px w-3 shrink-0 bg-accent/70"
+                    aria-hidden="true"
                   />
                   {principle.foot}
                 </p>

@@ -1,7 +1,7 @@
 /* Editorial specimen stage for the seven official desktop companions. */
 
 .pet-stage-surface {
-  --pet-dot-alpha: 0.09;
+  --pet-dot-alpha: 0.06;
   position: relative;
   background-color: var(--color-ground);
   background-image: radial-gradient(
@@ -9,21 +9,21 @@
     rgb(15 23 42 / var(--pet-dot-alpha)) 1px,
     transparent 1px
   );
-  background-size: 20px 20px;
-  background-position: 10px 10px;
+  background-size: 24px 24px;
+  background-position: center;
 }
 
 @media (max-resolution: 1.2dppx) {
   .pet-stage-surface {
-    --pet-dot-alpha: 0.15;
+    --pet-dot-alpha: 0.11;
   }
 }
 
 .pet-stage-shadow {
   background: radial-gradient(
     ellipse at center,
-    rgb(15 23 42 / 0.13) 0%,
-    rgb(15 23 42 / 0.05) 45%,
+    rgb(15 23 42 / 0.11) 0%,
+    rgb(15 23 42 / 0.04) 48%,
     transparent 74%
   );
 }
@@ -41,7 +41,7 @@
 @keyframes pet-stage-enter {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.97);
+    transform: translateY(6px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -54,7 +54,7 @@
 }
 
 .pet-sprite-float {
-  animation: pet-idle-float 4.2s ease-in-out infinite;
+  animation: pet-idle-float 4.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
