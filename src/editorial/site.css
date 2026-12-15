@@ -43,7 +43,6 @@
   --text-micro: var(--fs-micro);
   --text-micro--line-height: 1.5;
   --text-caption: 13px;
-  --text-caption--line-height: 1.6;
 
   --font-sans:
     "Geist Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -52,50 +51,6 @@
     "ZhiYuan Editorial Serif", "Songti SC", "STSongti-SC-Regular",
     "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-
-  --animate-scroll: scroll 40s linear infinite;
-  --animate-aurora: aurora 60s linear infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
-  }
-
-  @keyframes aurora {
-    from {
-      background-position:
-        50% 50%,
-        50% 50%;
-    }
-    to {
-      background-position:
-        350% 50%,
-        350% 50%;
-    }
-  }
-
-  @keyframes shimmer {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
-
-  @keyframes spotlight {
-    0% {
-      opacity: 0;
-      transform: translate(-72%, -62%) scale(0.5);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -40%) scale(1);
-    }
-  }
 }
 
 @layer base {
@@ -170,23 +125,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .animate-scroll {
-    animation-duration: var(--animation-duration, 40s);
-    animation-direction: var(--animation-direction, normal);
-  }
-
   .mask-fade-b {
     mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-  }
-
-  .mask-fade-edges {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 12%,
-      black 88%,
-      transparent
-    );
   }
 
   .glass-chip {
@@ -261,14 +201,6 @@
   -webkit-text-fill-color: transparent;
   animation: hero-obsidian-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   animation-delay: calc(0.75s + var(--token-i, 0) * 0.12s);
-}
-
-/* 第二屏 Showcase：四张产品截图呈手牌叠放，由 GSAP ScrollTrigger
-   沿 380vh 轨道 scrub 驱动（见 Showcase.tsx）。这里只保留姿态基准：
-   扇形旋转绕底部轴心，动画期间常驻合成层。 */
-.deck-card {
-  transform-origin: 50% 130%;
-  will-change: transform, opacity;
 }
 
 /* 开源区光束：光斑沿路径由合成器移动，无逐帧重绘。

@@ -138,11 +138,11 @@ function Milestone({
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink md:text-2xl">{title}</h2>
-          <p className="text-[13px] text-muted">{status}</p>
+          <p className="text-caption text-muted">{status}</p>
         </div>
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-4">
-            <p className="text-[13px] text-muted">{copy.roadmapProgress}</p>
+            <p className="text-caption text-muted">{copy.roadmapProgress}</p>
             <p className="tnum text-sm text-ink">
               {done}
               <span className="text-muted"> / {total}</span>
@@ -185,16 +185,16 @@ function Milestone({
                 rel="noopener noreferrer"
               >
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <time className="tnum text-[13px] text-muted" dateTime={item.date}>
+                  <time className="tnum text-caption text-muted" dateTime={item.date}>
                     {formatDate(item.date, locale)}
                   </time>
                   {item.done ? null : (
-                    <span className="rounded-full border border-hairline px-2 py-0.5 text-[13px] leading-5 text-muted">
+                    <span className="rounded-full border border-hairline px-2 py-0.5 text-caption leading-5 text-muted">
                       {copy.roadmapActive}
                     </span>
                   )}
                   {number ? (
-                    <span className="font-mono text-[13px] text-muted group-hover:text-ink">#{number}</span>
+                    <span className="font-mono text-caption text-muted group-hover:text-ink">#{number}</span>
                   ) : null}
                 </span>
                 <span className="mt-1 block text-sm leading-6 text-ink group-hover:underline md:text-base md:leading-7">

@@ -34,7 +34,7 @@ function Tags({ tags, className }: { tags: string[]; className?: string }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className="rounded-full bg-mist px-2.5 py-1 text-[13px] leading-none text-muted"
+          className="rounded-full bg-mist px-2.5 py-1 text-caption leading-none text-muted"
         >
           {tag}
         </span>
@@ -59,7 +59,7 @@ function BlogIndex() {
           >
             <time
               dateTime={post.date}
-              className="tnum pt-1 font-mono text-[13px] text-muted"
+              className="tnum pt-1 font-mono text-caption text-muted"
             >
               {post.date}
             </time>
@@ -93,7 +93,7 @@ function PostView({ post, index }: { post: BlogEntry; index: number }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <time
           dateTime={post.date}
-          className="tnum font-mono text-[13px] text-muted"
+          className="tnum font-mono text-caption text-muted"
         >
           {post.date}
         </time>
@@ -125,7 +125,7 @@ function PostView({ post, index }: { post: BlogEntry; index: number }) {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {prev ? (
               <a href={blogHref(prev.slug)} className={card}>
-                <span className="text-[13px] text-muted">上一篇</span>
+                <span className="text-caption text-muted">上一篇</span>
                 <span className="text-sm font-medium text-ink group-hover:text-accent">
                   {prev.title}
                 </span>
@@ -135,7 +135,7 @@ function PostView({ post, index }: { post: BlogEntry; index: number }) {
             )}
             {next ? (
               <a href={blogHref(next.slug)} className={cn(card, "sm:text-right")}>
-                <span className="text-[13px] text-muted">下一篇</span>
+                <span className="text-caption text-muted">下一篇</span>
                 <span className="text-sm font-medium text-ink group-hover:text-accent">
                   {next.title}
                 </span>

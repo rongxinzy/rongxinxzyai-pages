@@ -337,7 +337,7 @@ export function Enterprise({
                     <th
                       key={label}
                       scope="col"
-                      className="px-5 py-3.5 text-[13px] font-medium text-muted"
+                      className="px-5 py-3.5 text-caption font-medium text-muted"
                     >
                       {label}
                     </th>
@@ -387,7 +387,7 @@ export function Enterprise({
                   likeran@rongxinzy.com
                   <Icon name="arrow-forward" size={14} />
                 </a>
-                <p className="mt-8 max-w-md text-[13px] leading-6 text-muted">
+                <p className="mt-8 max-w-md text-caption leading-6 text-muted">
                   {copy.scope}
                 </p>
               </div>
@@ -406,7 +406,7 @@ export function Enterprise({
                         loading="lazy"
                         className="h-auto w-full max-w-36"
                       />
-                      <figcaption className="mt-3 text-[13px] text-muted">
+                      <figcaption className="mt-3 text-caption text-muted">
                         {copy.qr[index]}
                       </figcaption>
                     </figure>

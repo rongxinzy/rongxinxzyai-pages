@@ -13,7 +13,7 @@ Mode: Persuade. Visitor: AI 工程师 / 研究者 / 开发者，白天在办公�
 
 THESIS: 云海之上的工作台。首屏是一片实时渲染的天空：WebGL 云层 shader（Aceternity cloud-shader，零依赖原生 WebGL）铺满首屏，白云缓缓漂移，产品主张压在天空之上。用户明确喜欢这片白云并要求复用。滚动离开首屏后落入干净白场，Aceternity 组件语法以浅色翻译呈现；云朵背景在企业页首屏与结尾 CTA 带复现。拒绝的分类默认：深色 glow 落地页（AI 生成站重灾区），也拒绝只有 headline + 卡片行的模板页。
 
-OWN-WORLD: 白色天空世界。首屏天空：云顶 #cfe4fa → 底部纯白 #ffffff，云 #ffffff，墨色文字直接压在天上。首屏以下：纯白 #ffffff 与 #f6f8fb 分区交替，低饱和 indigo→sky 极光洗色只出现在局部（卡片 hover、CTA 带）。发丝线 rgba(12,18,34,0.08)，正文墨色 #0c1222，次级 #5b6478。主色 indigo-600（#4f46e5），辅色 sky-500（#0ea5e9）。玻璃芯片用白底实色兜底（AGENTS.md 渲染密度规范不变）。Geist Variable 承担显示与正文，JetBrains Mono Variable 只用于代码、日志、数据。组件语法：CloudShader（签名元素）、TextGenerateEffect、MovingBorder 按钮、BentoGrid、BackgroundBeams（浅灰光束）、Showcase（真实客户端交互演示）、InfiniteMovingCards、CardSpotlight。
+OWN-WORLD: 白色天空世界。首屏天空：云顶 #cfe4fa → 底部纯白 #ffffff，云 #ffffff，墨色文字直接压在天上。首屏以下：纯白 #ffffff 与 #f8fafc 分区交替。发丝线 rgba(15,23,42,0.08)，正文墨色 #090d16，次级 #525c71。唯一品牌色天顶蓝 #2563eb（小标签、链接、编号、图标、焦点、进度），主按钮用墨色；#38bdf8 只作渐变末端与光束。token 以 DESIGN.md 为准。玻璃芯片用白底实色兜底（AGENTS.md 渲染密度规范不变）。Geist Variable 承担显示与正文，JetBrains Mono Variable 只用于代码、日志、数据。组件语法：CloudShader（签名元素）、TextGenerateEffect、MovingBorder 按钮、BackgroundBeams（带遮罩的品牌色细光束）、Showcase（真实客户端交互演示）。
 
 STORY: 访客在第一屏看到版本号、一句主张、下载动作；滚动后第二屏进入 Helio 式交互演示窗口，直接操作真实客户端界面的对话、模型市场、专家与技能、任务工作台四个场景，并保留原图集示例数据；模型、原则、下载、开源依次展开，页脚收束。变更范围仅限 Showcase，官网其他区块与视觉世界沿用既有设计。
 

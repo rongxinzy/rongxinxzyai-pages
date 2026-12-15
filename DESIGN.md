@@ -41,7 +41,7 @@ CloudShader（`src/effects/CloudShader.tsx`）：零依赖原生 WebGL 云层 sh
 
 ## 组件语法（`src/effects/`）
 
-TextGenerateEffect（首屏大标题逐词浮现）、MovingBorderButton（主 CTA 边框光束）、Showcase（第二屏客户端交互演示）、CardSpotlight（模型/原则卡 hover 光斑）、TracingBeam（企业页交付流程）、BackgroundBeams（OSS/联系区衬底）、InfiniteMovingCards、AuroraBackground、BentoGrid。
+TextGenerateEffect（首屏大标题逐词浮现）、MovingBorderButton（主 CTA 边框光束）、Showcase（第二屏客户端交互演示）、TracingBeam（企业页交付流程）、BackgroundBeams（OSS/联系区衬底）。CardSpotlight、InfiniteMovingCards、AuroraBackground、BentoGrid 已移除，需要时从 git 历史恢复。
 
 ### 客户端交互演示
 
@@ -55,7 +55,7 @@ TextGenerateEffect（首屏大标题逐词浮现）、MovingBorderButton（主 C
 
 ## 规则
 
-- 组件语法中 CardSpotlight 已不在首页与企业页使用；BackgroundBeams 必须带遮罩，光束避开文字区。
+- BackgroundBeams 必须带遮罩，光束避开文字区。
 - 一次海拔：hairline 边或柔和阴影（`0 20px 60px rgb(12 18 34 / 0.10)`）二选一，不叠加。卡片圆角 12–16px，pill 只用于小控件。
 - 玻璃芯片用 `.glass-chip`（白底 0.72 + blur 12px，`@supports` 实底兜底）。
 - 数字用 `.tnum`。不用文字渐变、不用 emoji 当图标（`src/editorial/icons.tsx` 1.5 stroke SVG）。

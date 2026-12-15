@@ -208,7 +208,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
             onClick={onCopy}
             disabled={copyStatus === "copying"}
             aria-busy={copyStatus === "copying"}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white/20"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-caption font-medium text-white transition-colors hover:bg-white/20"
           >
             <Icon name={copied ? "check" : "copy"} size={14} />
             {copied ? copy.copiedCommand : copy.copyCommand}

@@ -126,7 +126,7 @@ function SidebarItems({
     <>
       {NAV[locale].map((group) => (
         <section key={group.text} className="mb-6">
-          <h2 className="mb-1.5 px-3 text-[13px] font-medium text-ink">
+          <h2 className="mb-1.5 px-3 text-caption font-medium text-ink">
             {group.text}
           </h2>
           <ul className="flex flex-col gap-0.5">
@@ -162,14 +162,14 @@ function Outline({ headings, ui }: { headings: DocsHeading[]; ui: Ui }) {
   if (headings.length === 0) return null;
   return (
     <nav aria-label={ui.outline} className="flex flex-col gap-0.5">
-      <p className="mb-1.5 text-[13px] font-medium text-ink">{ui.outline}</p>
+      <p className="mb-1.5 text-caption font-medium text-ink">{ui.outline}</p>
       {headings.map((heading) => (
         <a
           key={heading.id}
           href={`#${heading.id}`}
           aria-current={active === heading.id ? "location" : undefined}
           className={cn(
-            "border-l py-1 text-[13px] leading-5 transition-colors duration-200",
+            "border-l py-1 text-caption leading-5 transition-colors duration-200",
             heading.depth === 3 ? "pl-6" : "pl-3",
             active === heading.id
               ? "border-accent text-accent"
@@ -196,7 +196,7 @@ function PrevNext({ route, locale, ui }: { route: string; locale: DocsLocale; ui
     <nav aria-label={ui.prevNext} className="mt-14 grid gap-3 sm:grid-cols-2">
       {prev ? (
         <a href={docsHref(prev.route, locale)} className={card}>
-          <span className="text-[13px] text-muted">{ui.prev}</span>
+          <span className="text-caption text-muted">{ui.prev}</span>
           <span className="text-sm font-medium text-ink group-hover:text-accent">
             {prev.text}
           </span>
@@ -206,7 +206,7 @@ function PrevNext({ route, locale, ui }: { route: string; locale: DocsLocale; ui
       )}
       {next ? (
         <a href={docsHref(next.route, locale)} className={cn(card, "sm:text-right")}>
-          <span className="text-[13px] text-muted">{ui.next}</span>
+          <span className="text-caption text-muted">{ui.next}</span>
           <span className="text-sm font-medium text-ink group-hover:text-accent">
             {next.text}
           </span>

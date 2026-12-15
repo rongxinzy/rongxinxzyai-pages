@@ -213,7 +213,7 @@ export function Header({
           />
           <div className="flex items-center gap-3">
             <Brand home={home} small />
-            <span className="hidden text-[13px] text-muted lg:block">
+            <span className="hidden text-caption text-muted lg:block">
               {copy.brandSub}
             </span>
           </div>
@@ -249,7 +249,7 @@ export function Header({
               <span>{copy.star}</span>
             </a>
             <a
-              className="hidden whitespace-nowrap text-[13px] text-muted transition-colors duration-200 ease-out hover:text-ink sm:block"
+              className="hidden whitespace-nowrap text-caption text-muted transition-colors duration-200 ease-out hover:text-ink sm:block"
               href={alternate}
               lang={en ? "zh-CN" : "en"}
             >
@@ -364,7 +364,7 @@ export function Footer({
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
               {copy.footerBrand}
             </p>
-            <p className="tnum mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-hairline bg-ground px-3 py-1.5 text-[13px] text-muted">
+            <p className="tnum mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-hairline bg-ground px-3 py-1.5 text-caption text-muted">
               <span
                 className="size-1.5 shrink-0 rounded-full bg-accent"
                 aria-hidden="true"
@@ -378,7 +378,7 @@ export function Footer({
           </div>
           {copy.footerColumns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h3 className="mb-3 text-[13px] font-medium text-ink">
+              <h3 className="mb-3 text-caption font-medium text-ink">
                 {column.title}
               </h3>
               <div className="flex flex-col">
@@ -395,7 +395,7 @@ export function Footer({
             </nav>
           ))}
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 text-caption text-muted md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-2">
             {copy.footerLegal.map((label, index) => (
               <span key={label} className="inline-flex items-center gap-2">

@@ -170,7 +170,7 @@ export function Downloads({
       >
         <span
           className={cn(
-            "tnum font-mono text-[13px]",
+            "tnum font-mono text-caption",
             release ? "text-ink" : "text-muted",
             status === "loading" && "motion-safe:animate-pulse",
           )}
@@ -182,7 +182,7 @@ export function Downloads({
               : copy.unavailable}
         </span>
         <a
-          className="inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
+          className="inline-flex items-center gap-1 text-caption font-medium text-accent hover:underline"
           href={`${GITHUB}/releases`}
         >
           {copy.releases}
@@ -299,14 +299,14 @@ export function Downloads({
                   <p className="mt-1 text-sm text-muted">{platform.detail}</p>
                 )}
                 <div className="mt-4 space-y-1.5">
-                  <span className="tnum block text-[13px] text-muted">
+                  <span className="tnum block text-caption text-muted">
                     {copy.sizeLabel}: {size ?? "—"}
                   </span>
                   {platform.meta.map((line, index) => (
                     <span
                       key={line}
                       className={cn(
-                        "block text-[13px]",
+                        "block text-caption",
                         platform.id === "windows" &&
                           index === 1 &&
                           activeWindowsEdition === "lite"
