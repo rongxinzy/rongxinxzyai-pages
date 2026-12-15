@@ -1,29 +1,37 @@
-/* Editorial specimen stage for the seven official desktop companions. */
+/* Quiet Winter Monolith — Frameless specimen exhibition for the seven desktop companions. */
 
-.pet-stage-surface {
-  --pet-dot-alpha: 0.06;
-  position: relative;
-  background-color: var(--color-ground);
-  background-image: radial-gradient(
-    circle,
-    rgb(15 23 42 / var(--pet-dot-alpha)) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
-  background-position: center;
+.pet-exhibit-stage {
+  --pet-numeral-alpha: 0.055;
+  --pet-shadow-core: 0.12;
+  --pet-shadow-mid: 0.045;
 }
 
 @media (max-resolution: 1.2dppx) {
-  .pet-stage-surface {
-    --pet-dot-alpha: 0.11;
+  .pet-exhibit-stage {
+    --pet-numeral-alpha: 0.075;
+    --pet-shadow-core: 0.15;
+    --pet-shadow-mid: 0.06;
   }
+}
+
+.pet-exhibit-numeral {
+  color: rgb(11 13 18 / var(--pet-numeral-alpha));
+}
+
+.pet-plinth-halo {
+  background: radial-gradient(
+    circle at 50% 52%,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0.42) 44%,
+    transparent 72%
+  );
 }
 
 .pet-stage-shadow {
   background: radial-gradient(
     ellipse at center,
-    rgb(15 23 42 / 0.11) 0%,
-    rgb(15 23 42 / 0.04) 48%,
+    rgb(11 13 18 / var(--pet-shadow-core)) 0%,
+    rgb(11 13 18 / var(--pet-shadow-mid)) 48%,
     transparent 74%
   );
 }
@@ -34,14 +42,26 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pet-shadow-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.78;
   }
 }
 
 @keyframes pet-stage-enter {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.98);
+    transform: translateY(8px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -50,16 +70,21 @@
 }
 
 .pet-sprite-enter {
-  animation: pet-stage-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pet-stage-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pet-sprite-float {
-  animation: pet-idle-float 4.4s ease-in-out infinite;
+  animation: pet-idle-float 5.2s ease-in-out infinite;
+}
+
+.pet-shadow-breathe {
+  animation: pet-shadow-pulse 5.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pet-sprite-enter,
-  .pet-sprite-float {
+  .pet-sprite-float,
+  .pet-shadow-breathe {
     animation: none;
   }
 }
