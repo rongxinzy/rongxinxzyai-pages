@@ -28,7 +28,7 @@ export function SectionHead({
   return (
     <header
       className={cn(
-        centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl",
+        centered ? "mx-auto max-w-3xl text-center" : "max-w-4xl",
         tone === "chamber" && "chamber-dark",
         className,
       )}
