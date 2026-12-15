@@ -69,7 +69,13 @@ export function SmoothScroll() {
       if (!target) return;
 
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -96 });
+      const fullBleed =
+        target.classList.contains("chamber-dark") ||
+        target.id === "companions" ||
+        target.id === "workbench";
+      const offset = fullBleed ? 0 : 96;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      lenis.scrollTo(Math.max(0, targetTop - offset));
       window.history.pushState(null, "", url.hash);
     };
 

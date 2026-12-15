@@ -179,8 +179,14 @@
   }
 }
 
-.site-main section[id] {
-  scroll-margin-top: 6rem;
+.section-heading-title {
+  word-break: auto-phrase;
+}
+
+:lang(en) .section-heading-title,
+[data-locale="en"] .section-heading-title {
+  text-wrap: balance;
+  word-break: normal;
 }
 
 /* 首屏主 Slogan：宋黑对排 + 黑曜石天顶受光面与入场一次掠光。 */
@@ -215,9 +221,9 @@
       112deg,
       transparent 0%,
       transparent 40%,
-      rgb(138 180 248 / 0.48) 46.5%,
-      rgb(250 249 246 / 0.96) 50%,
-      rgb(186 218 255 / 0.42) 53.5%,
+      rgb(45 78 138 / 0.30) 46.5%,
+      rgb(78 122 194 / 0.55) 50%,
+      rgb(45 78 138 / 0.30) 53.5%,
       transparent 60%,
       transparent 100%
     ),

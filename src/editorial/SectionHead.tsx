@@ -28,7 +28,7 @@ export function SectionHead({
   return (
     <header
       className={cn(
-        centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl",
+        centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl",
         tone === "chamber" && "chamber-dark",
         className,
       )}
@@ -56,7 +56,7 @@ export function SectionHead({
       <h2
         id={id}
         className={cn(
-          "text-balance text-[clamp(32px,4vw,52px)] text-ink",
+          "section-heading-title text-[clamp(32px,4vw,52px)] text-ink",
           serif
             ? "font-serif font-medium leading-[1.15] tracking-[-0.012em]"
             : "font-semibold leading-[1.1] tracking-[-0.032em]",

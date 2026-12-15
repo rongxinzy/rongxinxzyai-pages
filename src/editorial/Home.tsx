@@ -119,7 +119,7 @@ export function Home({
         {/* Architectural full-width bottom rule */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8">
           <div className="flex flex-col items-center justify-between gap-3 border-t border-hairline pt-5 sm:flex-row">
-            <div className="tnum flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-micro text-muted sm:justify-start">
+            <div className="tnum flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-micro text-muted sm:justify-start">
               <span className="font-mono font-medium uppercase tracking-[0.14em] text-ink/80">
                 {copy.agplChip}
               </span>
@@ -128,7 +128,10 @@ export function Home({
                   key={platform}
                   className="inline-flex items-center gap-x-3.5"
                 >
-                  <span aria-hidden="true" className="select-none text-ink/25">
+                  <span
+                    aria-hidden="true"
+                    className="hidden select-none text-ink/25 sm:inline"
+                  >
                     ·
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
