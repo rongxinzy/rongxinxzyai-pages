@@ -17,9 +17,9 @@ const PLATFORM_ICONS: Record<DownloadPlatform, "apple" | "windows"> = {
   windows: "windows",
 };
 
-type WindowsEdition = "lite" | "cpu" | "cuda";
+type WindowsEdition = "lite" | "cuda";
 
-const WINDOWS_EDITIONS: WindowsEdition[] = ["lite", "cpu", "cuda"];
+const WINDOWS_EDITIONS: WindowsEdition[] = ["lite", "cuda"];
 
 const WINDOWS_EDITION_LABELS: Record<
   SiteLocale,
@@ -27,18 +27,16 @@ const WINDOWS_EDITION_LABELS: Record<
 > = {
   "zh-CN": {
     lite: { name: "轻量版", note: "不含本地推理" },
-    cpu: { name: "CPU 版", note: "内置 CPU / Vulkan 本地推理" },
     cuda: {
       name: "CUDA 版",
-      note: "RTX 40 系列显卡加速，显卡不可用时回退 CPU",
+      note: "内置 NVIDIA CUDA 本地推理，需兼容显卡与驱动",
     },
   },
   en: {
     lite: { name: "Lite", note: "No local inference" },
-    cpu: { name: "CPU", note: "CPU / Vulkan local inference built in" },
     cuda: {
       name: "CUDA",
-      note: "RTX 40-series GPU acceleration, CPU fallback",
+      note: "Built-in NVIDIA CUDA local inference; compatible GPU and driver required",
     },
   },
 };
@@ -83,7 +81,6 @@ export function Downloads({
 
   function windowsArtifactOf(edition: WindowsEdition) {
     if (!release) return undefined;
-    if (edition === "cpu") return release.artifacts.windowsCpu;
     if (edition === "cuda") return release.artifacts.windowsCuda;
     return release.artifacts.windows;
   }
@@ -112,9 +109,11 @@ export function Downloads({
             ? "Apple silicon"
             : "Apple Silicon"
           : "Intel",
-      ext: ".dmg",
+      ext: ".pkg",
       capability:
-        locale === "en" ? "llama.cpp built in" : "内置 llama.cpp 本地推理",
+        locale === "en"
+          ? "Standard installer, no local inference"
+          : "标准安装包，不含本地推理",
     },
     {
       id: "windows",
@@ -364,8 +363,8 @@ export function Downloads({
                       <span>
                         {platform.id === "macos"
                           ? locale === "en"
-                            ? `Download .dmg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
-                            : `下载 .dmg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
+                            ? `Download .pkg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
+                            : `下载 .pkg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
                           : locale === "en"
                             ? `Download .exe · ${editionLabels[activeWindowsEdition].name}`
                             : `下载 .exe · ${editionLabels[activeWindowsEdition].name}`}
@@ -380,11 +379,11 @@ export function Downloads({
                         >
                           {macArch === "arm64"
                             ? locale === "en"
-                              ? `Intel build · .dmg · ${altMacSize}`
-                              : `Intel 版 · .dmg · ${altMacSize}`
+                              ? `Intel build · .pkg · ${altMacSize}`
+                              : `Intel 版 · .pkg · ${altMacSize}`
                             : locale === "en"
-                              ? `Apple Silicon build · .dmg · ${altMacSize}`
-                              : `Apple Silicon 版 · .dmg · ${altMacSize}`}
+                              ? `Apple Silicon build · .pkg · ${altMacSize}`
+                              : `Apple Silicon 版 · .pkg · ${altMacSize}`}
                         </a>
                       </p>
                     ) : null}

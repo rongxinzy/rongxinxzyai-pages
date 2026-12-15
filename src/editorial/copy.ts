@@ -471,7 +471,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     noPlatform: "当前版本未提供该平台安装包。",
     windowsNoteTitle: "Windows 版本说明：",
     windowsNote:
-      "轻量版不含本地推理，体积最小。CPU 版内置 CPU 与 Vulkan 推理。CUDA 版适配 RTX 40 系列显卡，不可用时回退 CPU。本机运行 GGUF 需选 CPU 或 CUDA 版，三版均支持离线安装。",
+      "轻量版不含本地推理，体积较小。CUDA 版内置 NVIDIA CUDA 本地推理，需兼容显卡与驱动，不提供 CPU 回退。本机运行 GGUF 需选 CUDA 版，两版均支持离线安装。",
     windowsGuide: "查看 Windows 安装指南",
     signingNote:
       "Windows 经 Certum 签名，macOS 签名版通过 Apple 公证。更新清单附签名与 SHA-256 校验值。",
@@ -904,7 +904,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     noPlatform: "No installer for this platform in the current release.",
     windowsNoteTitle: "Windows editions: ",
     windowsNote:
-      "Lite is smallest with no local inference. CPU bundles CPU and Vulkan inference. CUDA targets RTX 40-series GPUs with CPU fallback. Choose CPU or CUDA to run GGUF models locally. All three install offline.",
+      "Lite has no local inference and is smaller. CUDA bundles NVIDIA CUDA local inference; it requires a compatible GPU and driver and does not fall back to CPU. Choose CUDA to run GGUF models locally. Both install offline.",
     windowsGuide: "Windows setup guide",
     signingNote:
       "Windows installers are Certum code-signed; signed macOS builds are Apple-notarized. Update manifests include signatures and SHA-256 checksums.",

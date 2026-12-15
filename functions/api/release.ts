@@ -1,19 +1,12 @@
-const UPDATE_URL = "https://updates.rongxzyai.com/v1/updates/latest";
 const DOWNLOAD_HOST = "downloads.rongxzyai.com";
+const VELOPACK_BASE_URL = `https://${DOWNLOAD_HOST}/v2/velopack`;
 const SUCCESS_CACHE_CONTROL = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
 
 type ArtifactTarget = {
-  name: "macos" | "macosIntel" | "windows" | "windowsCpu" | "windowsCuda";
-  platform: "darwin" | "win32";
-  arch: "arm64" | "x64";
-  /** Variants to request in order; later entries are fallbacks for older releases. */
-  variants: string[];
-  extension: ".dmg" | ".exe";
-};
-
-type UpdateArtifact = {
-  url: string;
-  size: number;
+  name: "macos" | "macosIntel" | "windows" | "windowsCuda";
+  channel: string;
+  installerName: string;
+  extension: ".pkg" | ".exe";
 };
 
 type ReleaseArtifact = {
@@ -23,15 +16,39 @@ type ReleaseArtifact = {
 
 type ReleasePayload = {
   version: string;
-  artifact: UpdateArtifact;
+  artifact: ReleaseArtifact;
+};
+
+type VelopackAsset = {
+  Type?: unknown;
+  Version?: unknown;
 };
 
 const ARTIFACT_TARGETS: ArtifactTarget[] = [
-  { name: "windows", platform: "win32", arch: "x64", variants: ["lite"], extension: ".exe" },
-  { name: "windowsCpu", platform: "win32", arch: "x64", variants: ["cpu"], extension: ".exe" },
-  { name: "windowsCuda", platform: "win32", arch: "x64", variants: ["cuda"], extension: ".exe" },
-  { name: "macos", platform: "darwin", arch: "arm64", variants: ["cpu", "default"], extension: ".dmg" },
-  { name: "macosIntel", platform: "darwin", arch: "x64", variants: ["cpu", "default"], extension: ".dmg" },
+  {
+    name: "windows",
+    channel: "win-x64-lite-stable",
+    installerName: "ZhiYuanAgent-win-x64-lite-stable-Setup.exe",
+    extension: ".exe",
+  },
+  {
+    name: "windowsCuda",
+    channel: "win-x64-cuda-stable",
+    installerName: "ZhiYuanAgent-win-x64-cuda-stable-Setup.exe",
+    extension: ".exe",
+  },
+  {
+    name: "macos",
+    channel: "osx-arm64-lite-stable",
+    installerName: "ZhiYuanAgent-osx-arm64-lite-stable-Setup.pkg",
+    extension: ".pkg",
+  },
+  {
+    name: "macosIntel",
+    channel: "osx-x64-lite-stable",
+    installerName: "ZhiYuanAgent-osx-x64-lite-stable-Setup.pkg",
+    extension: ".pkg",
+  },
 ];
 
 function json(data: unknown, init: ResponseInit = {}) {
@@ -42,116 +59,147 @@ function json(data: unknown, init: ResponseInit = {}) {
   return new Response(JSON.stringify(data), { ...init, headers });
 }
 
-function parseBase64UrlJson(value: unknown): unknown {
-  if (typeof value !== "string" || value.length === 0) {
-    throw new Error("The update manifest does not contain a payload.");
+type ParsedSemver = {
+  major: number;
+  minor: number;
+  patch: number;
+  prerelease: Array<number | string>;
+};
+
+function parseSemver(version: string): ParsedSemver | null {
+  const withoutBuild = version.split("+", 1)[0];
+  const dashIndex = withoutBuild.indexOf("-");
+  const core = dashIndex === -1 ? withoutBuild : withoutBuild.slice(0, dashIndex);
+  const pre = dashIndex === -1 ? "" : withoutBuild.slice(dashIndex + 1);
+
+  const coreParts = core.split(".");
+  if (coreParts.length !== 3 || coreParts.some((part) => !/^\d+$/.test(part))) {
+    return null;
   }
 
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
-  const binary = atob(`${base64}${padding}`);
-  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(bytes)) as unknown;
+  const [major, minor, patch] = coreParts.map((part) => Number(part));
+  const prerelease = pre
+    ? pre.split(".").map((part) => (/^\d+$/.test(part) ? Number(part) : part))
+    : [];
+
+  return { major, minor, patch, prerelease };
 }
 
-function normalizeArtifact(value: unknown, target: ArtifactTarget): ReleaseArtifact {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`The ${target.name} manifest payload is invalid.`);
+function compareSemver(left: string, right: string): number {
+  const a = parseSemver(left);
+  const b = parseSemver(right);
+  if (!a || !b) return left.localeCompare(right);
+
+  if (a.major !== b.major) return a.major - b.major;
+  if (a.minor !== b.minor) return a.minor - b.minor;
+  if (a.patch !== b.patch) return a.patch - b.patch;
+
+  if (a.prerelease.length === 0 && b.prerelease.length === 0) return 0;
+  if (a.prerelease.length === 0) return 1;
+  if (b.prerelease.length === 0) return -1;
+
+  const length = Math.max(a.prerelease.length, b.prerelease.length);
+  for (let i = 0; i < length; i++) {
+    const aPart = a.prerelease[i];
+    const bPart = b.prerelease[i];
+    if (aPart === undefined) return -1;
+    if (bPart === undefined) return 1;
+    if (aPart === bPart) continue;
+    if (typeof aPart === "number" && typeof bPart === "number") return aPart - bPart;
+    if (typeof aPart === "number") return -1;
+    if (typeof bPart === "number") return 1;
+    return aPart < bPart ? -1 : 1;
+  }
+  return 0;
+}
+
+function extractLatestFullVersion(feed: unknown, target: ArtifactTarget): string {
+  if (typeof feed !== "object" || feed === null) {
+    throw new Error(`The ${target.name} Velopack feed is invalid.`);
   }
 
-  const payload = value as Record<string, unknown>;
-  const artifact = payload.artifact as Record<string, unknown> | undefined;
-  if (typeof payload.version !== "string" || payload.version.length === 0 || !artifact) {
-    throw new Error(`The ${target.name} manifest is missing a release artifact.`);
+  const assets = (feed as Record<string, unknown>).Assets;
+  if (!Array.isArray(assets)) {
+    throw new Error(`The ${target.name} Velopack feed is missing Assets.`);
   }
 
-  if (typeof artifact.url !== "string" || typeof artifact.size !== "number") {
-    throw new Error(`The ${target.name} artifact has an invalid shape.`);
+  const versions = assets
+    .filter((asset): asset is VelopackAsset => typeof asset === "object" && asset !== null)
+    .filter(
+      (asset) =>
+        asset.Type === "Full" &&
+        typeof asset.Version === "string" &&
+        asset.Version.length > 0,
+    )
+    .map((asset) => asset.Version as string);
+
+  if (versions.length === 0) {
+    throw new Error(`The ${target.name} Velopack feed has no Full release.`);
   }
 
-  const url = new URL(artifact.url);
+  versions.sort((left, right) => compareSemver(right, left));
+  return versions[0];
+}
+
+function validateInstallerUrl(rawUrl: string, target: ArtifactTarget): string {
+  const url = new URL(rawUrl);
   if (
     url.protocol !== "https:" ||
     url.hostname !== DOWNLOAD_HOST ||
-    !url.pathname.endsWith(target.extension) ||
-    !Number.isSafeInteger(artifact.size) ||
-    artifact.size <= 0
+    !url.pathname.endsWith(target.extension)
   ) {
-    throw new Error(`The ${target.name} artifact did not pass validation.`);
+    throw new Error(`The ${target.name} installer URL did not pass validation.`);
   }
-
-  return { url: url.toString(), size: artifact.size };
+  return url.toString();
 }
 
-// Releases built since the lite/cpu/cuda editions publish cpu; older releases
-// (e.g. v2026.8.13) only know default. Try each variant in order and use the
-// first that validates.
 async function fetchRelease(target: ArtifactTarget): Promise<ReleasePayload> {
-  let lastError: unknown;
-  for (const variant of target.variants) {
-    try {
-      return await fetchReleaseVariant(target, variant);
-    } catch (error) {
-      lastError = error;
-    }
+  const feedUrl = `${VELOPACK_BASE_URL}/${target.channel}/releases.${target.channel}.json`;
+  const installerUrl = validateInstallerUrl(
+    `${VELOPACK_BASE_URL}/${target.channel}/${target.installerName}`,
+    target,
+  );
+
+  const [feedResponse, headResponse] = await Promise.all([
+    fetch(feedUrl, { headers: { Accept: "application/json" } }),
+    fetch(installerUrl, { method: "HEAD" }),
+  ]);
+
+  if (!feedResponse.ok) {
+    throw new Error(`The ${target.name} Velopack feed responded with ${feedResponse.status}.`);
   }
-  throw lastError instanceof Error ? lastError : new Error(`No ${target.name} release found.`);
-}
-
-async function fetchReleaseVariant(target: ArtifactTarget, variant: string): Promise<ReleasePayload> {
-  const url = new URL(UPDATE_URL);
-  url.search = new URLSearchParams({
-    channel: "stable",
-    platform: target.platform,
-    arch: target.arch,
-    variant,
-  }).toString();
-
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) {
-    throw new Error(`The ${target.name} update service responded with ${response.status}.`);
+  if (!headResponse.ok) {
+    throw new Error(`The ${target.name} installer responded with ${headResponse.status}.`);
   }
 
-  const envelope: unknown = await response.json();
-  if (typeof envelope !== "object" || envelope === null) {
-    throw new Error(`The ${target.name} update response is invalid.`);
+  const contentLength = headResponse.headers.get("content-length");
+  const size = contentLength ? Number(contentLength) : NaN;
+  if (!Number.isSafeInteger(size) || size <= 0) {
+    throw new Error(`The ${target.name} installer is missing a valid content-length.`);
   }
 
-  const payload = parseBase64UrlJson((envelope as Record<string, unknown>).payload);
-  if (typeof payload !== "object" || payload === null) {
-    throw new Error(`The ${target.name} update payload is invalid.`);
-  }
-
-  const payloadRecord = payload as Record<string, unknown>;
-  if (typeof payloadRecord.version !== "string" || payloadRecord.version.length === 0) {
-    throw new Error(`The ${target.name} update payload is missing a version.`);
-  }
-
+  const version = extractLatestFullVersion(await feedResponse.json(), target);
   return {
-    version: payloadRecord.version,
-    artifact: normalizeArtifact(payloadRecord, target),
+    version,
+    artifact: { url: installerUrl, size },
   };
 }
 
 export async function onRequestGet(): Promise<Response> {
   try {
-    const [windows, windowsCpu, windowsCuda, macos, macosIntel] = await Promise.all([
+    const [windows, windowsCuda, macos, macosIntel] = await Promise.all([
       fetchRelease(ARTIFACT_TARGETS[0]),
       fetchRelease(ARTIFACT_TARGETS[1]).catch(() => null),
       fetchRelease(ARTIFACT_TARGETS[2]).catch(() => null),
       fetchRelease(ARTIFACT_TARGETS[3]).catch(() => null),
-      fetchRelease(ARTIFACT_TARGETS[4]).catch(() => null),
     ]);
 
     const withVersion = (release: ReleasePayload) => ({ ...release.artifact, version: release.version });
     const artifacts: Record<string, ReleaseArtifact & { version: string }> = {
       windows: withVersion(windows),
     };
-    // Releases before the inference editions only publish the lite installer.
-    if (windowsCpu?.version === windows.version) artifacts.windowsCpu = withVersion(windowsCpu);
     if (windowsCuda?.version === windows.version) artifacts.windowsCuda = withVersion(windowsCuda);
-    // Platforms ship in stages (Windows, then macOS), so each one serves its
-    // own latest stable release; a missing platform is left out.
+    // Platforms can ship in stages, so macOS serves its own latest stable release.
     if (macos) artifacts.macos = withVersion(macos);
     if (macosIntel) artifacts.macosIntel = withVersion(macosIntel);
 
