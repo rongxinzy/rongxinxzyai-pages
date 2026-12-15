@@ -242,6 +242,20 @@
           "textEn": "Migrated in-app updates to desync directory-level incremental updates, retired Linux release builds, and hardened Windows NSIS upgrades and updater checks.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1508",
           "done": true
+        },
+        {
+          "date": "2026-12-11",
+          "text": "打包与更新体系全面切换为 Velopack（替代原有 NSIS、WebView2 安装壳、Go 更新助手与 desync 增量脚本）：拆分不可变应用主体与离线 .tar.zst 工具链种子包，安装启动画面升级为动态雪纸风格。",
+          "textEn": "Replaced legacy NSIS, WebView2 shell, Go update-helper, and desync scripts with Velopack, splitting immutable app bundles from offline .tar.zst toolchain seeds and upgrading the installer splash to animated Snow Paper.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1572",
+          "done": true
+        },
+        {
+          "date": "2026-12-15",
+          "text": "macOS 打包与更新源对齐 lite/cuda 策略，支持构建 macOS Lite 安装包，离线种子包不再依赖已下线的 CPU 运行时。",
+          "textEn": "Aligned macOS packaging and update feeds with the lite/cuda policy to build macOS Lite packages without requiring the retired CPU runtime.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1610",
+          "done": true
         }
       ]
     },
@@ -485,6 +499,20 @@
           "textEn": "Removed the model startup settings dialog so loading a local model no longer interrupts workflow.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1489",
           "done": true
+        },
+        {
+          "date": "2026-12-14",
+          "text": "本地推理升级至 b12977 CUDA 专用运行时并支持 AGC2F 混合 MoE，下线纯 CPU 本地推理版本，支持从 R2 在线拉取或离线加载 CUDA 运行时与多卡张量切分；同步重构模型市场与本地推理界面，默认按当前 CUDA 显卡兼容性筛选并移除独立启动日志窗。",
+          "textEn": "Upgraded local inference to the b12977 CUDA-only runtime with AGC2F hybrid MoE, retired CPU-only local inference builds, added R2 CUDA runtime downloads and multi-GPU tensor split hardening, and redesigned the Model Market UI with compatibility filtering.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1598",
+          "done": true
+        },
+        {
+          "date": "2026-12-15",
+          "text": "收紧 Windows 本地推理存储路径规范化与目录越界校验。",
+          "textEn": "Tightened Windows path normalization and containment guards for local inference storage.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1606",
+          "done": true
         }
       ]
     },
@@ -568,6 +596,13 @@
           "text": "修复了 Windows 离线安装包的组件校验问题，Lite、CPU、CUDA 版本现在都能一次装好。",
           "textEn": "Fixed offline installer component checks on Windows so Lite, CPU, and CUDA bundles all install cleanly again.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1392",
+          "done": true
+        },
+        {
+          "date": "2026-12-07",
+          "text": "大幅瘦身安装包体积与主/渲染进程内存占用：桌宠素材与欢迎图转 WebP、剥离未用依赖与跨平台原生预编译文件、Vite Worker 改用 ESM 并移除冗余字体；主进程与渲染进程增加会话、PDF、Shiki 与 WebGL 缓存上限与按需释放。",
+          "textEn": "Reduced installer size and main/renderer memory footprint by converting pet and welcome assets to WebP, pruning unused dependencies and prebuilds, switching Vite workers to ESM, and capping PDF, Shiki, and WebGL caches.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1552",
           "done": true
         }
       ]
@@ -1063,6 +1098,27 @@
           "textEn": "Improved Windows low-DPR clarity and 14-inch viewport layout with bundled MiSans font weights, density-aware tokens, persisted UI zoom shortcuts, and smaller minimum window bounds.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1533",
           "done": true
+        },
+        {
+          "date": "2026-12-06",
+          "text": "升级至 v6.0 界面，精简首页快捷示例为 16 个高频办公与研究工作流，新增 artifact_stage 与 report_artifact 交付物追踪，并修复全屏菜单与工作区树语义。",
+          "textEn": "Shipped v6.0 UI, curated quick actions down to 16 office/research workflows, added artifact_stage and report_artifact tracking, and fixed fullscreen menus and workspace tree semantics.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1545",
+          "done": true
+        },
+        {
+          "date": "2026-12-07",
+          "text": "优化流式输出排版（无图标微光指示与编辑式工具调用行），修复加载历史会话时滚动条跳动与定时任务空状态重复按钮。",
+          "textEn": "Refined streaming output with iconless shimmer and editorial tool rows, and fixed history scroll preservation and duplicate empty-state buttons in scheduled tasks.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1546",
+          "done": true
+        },
+        {
+          "date": "2026-12-08",
+          "text": "已完成轮次的推理与工具过程自动折叠，支持编辑消息后替换后续历史、改进轮次导航，并在侧栏区分运行中与未读会话。",
+          "textEn": "Auto-collapsed settled turn processes, supported replacing edited message history, improved turn navigation, and distinguished running vs. unread sessions in the sidebar.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1560",
+          "done": true
         }
       ]
     },
@@ -1418,6 +1474,34 @@
           "text": "为压缩摘要关闭推理思考以加快收尾，修复 keepRecentTokens 阻断压缩裁剪的问题，并支持 Windows 盘符路径解析。",
           "textEn": "Disabled reasoning for compaction summaries, fixed keepRecentTokens blocking post-compaction cuts, and accepted Windows drive paths in local path resolution.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1531",
+          "done": true
+        },
+        {
+          "date": "2026-12-07",
+          "text": "修复依赖包安全漏洞，替换存在符号链接风险的压缩包解压器并限制外部链接协议白名单。",
+          "textEn": "Patched dependency CVEs, replaced the zip extractor with a symlink-safe implementation, and enforced an external URL scheme allowlist.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1550",
+          "done": true
+        },
+        {
+          "date": "2026-12-09",
+          "text": "修复 Windows 低完整性级别（Low-IL）启动崩溃、7-Zip 解压权限及 IM 渠道实例配置保留问题。",
+          "textEn": "Fixed Windows Low-IL startup crashes, 7-Zip extraction integrity level, and IM channel instance configuration preservation.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1564",
+          "done": true
+        },
+        {
+          "date": "2026-12-10",
+          "text": "上下文压缩保留消息边界并支持超大单条用户输入压缩，准确传递压缩失败原因。",
+          "textEn": "Preserved message boundaries during compaction, added compaction for oversized single-user prompts, and surfaced specific compaction failures.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1570",
+          "done": true
+        },
+        {
+          "date": "2026-12-15",
+          "text": "规范化 Windows 技能目录监听根路径，确保文件变更监听准确触发。",
+          "textEn": "Canonicalized Windows skill watch roots for reliable file-change detection.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1615",
           "done": true
         }
       ]
