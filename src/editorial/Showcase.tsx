@@ -4,7 +4,6 @@ import type { EditorialCopy } from './copy';
 import { demoCopy } from './copy';
 import { DemoMessage, readDemoMessage } from '../live-demo/constants';
 import { Icon } from './icons';
-import { DesktopPetGallery } from './DesktopPetGallery';
 import { SectionHead } from './SectionHead';
 
 export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLocale }) {
@@ -274,16 +273,8 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
           <p className="demo-description text-sm leading-6 text-muted">
             {copy.showcaseCards[0].desc}
           </p>
-          {copy.showcaseCards[4] ? (
-            <p className="mt-3 text-sm leading-6 text-muted">
-              <span className="font-medium text-ink">{copy.showcaseCards[4].title}</span>
-              {' · '}
-              {copy.showcaseCards[4].desc}
-            </p>
-          ) : null}
           <p className="mt-2 text-micro text-muted md:hidden">{text.mobile}</p>
         </div>
-        {locale !== 'en' ? <DesktopPetGallery /> : null}
       </div>
     </section>
   );

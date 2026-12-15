@@ -50,6 +50,31 @@ type Principle = {
   foot: string;
 };
 
+export type PetStateId = "idle" | "running" | "confirm" | "done";
+
+export type PetCharacterCopy = {
+  id:
+    | "xiaoyuan"
+    | "youli"
+    | "tuantuan"
+    | "mianmian"
+    | "zhuli"
+    | "yunmo"
+    | "maixiao";
+  name: string;
+  species: string;
+  origin: string;
+  accessory: string;
+  summary: string;
+};
+
+export type PetStateCopy = {
+  id: PetStateId;
+  label: string;
+  bubble: string | null;
+  traySuffix: string;
+};
+
 export type EditorialCopy = {
   menu: string;
   close: string;
@@ -94,6 +119,19 @@ export type EditorialCopy = {
   showcaseTitle: string;
   showcaseLead: string;
   showcaseCards: Array<{ title: string; desc: string; alt: string }>;
+  petsOverline: string;
+  petsTitle: string;
+  petsLead: string;
+  petsAssurance: string;
+  petsBlogLink: string;
+  petsOriginLink: string;
+  petsStageMeta: string;
+  petsStateLabel: string;
+  petsStateHint: string;
+  petsRosterLabel: string;
+  petsSpecs: Array<{ key: string; value: string }>;
+  petsStates: PetStateCopy[];
+  petsItems: PetCharacterCopy[];
   modelsOverline: string;
   modelsTitle: string;
   modelsLead: string;
@@ -265,6 +303,93 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         title: "桌面伙伴",
         desc: "可选的桌面角色只读展示任务状态，默认关闭。七种官方形象可在通用设置切换，含原有小远与六款新角色。",
         alt: "通用设置中的桌面伙伴与官方形象选择",
+      },
+    ],
+    petsOverline: "DESKTOP COMPANIONS",
+    petsTitle: "七种官方形象，只读映照任务状态。",
+    petsLead:
+      "桌面伙伴默认关闭，可在通用设置中开启并切换形象。它以独立透明小窗停留在桌面一角，只读展示 Cowork 任务进度，不发起模型调用。",
+    petsAssurance: "默认关闭 · 只读投影 · 不调用模型",
+    petsBlogLink: "七款角色说明",
+    petsOriginLink: "定位与边界",
+    petsStageMeta: "192 × 192 PX · 12 姿态",
+    petsStateLabel: "任务状态投影",
+    petsStateHint: "切换状态以预览桌面气泡与托盘文案的同步变化。",
+    petsRosterLabel: "选择官方桌面伙伴",
+    petsSpecs: [
+      { key: "默认状态", value: "关闭，支持免打扰与全屏隐藏" },
+      { key: "工作边界", value: "只读状态投影，不消耗模型算力" },
+      { key: "设置路径", value: "设置 → 通用 → 桌面伙伴" },
+    ],
+    petsStates: [
+      { id: "idle", label: "待机", bubble: null, traySuffix: "随时待命" },
+      { id: "running", label: "处理中", bubble: "处理中", traySuffix: "正在处理任务" },
+      { id: "confirm", label: "待确认", bubble: "需要确认", traySuffix: "等待你确认" },
+      { id: "done", label: "已完成", bubble: "已完成", traySuffix: "任务已完成" },
+    ],
+    petsItems: [
+      {
+        id: "xiaoyuan",
+        name: "小远",
+        species: "雪鸮",
+        origin: "原有形象",
+        accessory: "蓝紫色围巾",
+        summary:
+          "首发白色雪鸮形象。待机时可沿屏幕边缘轻步漫游，空闲播放观察、点头与展翅序列。",
+      },
+      {
+        id: "youli",
+        name: "游栗",
+        species: "赤狐",
+        origin: "新增形象",
+        accessory: "深蓝三角巾",
+        summary:
+          "赤狐形象，含 12 组状态姿态。在通用设置中切换形象时，当前任务与失败提醒状态保留。",
+      },
+      {
+        id: "tuantuan",
+        name: "团团",
+        species: "海獭",
+        origin: "新增形象",
+        accessory: "青绿色领巾",
+        summary:
+          "海獭形象。透明像素区域穿透鼠标点击，置顶显示而不影响其他窗口操作。",
+      },
+      {
+        id: "mianmian",
+        name: "绵绵",
+        species: "垂耳兔",
+        origin: "新增形象",
+        accessory: "灰绿色领巾",
+        summary:
+          "垂耳兔形象。空闲时播放 6–15 秒的伸展与小憩序列，系统开启减少动态效果时自动停用。",
+      },
+      {
+        id: "zhuli",
+        name: "竹栗",
+        species: "小熊猫",
+        origin: "新增形象",
+        accessory: "姜黄色领巾",
+        summary:
+          "小熊猫形象。任务出现待确认或报错时，状态气泡优先显示，不与空闲序列冲突。",
+      },
+      {
+        id: "yunmo",
+        name: "云墨",
+        species: "幼龙",
+        origin: "新增形象",
+        accessory: "暖黄色领巾",
+        summary:
+          "幼龙形象。右键打开系统原生菜单，可直接查看待处理任务、回到角落或收起伙伴。",
+      },
+      {
+        id: "maixiao",
+        name: "麦小",
+        species: "柯基",
+        origin: "新增形象",
+        accessory: "灰青色领巾",
+        summary:
+          "柯基形象。窗口记住上次停留位置，锁屏或休眠时隐藏，醒来后按当前设置恢复。",
       },
     ],
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
@@ -617,6 +742,93 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         title: "Desktop companion",
         desc: "An optional on-desktop character reflects task state read-only and stays off by default. General settings offer seven scarf companions, led by the snowy owl.",
         alt: "General settings for the desktop companion and appearance picker",
+      },
+    ],
+    petsOverline: "DESKTOP COMPANIONS",
+    petsTitle: "Seven companions for read-only task status.",
+    petsLead:
+      "Desktop companions stay off by default and can be enabled or switched under General settings. Each sits in a transparent corner window, projecting Cowork task state read-only without calling any model.",
+    petsAssurance: "Off by default · Read-only · Zero model calls",
+    petsBlogLink: "Character notes (ZH)",
+    petsOriginLink: "Design boundaries (ZH)",
+    petsStageMeta: "192 × 192 PX · 12 POSES",
+    petsStateLabel: "Task state projection",
+    petsStateHint: "Switch states to preview the status bubble and tray label.",
+    petsRosterLabel: "Select an official desktop companion",
+    petsSpecs: [
+      { key: "Default", value: "Off; DND and fullscreen hide supported" },
+      { key: "Boundary", value: "Read-only projection; zero model calls" },
+      { key: "Location", value: "Settings → General → Companion" },
+    ],
+    petsStates: [
+      { id: "idle", label: "Idle", bubble: null, traySuffix: "Standing by" },
+      { id: "running", label: "Running", bubble: "Working", traySuffix: "Working on a task" },
+      { id: "confirm", label: "Approval", bubble: "Needs approval", traySuffix: "Waiting for approval" },
+      { id: "done", label: "Done", bubble: "Completed", traySuffix: "Task completed" },
+    ],
+    petsItems: [
+      {
+        id: "xiaoyuan",
+        name: "Xiaoyuan",
+        species: "Snowy Owl",
+        origin: "Original",
+        accessory: "Indigo scarf",
+        summary:
+          "Lead white snowy owl companion. Supports screen-edge roaming while idle and plays look-around, nod, and wing-stretch sequences.",
+      },
+      {
+        id: "youli",
+        name: "Youli",
+        species: "Red Fox",
+        origin: "Added",
+        accessory: "Navy kerchief",
+        summary:
+          "Red fox with 12 state poses. Switching companions in General settings preserves active task status and error reminders.",
+      },
+      {
+        id: "tuantuan",
+        name: "Tuantuan",
+        species: "Sea Otter",
+        origin: "Added",
+        accessory: "Teal kerchief",
+        summary:
+          "Sea otter companion. Transparent pixels pass pointer events through so the always-on-top window never blocks other apps.",
+      },
+      {
+        id: "mianmian",
+        name: "Mianmian",
+        species: "Lop Rabbit",
+        origin: "Added",
+        accessory: "Sage kerchief",
+        summary:
+          "Lop rabbit companion. Plays 6–15 s idle stretch and nap sequences, paused automatically when reduced motion is enabled.",
+      },
+      {
+        id: "zhuli",
+        name: "Zhuli",
+        species: "Red Panda",
+        origin: "Added",
+        accessory: "Ochre kerchief",
+        summary:
+          "Red panda companion. Approval requests and error status bubbles always take priority over idle sequences.",
+      },
+      {
+        id: "yunmo",
+        name: "Yunmo",
+        species: "Baby Dragon",
+        origin: "Added",
+        accessory: "Amber kerchief",
+        summary:
+          "Baby dragon companion. Right-click opens the native menu to inspect pending tasks, return to corner, or hide.",
+      },
+      {
+        id: "maixiao",
+        name: "Maixiao",
+        species: "Corgi",
+        origin: "Added",
+        accessory: "Slate-teal kerchief",
+        summary:
+          "Corgi companion. Remembers its last screen position and hides automatically on lock or sleep.",
       },
     ],
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
