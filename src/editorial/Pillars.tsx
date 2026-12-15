@@ -1,10 +1,10 @@
 import type { EditorialCopy } from "./copy";
 import { Icon } from "./icons";
-import { CardSpotlight } from "../effects/CardSpotlight";
+import { SectionHead } from "./SectionHead";
 
-const PILLAR_ICONS = ["folder", "swap-calls", "shield"] as const;
 const PILLAR_FOOT_ICONS = ["shield-check", "key", "rule"] as const;
 
+/* 原则区：左侧标题吸顶，右侧编号长列表。与模型区的卡片网格区分节奏。 */
 export function Pillars({ copy }: { copy: EditorialCopy }) {
   return (
     <section
@@ -12,47 +12,47 @@ export function Pillars({ copy }: { copy: EditorialCopy }) {
       id="local-models"
       aria-labelledby="pillars-title"
     >
-      <div className="max-w-2xl">
-        <span className="font-mono text-[var(--fs-micro)] tracking-[0.18em] text-accent uppercase">
-          {copy.pillarsOverline}
-        </span>
-        <h2
-          id="pillars-title"
-          className="mt-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl"
-        >
-          {copy.pillarsTitle}
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-          {copy.pillarsLead}
-        </p>
-      </div>
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
-        {copy.principles.map((principle, index) => (
-          <CardSpotlight key={principle.title} className="h-full">
-            <div className="flex h-full flex-col p-6">
-              <div className="flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-mist text-accent">
-                  <Icon name={PILLAR_ICONS[index]} size={22} />
-                </span>
-                <span className="font-mono text-[var(--fs-micro)] text-muted">
-                  PRINCIPLE 0{index + 1}
-                </span>
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-ink">
-                {principle.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {principle.body}
-              </p>
-              <div className="mt-auto pt-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-2/10 px-3 py-1.5 font-mono text-[var(--fs-micro)] text-sky-700">
-                  <Icon name={PILLAR_FOOT_ICONS[index]} size={14} />
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <SectionHead
+            id="pillars-title"
+            overline={copy.pillarsOverline}
+            title={copy.pillarsTitle}
+            lead={copy.pillarsLead}
+            className="lg:sticky lg:top-28"
+          />
+        </div>
+        <ol className="border-b border-hairline lg:col-span-7">
+          {copy.principles.map((principle, index) => (
+            <li
+              key={principle.title}
+              className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-hairline py-8 sm:grid-cols-[3.5rem_1fr] md:py-10"
+            >
+              <span
+                className="tnum pt-1 font-mono text-sm font-medium text-accent"
+                aria-hidden="true"
+              >
+                0{index + 1}
+              </span>
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight text-ink">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 max-w-[52ch] text-base leading-7 text-muted">
+                  {principle.body}
+                </p>
+                <p className="mt-5 inline-flex items-center gap-2 text-caption font-medium text-ink">
+                  <Icon
+                    name={PILLAR_FOOT_ICONS[index]}
+                    size={16}
+                    className="text-accent"
+                  />
                   {principle.foot}
-                </span>
+                </p>
               </div>
-            </div>
-          </CardSpotlight>
-        ))}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

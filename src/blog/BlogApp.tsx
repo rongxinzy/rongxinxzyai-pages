@@ -46,23 +46,24 @@ function Tags({ tags, className }: { tags: string[]; className?: string }) {
 function BlogIndex() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">博客</h1>
+      <h1 className="text-[clamp(30px,3.6vw,40px)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink">博客</h1>
       <p className="mt-3 text-base leading-7 text-muted">
         版本更新说明、本地推理技术笔记与功能设计背景。
       </p>
-      <div className="mt-10 flex flex-col gap-4">
+      <ol className="mt-10 border-t border-hairline">
         {POSTS.map((post) => (
+          <li key={post.slug} className="border-b border-hairline">
           <a
-            key={post.slug}
             href={blogHref(post.slug)}
-            className="group flex flex-col gap-2.5 rounded-2xl border border-hairline bg-ground p-6 transition-colors duration-200 hover:bg-mist"
+            className="group grid gap-2.5 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
           >
             <time
               dateTime={post.date}
-              className="tnum font-mono text-[13px] text-muted"
+              className="tnum pt-1 font-mono text-[13px] text-muted"
             >
               {post.date}
             </time>
+            <div className="flex flex-col gap-2.5">
             <h2 className="text-xl font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-accent">
               {post.title}
             </h2>
@@ -72,9 +73,11 @@ function BlogIndex() {
               </span>
             ) : null}
             <Tags tags={post.tags} className="mt-1" />
+            </div>
           </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
@@ -96,7 +99,7 @@ function PostView({ post, index }: { post: BlogEntry; index: number }) {
         </time>
         <Tags tags={post.tags} />
       </div>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
+      <h1 className="mt-3 text-[clamp(30px,3.6vw,40px)] font-semibold leading-[1.2] tracking-[-0.025em] text-ink">
         {post.title}
       </h1>
       {post.description ? (

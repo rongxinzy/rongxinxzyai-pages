@@ -8,10 +8,8 @@ Select the installer matching your system from the [download section on the offi
 
 - Windows x64 installers: lite (without local inference), CPU, and CUDA.
 - macOS installer (available for both Apple Silicon and Intel).
-- Ubuntu x64 `.deb` package.
-- x64 AppImage for other Linux distributions.
 
-The version number, file size, and download URLs shown in the download section update automatically with the current stable release. Windows users who need local inference can pick the CPU edition, or the CUDA edition for PCs with an RTX 40-series GPU (with a CPU fallback when the GPU is unavailable), right in the download section; the Linux CUDA edition is under "Release notes". Per-edition installers are available starting with the first release built with edition support. See [Installation and Updates](../faq/install.md) for the differences between editions.
+The version number, file size, and download URLs shown in the download section update automatically with the current stable release. Windows users who need local inference can pick the CPU edition, or the CUDA edition for PCs with an RTX 40-series GPU (with a CPU fallback when the GPU is unavailable), right in the download section. Per-edition installers are available starting with the first release built with edition support. See [Installation and Updates](../faq/install.md) for the differences between editions.
 
 ## Installation
 

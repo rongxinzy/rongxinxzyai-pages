@@ -11,8 +11,9 @@ import { CloudShader } from "../effects/CloudShader";
 import { TextGenerateEffect } from "../effects/TextGenerateEffect";
 import { MovingBorderButton } from "../effects/MovingBorder";
 import { BackgroundBeams } from "../effects/BackgroundBeams";
+import { SectionHead } from "./SectionHead";
 
-const PLATFORM_ICONS = ["laptop", "monitor", "terminal"] as const;
+const PLATFORM_ICONS = ["laptop", "monitor"] as const;
 
 const sectionPad = "pt-24 pb-16 md:pt-32 md:pb-20";
 
@@ -52,7 +53,6 @@ export function Home({
                 : copy.releaseFallback}
             </span>
           </div>
-          <p className="mt-3 text-[13px] text-muted">{copy.heroBadgeSub}</p>
           <h1
             id="hero-title"
             className="mt-8 text-ink"
@@ -102,13 +102,13 @@ export function Home({
         </div>
         <div className="relative z-10 flex justify-center px-6 pt-16 pb-8">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="glass-chip tnum rounded-full border border-hairline px-3 py-1.5 font-mono text-[length:var(--fs-micro)] font-medium uppercase tracking-[0.12em] text-muted">
+            <span className="glass-chip tnum rounded-full border border-hairline px-3 py-1.5 font-mono text-micro font-medium uppercase tracking-[0.12em] text-muted">
               {copy.agplChip}
             </span>
             {copy.platforms.map((platform, index) => (
               <span
                 key={platform}
-                className="glass-chip tnum inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-[length:var(--fs-micro)] font-medium text-muted"
+                className="glass-chip tnum inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-micro font-medium text-muted"
               >
                 <Icon name={PLATFORM_ICONS[index]} size={14} />
                 {platform}
@@ -186,20 +186,15 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
       aria-labelledby="oss-title"
       className="relative overflow-hidden bg-ground"
     >
-      <BackgroundBeams />
+      <BackgroundBeams className="[mask-image:radial-gradient(55%_60%_at_50%_45%,transparent_35%,black_100%)]" />
       <div className="relative mx-auto max-w-3xl px-6 pt-28 pb-20 text-center md:pt-36 md:pb-24">
-        <span className="font-mono text-[length:var(--fs-micro)] font-medium uppercase tracking-[0.2em] text-accent">
-          {copy.ossOverline}
-        </span>
-        <h2
+        <SectionHead
           id="oss-title"
-          className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl"
-        >
-          {copy.ossTitle}
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">
-          {copy.ossBody}
-        </p>
+          align="center"
+          overline={copy.ossOverline}
+          title={copy.ossTitle}
+          lead={copy.ossBody}
+        />
         <div className="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-2xl bg-ink p-2 pl-5">
           <code
             ref={command}

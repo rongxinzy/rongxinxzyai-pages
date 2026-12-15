@@ -114,7 +114,7 @@ export type EditorialCopy = {
   version: string;
   loading: string;
   unavailable: string;
-  noLinux: string;
+  noPlatform: string;
   windowsNoteTitle: string;
   windowsNote: string;
   windowsGuide: string;
@@ -146,6 +146,20 @@ export type EditorialCopy = {
   enterpriseCapabilitiesLead: string;
   enterpriseBenefitsTitle: string;
   enterpriseBenefits: Array<{ title: string; body: string }>;
+  enterpriseScenariosOverline: string;
+  enterpriseScenariosTitle: string;
+  enterpriseScenariosLead: string;
+  enterpriseScenarios: Array<{
+    kicker: string;
+    title: string;
+    body: string;
+    outcome: string;
+  }>;
+  enterpriseArchOverline: string;
+  enterpriseArchTitle: string;
+  enterpriseArchLead: string;
+  enterpriseArchSpecs: Array<{ badge: string; title: string; body: string }>;
+  enterpriseArchNote: string;
   enterpriseDocsAction: string;
   enterpriseDocsHref: string;
   architectureLead: string;
@@ -207,7 +221,6 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     platforms: [
       "macOS · Apple Silicon / Intel",
       "Windows · x64",
-      "Linux · deb / AppImage",
     ],
     showcaseOverline: "DESKTOP WORKBENCH",
     showcaseTitle: "在一个工作区完成拆解、执行与交付。",
@@ -301,7 +314,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       {
         title: "数据保存在本机",
         body: "会话记录、文档索引与配置保存在本地设备。知远仅读写你明确授权的文件夹。",
-        foot: "macOS 与 Linux 支持离线运行",
+        foot: "macOS 支持离线运行",
       },
       {
         title: "按任务选择本地或云端",
@@ -323,7 +336,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     version: "稳定版",
     loading: "正在获取版本信息…",
     unavailable: "未能获取版本信息。请刷新页面，或前往 GitHub Releases 下载。",
-    noLinux: "当前版本未提供该平台安装包。",
+    noPlatform: "当前版本未提供该平台安装包。",
     windowsNoteTitle: "Windows 版本说明：",
     windowsNote:
       "Windows 提供三个版本：轻量版不含本地推理，体积最小；CPU 版内置 CPU 与 Vulkan 推理；CUDA 版适用于配备 RTX 40 系列显卡的电脑（显卡不可用时回退到 CPU）。如需在本机运行 GGUF 模型，请选择 CPU 版或 CUDA 版。三个版本均可离线安装。",
@@ -342,7 +355,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     footerBrand:
       "知远是开源的桌面 AI 工作台，内置 llama.cpp 本地推理，支持本机文件处理与多步骤任务执行。",
     footerRelease: "稳定版",
-    footerPlatforms: "macOS / Windows / Linux",
+    footerPlatforms: "macOS / Windows",
     footerColumns: [
       {
         title: "产品",
@@ -381,60 +394,120 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     enterpriseBadge: "ZHIYUAN ENTERPRISE",
     enterpriseTitle: ["AI Native", "经营底座"],
     enterpriseLead:
-      "知远企业版面向企业提供 AI Native 经营底座：用数字员工与人机协作，重塑组织怎么做决策、怎么落地、怎么持续运转。",
+      "面向企业生产的数字员工运行与管理平台。通过岗位数字员工、专属个人搭档与全链路权限治理，将自然交办转化为可追踪、可验收的业务交付。",
     enterpriseStatus:
-      "愿景按场景分阶段建设。当前以 Web 对话与管理端交付，支持私有化部署；可用能力、验收标准与生产范围在项目评估中确认。",
+      "支持 Kubernetes 私有化与离线内网交付，按业务场景分阶段推进。可用能力、接入范围与验收标准在项目评估中逐项确认。",
     enterpriseVisionOverline: "AI NATIVE",
-    enterpriseVisionTitle: "AI Native 企业经营与组织协作",
+    enterpriseVisionTitle: "受治理的公司大脑与人机协作",
     enterpriseVisionBody:
-      "下一阶段的企业管理，不是把旧流程贴一层 AI 皮肤，而是以 AI 为默认生产力与协作单元：岗位有数字员工、个人有搭档、关键决策在权限与治理框架内发生。知远企业版要做的，是让企业用 AI Native 的方式重新组织经营——从试点岗位走向可复制的经营模式，而不是一次性的 demo。能被编制、能被问责、能被规模化的 AI，才会改变公司怎么打仗。",
+      "传统层级承担了大量信息路由、状态汇总与跨部门转述。知远企业版将岗位能力、个人工作连续性与受权组织上下文收拢至受控平台：员工用自然语言交办，个人搭档持续推进并联系获授权的数字员工与同事，正式交付与协作决议在企业权限边界内沉淀为可查询、可溯源的组织上下文。建设按具体业务场景逐步验证，不要求先行调整现有组织架构。",
     enterpriseAudienceTitle: "为谁而做",
     enterpriseAudienceBody:
-      "正在把 AI Native 协作纳入经营与运作、且需要权限与合规边界的团队。常见起点是销售、运营、客服等岗位的封闭试点，而非全员即时上线。",
-    enterpriseCapabilitiesOverline: "ON THE BASE",
+      "需要把人机协作纳入日常经营、且对权限隔离、内网部署与合规审计有明确要求的组织。常见起点是财务汇总、项目跟进、制度咨询或 IT 巡检等职责清晰的岗位试点。",
+    enterpriseCapabilitiesOverline: "CAPABILITIES",
     enterpriseCapabilitiesLead:
-      "在 AI Native 底座上，你得到岗位劳动力、个人助手，以及让 AI 进入真实经营而不失控的治理机制。",
-    enterpriseBenefitsTitle: "能力路径",
+      "覆盖岗位数字员工、个人搭档、持续任务、企业连接器与合规审计四层能力。",
+    enterpriseBenefitsTitle: "核心能力体系",
     enterpriseBenefits: [
       {
-        title: "数字员工",
-        body: "岗位编制里的 AI 劳动力：按职责配置，使用企业身份、职责边界与权限，向授权范围内的请求者交付专业执行。",
+        title: "岗位数字员工与个人搭档",
+        body: "数字员工按部门、小组或岗位配属，接入知识库、业务连接器与专业工具，职责与经验可交接。个人搭档固定归属企业账号并配独立工作区，承接跨日任务、邮件代办与跨人协作。",
       },
       {
-        title: "个人搭档",
-        body: "个人侧助手，固定归属账号，承接长期目标与工作连续性。与岗位数字员工分开管理，不共用岗位编制与权限。",
+        title: "自然交办与持久任务闭环",
+        body: "识别目标、责任人与截止时间，支持一次性与周期定时安排。贯通员工工作台、企业邮箱、授权群聊与语音渠道，跨日跟进阻塞并将成果回送原对话，支持版本提交与退回修订。",
       },
       {
-        title: "审批与治理",
-        body: "权限边界、模型与工具授权，以及对话内审批与写回：关键动作在治理框架内发生，外发与写入未批准不执行。",
+        title: "企业连接器、知识库与资产纳管",
+        body: "接入企业知识库（WeKnora）、业务系统 API 与 MCP 工具，生成结构化交付。支持 SSH 服务器受控纳管，定期巡检状态与日志，区分只读查询与变更审批。",
+      },
+      {
+        title: "权限隔离、审批与全链路审计",
+        body: "按原请求者身份与数据范围校验工具和资料权限，跨人委托不提权。敏感外发与系统变更经对话内审批执行，全链路记录身份、委托与调用事件。",
       },
     ],
+    enterpriseScenariosOverline: "SCENARIOS",
+    enterpriseScenariosTitle: "典型企业应用场景",
+    enterpriseScenariosLead:
+      "从职责明确、高频跟进的岗位任务切入，以可检查的业务产物作为验收依据。",
+    enterpriseScenarios: [
+      {
+        kicker: "跨部门协同 · 财务 / 经营管理",
+        title: "预算汇总与事项催办",
+        body: "确认汇总口径后拆分各部门待办，经消息与邮件收集材料、核对数据差异，对逾期未复人员按规则提醒与升级。",
+        outcome: "交付物：预算汇总表 + 未确认缺口清单",
+      },
+      {
+        kicker: "团队交付 · 项目 / 业务推进",
+        title: "项目跟进与成果审阅",
+        body: "在授权项目群与协作空间中跟踪任务、责任人与截止时间，定期汇总阻塞项，在对话内完成成果审阅或退回修订。",
+        outcome: "交付物：实时进展视图 + 可追溯版本记录",
+      },
+      {
+        kicker: "技术保障 · IT / 运维支持",
+        title: "服务器巡检与受控运维",
+        body: "对纳管 SSH 资产按周期巡检运行状态与关键配置，分析异常日志并通知资产负责人，变更操作经审批后执行并留痕。",
+        outcome: "交付物：周期巡检报告 + 审批留痕变更记录",
+      },
+    ],
+    enterpriseArchOverline: "CLOUD-NATIVE ARCHITECTURE",
+    enterpriseArchTitle: "云原生架构与私有化交付",
+    enterpriseArchLead:
+      "基于 Kubernetes 声明式编排、控制面与数据面分离、统一运行时与隔离沙箱构建，适配企业内网与安全评审。",
+    enterpriseArchSpecs: [
+      {
+        badge: "K8S + HELM",
+        title: "声明式编排与离线交付",
+        body: "全栈组件收编于 zhiyuan-stack Helm 伞图，由 de-operator 调和实例。提供离线镜像包导入企业私有 Harbor，支持无公网内网集群运行。",
+      },
+      {
+        badge: "ZERO-SECRET EDGE",
+        title: "控制面与数据面分离",
+        body: "AEP 控制面负责企业身份、数据范围与授权；模型请求经网关鉴权并由服务端注入上游凭证，密钥不下发至 Agent 运行环境或客户端，支持商用与私有模型路由。",
+      },
+      {
+        badge: "ISOLATED RUNTIME",
+        title: "统一运行时与硬隔离沙箱",
+        body: "统一 pi-durable 运行时以个人与企业双模承载；个人工作区支持容器与 Firecracker microVM 内核级隔离，代码与文档执行走独立沙箱网关。",
+      },
+      {
+        badge: "AUDIT & DECOUPLED STATE",
+        title: "状态分层解耦与合规审计",
+        body: "会话存储、长期记忆、企业知识库与工作区磁盘相互隔离，私人对话默认不进入公共库。统一输出身份映射、委托链路、审批与模型调用审计记录。",
+      },
+    ],
+    enterpriseArchNote:
+      "具体部署拓扑、离线镜像清单、模型网关与硬件隔离配置按客户集群条件在方案评审阶段确认。",
     enterpriseDocsAction: "阅读企业版产品说明",
     enterpriseDocsHref: "/docs/guide/what-is-zhiyuan",
     contactAction: "讨论企业试点",
     scope: "功能状态、部署方式、数据范围与验收标准在项目评估中确认，交付内容以合同约定为准。",
-    architectureTitle: "边界与原则",
+    architectureTitle: "治理边界与原则",
     architectureLead:
-      "AI Native 运作不等于取消人工决策。岗位员工与个人搭档分轨；能力开放、模型与工具调用及对外写入，均以企业策略与审批为准。",
+      "岗位数字员工、个人搭档与人类负责者分责运行；权限校验遵循默认拒绝（fail-closed），不因接入组织上下文而扩大可见范围。",
     architecture: [
-      { title: "岗位员工 ≠ 个人搭档", items: "数字员工按岗位或服务范围配属 / 个人搭档固定属于一个账号 / 二者身份与权限不混用" },
-      { title: "治理先于执行", items: "权限与审批定义可执行范围 / 对话内可完成审批与结果回写 / 未批准不执行对外写入" },
-      { title: "权限与留痕", items: "企业身份决定可见数据与可调用工具 / 受管工具检查请求者数据范围 / 操作事件供运行与合规排查" },
+      { title: "逻辑统一、执行分责", items: "数字员工按岗位或服务范围配属 / 个人搭档归属单个账号 / 每项任务保持唯一当前承接主体" },
+      { title: "按请求者裁剪视野", items: "服务端校验原请求者身份与数据范围 / 跨人跨部门委托不提权 / 敏感外发与变更未经批准不执行" },
+      { title: "私域隔离、正式产物入脑", items: "私聊、草稿与个人工作区默认不入公共库 / 仅经确认的正式交付与受权知识沉淀 / 事实来源与模型记忆分离" },
     ],
     deliveryOverline: "LANDING",
     deliveryTitle: "怎么落地",
     delivery: [
       {
-        title: "私有化或内网演示",
-        body: "在隔离环境演示 Web 对话与管理端，确认部署条件、网络与数据边界。",
+        title: "岗位梳理与内网演示",
+        body: "在隔离环境演示员工工作台与管理后台，确定试点岗位、典型任务、网络边界与成果验收标准。",
       },
       {
-        title: "岗位试点",
-        body: "选定岗位、典型任务与参与人数，约定验收标准，并列出试点内可用能力与待开发项。",
+        title: "能力接入与权限配置",
+        body: "部署企业私有环境，接入组织架构、模型、知识库、业务连接器或通道，配置最小权限与审批规则。",
       },
       {
-        title: "纳入现有协作",
-        body: "将人机协作与治理接入现有交接、审批与管理习惯，完成试点验收后再评估人员与场景扩展。",
+        title: "真实场景试运行",
+        body: "在选定部门使用真实任务验证交付质量、权限拦截与异常处理，逐项核对验收清单。",
+      },
+      {
+        title: "持续运营与范围扩展",
+        body: "依据任务完成时长、人工转述次数与验收通过率迭代配置，试点验收后再扩展岗位与部门。",
       },
     ],
     comparisonOverline: "OPEN DESKTOP & ENTERPRISE",
@@ -442,10 +515,12 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparisonHint: "左右滑动查看对比",
     headers: ["维度", "开源桌面版", "知远企业版"],
     comparison: [
-      ["定位", "个人在本机使用开源工作台", "AI Native 经营底座与企业人机协作"],
-      ["主界面", "本机桌面应用", "Web 对话与管理端（支持私有化部署）"],
-      ["身份与权限", "用户自行配置模型与工具", "企业身份、岗位权限、模型授权与受管工具数据范围"],
-      ["起步方式", "下载安装，参考文档使用", "需求评估、岗位试点与分阶段交付"],
+      ["定位", "个人在本机使用开源工作台", "企业级数字员工运行与管理平台"],
+      ["使用入口", "macOS / Windows 桌面应用", "员工 Web 工作台、管理后台，支持接入企业邮箱与 IM 渠道"],
+      ["部署与运行", "本机安装运行，支持本地 GGUF 模型", "Kubernetes 私有化或内网离线部署，支持商用与私有化多模型统一路由"],
+      ["身份与权限", "用户自行配置模型、工具与授权目录", "企业身份、岗位配属、请求者数据范围校验、对话内审批与审计日志"],
+      ["知识与资产", "本机文件夹与个人配置 MCP 工具", "企业知识库（WeKnora）、受管业务连接器、协作空间与 SSH 资产纳管"],
+      ["起步方式", "官网下载安装，按文档配置使用", "需求评估、内网演示、岗位试点与分阶段交付"],
     ],
     contactOverline: "CONTACT",
     contactTitle: "确定第一个试点场景",
@@ -490,7 +565,6 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     platforms: [
       "macOS · Apple Silicon / Intel",
       "Windows · x64",
-      "Linux · deb / AppImage",
     ],
     showcaseOverline: "LOCAL-FIRST DESKTOP",
     showcaseTitle: "From task breakdown to file delivery in one workspace.",
@@ -584,7 +658,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       {
         title: "Data stored on device",
         body: "Session history, document indexes and settings are stored on your computer. Seriya only accesses directories you explicitly authorize.",
-        foot: "Offline mode on macOS and Linux",
+        foot: "Offline mode on macOS",
       },
       {
         title: "Local or cloud per task",
@@ -607,7 +681,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     version: "Stable",
     loading: "Loading release info…",
     unavailable: "Unable to load release info. Refresh the page or download from GitHub Releases.",
-    noLinux: "No installer for this platform in the current release.",
+    noPlatform: "No installer for this platform in the current release.",
     windowsNoteTitle: "Windows editions: ",
     windowsNote:
       "Windows comes in three editions: Lite is the smallest and has no local inference; CPU bundles CPU and Vulkan inference; CUDA is for PCs with an RTX 40-series GPU (with a CPU fallback). To run GGUF models locally, pick CPU or CUDA. All three install offline.",
@@ -626,7 +700,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     footerBrand:
       "Seriya is an open-source, local-first desktop AI companion with built-in llama.cpp inference for local file processing and multi-step tasks.",
     footerRelease: "Stable",
-    footerPlatforms: "macOS / Windows / Linux",
+    footerPlatforms: "macOS / Windows",
     footerColumns: [
       {
         title: "Product",
@@ -665,60 +739,120 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     enterpriseBadge: "SERIYA ENTERPRISE",
     enterpriseTitle: ["AI Native", "operating foundation"],
     enterpriseLead:
-      "Seriya Enterprise is an AI Native operating foundation for organizations: digital employees and human–AI collaboration reshape how decisions are made, work is executed and operations keep running.",
+      "Seriya Enterprise is a platform for running and governing digital employees. Role-based digital employees, personal companions and end-to-end access controls turn natural requests into auditable deliverables.",
     enterpriseStatus:
-      "The vision rolls out by scenario. Today: web chat and admin, with private deployment supported. Capabilities, acceptance criteria and production scope are confirmed per project.",
+      "Supports Kubernetes private and air-gapped intranet deployment, rolled out by scenario. Capabilities, integration scope and acceptance criteria are confirmed per project.",
     enterpriseVisionOverline: "AI NATIVE",
-    enterpriseVisionTitle: "AI-native enterprise operations and collaboration",
+    enterpriseVisionTitle: "Governed organizational context and human–AI collaboration",
     enterpriseVisionBody:
-      "The next stage of management is not a thin AI layer on old processes. AI becomes the default unit of production and collaboration: roles staffed with digital employees, individuals supported by companions, critical decisions inside permission and governance boundaries. Seriya Enterprise reorganizes how the business runs in an AI-native way—from pilot roles toward repeatable operating patterns, not one-off demos. AI that can be staffed, held accountable and scaled is what changes how a company competes.",
+      "Traditional hierarchies spend significant effort routing information, summarizing status and relaying context across teams. Seriya Enterprise consolidates role capabilities, personal task continuity and authorized organizational context in one governed platform: employees delegate in plain language, personal companions follow through with authorized digital employees and colleagues, and accepted deliverables accumulate as traceable organizational context inside enterprise permission boundaries. Rollout proceeds scenario by scenario without requiring upfront reorganization.",
     enterpriseAudienceTitle: "Who it is for",
     enterpriseAudienceBody:
-      "Teams bringing AI-native collaboration into how they operate, with clear permission and compliance boundaries. Typical starts are bounded pilots in sales, operations or support—not organization-wide rollout on day one.",
-    enterpriseCapabilitiesOverline: "ON THE BASE",
+      "Organizations bringing human–AI collaboration into daily operations with strict requirements for permission isolation, private deployment and compliance auditing. Typical pilots start with bounded roles such as budget consolidation, project tracking, policy Q&A or IT inspection.",
+    enterpriseCapabilitiesOverline: "CAPABILITIES",
     enterpriseCapabilitiesLead:
-      "On the AI Native foundation you get role workforce, personal assistants, and governance that keeps AI inside real operations without losing control.",
-    enterpriseBenefitsTitle: "Capability path",
+      "Four capability layers covering digital employees, personal companions, durable tasks, enterprise connectors and compliance auditing.",
+    enterpriseBenefitsTitle: "Core capability stack",
     enterpriseBenefits: [
       {
-        title: "Digital employees",
-        body: "AI labor in the role structure: configured by remit with enterprise identity, duty boundaries and permissions; specialist execution for authorized requesters.",
+        title: "Role digital employees and personal companions",
+        body: "Digital employees are assigned to departments, teams or roles with knowledge bases, connectors and tools that can be handed over cleanly. Personal companions belong to one enterprise account with an isolated workspace for multi-day follow-ups, email handling and cross-person coordination.",
       },
       {
-        title: "Personal companion",
-        body: "Individual-side assistant bound to one account for long-running goals and continuity. Separate from role-based digital employees—no shared role staffing or permissions.",
+        title: "Natural delegation and durable task lifecycle",
+        body: "Identifies goals, owners and deadlines, with one-off and recurring schedules. Works across the employee web workbench, enterprise email, authorized group chats and voice, returning deliverables to the original thread with version review and revision loops.",
       },
       {
-        title: "Approval and governance",
-        body: "Permission boundaries, model and tool authorization, in-conversation approval and write-back: critical actions stay inside the governance frame; outbound writes do not run without approval.",
+        title: "Enterprise connectors, knowledge base and IT assets",
+        body: "Connects enterprise knowledge bases (WeKnora), internal APIs and MCP tools to produce structured deliverables. Supports managed SSH servers for scheduled health checks and log analysis, separating read-only queries from approved changes.",
+      },
+      {
+        title: "Permission isolation, approval and full audit trail",
+        body: "Enforces the original requester's identity and data scope on every tool and document access, preventing privilege escalation during delegation. Sensitive outbound actions and changes run through in-thread approval cards with end-to-end audit records.",
       },
     ],
+    enterpriseScenariosOverline: "SCENARIOS",
+    enterpriseScenariosTitle: "Typical enterprise scenarios",
+    enterpriseScenariosLead:
+      "Start with high-frequency, clearly scoped role workflows judged by inspectable deliverables.",
+    enterpriseScenarios: [
+      {
+        kicker: "Cross-team coordination · Finance / Operations",
+        title: "Budget consolidation and follow-up",
+        body: "Splits departmental tasks after confirming reporting rules, gathers inputs via messages and email, flags discrepancies and sends scheduled reminders or escalations for overdue responses.",
+        outcome: "Deliverables: Consolidated budget sheet + open gaps list",
+      },
+      {
+        kicker: "Team delivery · Projects / Execution",
+        title: "Project tracking and deliverable review",
+        body: "Tracks tasks, owners and deadlines across authorized project groups and collaboration spaces, summarizes blockers on schedule and supports in-thread deliverable review or revision requests.",
+        outcome: "Deliverables: Live progress view + traceable version history",
+      },
+      {
+        kicker: "Technical operations · IT / SRE",
+        title: "Server inspection and governed maintenance",
+        body: "Runs scheduled status and configuration checks on managed SSH servers, analyzes error logs, alerts asset owners and executes approved recovery actions with full audit logs.",
+        outcome: "Deliverables: Scheduled inspection report + approved change log",
+      },
+    ],
+    enterpriseArchOverline: "CLOUD-NATIVE ARCHITECTURE",
+    enterpriseArchTitle: "Cloud-native architecture and private deployment",
+    enterpriseArchLead:
+      "Built on declarative Kubernetes orchestration, strict control/data plane separation, a unified runtime and isolated sandboxes for enterprise security review.",
+    enterpriseArchSpecs: [
+      {
+        badge: "K8S + HELM",
+        title: "Declarative orchestration and offline delivery",
+        body: "Full stack packaged in the zhiyuan-stack Helm umbrella chart with de-operator reconciling instances. Offline image bundles import into private Harbor registries for air-gapped intranet clusters.",
+      },
+      {
+        badge: "ZERO-SECRET EDGE",
+        title: "Control plane and data plane separation",
+        body: "AEP manages enterprise identity, data scope and authorization. Model traffic authenticates at the gateway where upstream credentials are injected server-side—never exposed to agent containers or clients—routing across commercial and private models.",
+      },
+      {
+        badge: "ISOLATED RUNTIME",
+        title: "Unified runtime and isolated sandboxes",
+        body: "The unified pi-durable runtime serves both personal and enterprise modes. Personal workspaces support container and Firecracker microVM isolation; code and document tasks run in a dedicated sandbox gateway.",
+      },
+      {
+        badge: "AUDIT & DECOUPLED STATE",
+        title: "Decoupled state and compliance auditing",
+        body: "Session storage, long-term memory, enterprise knowledge bases and workspace disks are isolated so private chats never leak into shared knowledge. Exports structured audit events covering identity, delegation, approvals and model calls.",
+      },
+    ],
+    enterpriseArchNote:
+      "Exact deployment topology, offline image BOM, model gateway routing and isolation profile are confirmed against your cluster requirements during solution review.",
     enterpriseDocsAction: "Read the enterprise product overview",
     enterpriseDocsHref: "/en/docs/guide/what-is-seriya",
     contactAction: "Discuss a pilot",
     scope: "Feature availability, deployment, data scope and acceptance criteria are confirmed during evaluation. The contract defines deliverables.",
-    architectureTitle: "Boundaries",
+    architectureTitle: "Governance boundaries",
     architectureLead:
-      "AI-native operations do not remove human decision-making. Role employees and personal companions stay on separate tracks; capability exposure, models, tools and outbound writes follow enterprise policy and approval.",
+      "Role digital employees, personal companions and human owners operate with clear accountability. Permission checks fail closed so organizational context never widens access.",
     architecture: [
-      { title: "Role employee ≠ personal companion", items: "Digital employees by role or service scope / Companions tied to one account / Identities and permissions stay separate" },
-      { title: "Governance before execution", items: "Permissions and approval define what may run / Approvals and outcomes can complete in conversation / No outbound write until approved" },
-      { title: "Permissions and records", items: "Enterprise identity sets data and tool access / Managed tools check requester scope / Events support operations and compliance review" },
+      { title: "Unified view, split accountability", items: "Digital employees assigned by role or service scope / Personal companions bound to one account / Each task has one active owner at a time" },
+      { title: "Requester-scoped visibility", items: "Server verifies original requester identity and data scope / Delegation never escalates privileges / Outbound writes and changes wait for approval" },
+      { title: "Private isolation, formal knowledge only", items: "Private chats, drafts and personal workspaces stay out of shared context / Only accepted deliverables and authorized knowledge enter shared context / Source citations stay separate from summaries" },
     ],
     deliveryOverline: "LANDING",
     deliveryTitle: "How to land",
     delivery: [
       {
-        title: "Private or intranet demo",
-        body: "Demonstrate web chat and admin in an isolated environment. Confirm deployment requirements, networking and data boundaries.",
+        title: "Role scoping and intranet demo",
+        body: "Demonstrate the employee workbench and admin console in an isolated environment. Define pilot roles, typical tasks, network boundaries and acceptance criteria.",
       },
       {
-        title: "Role pilot",
-        body: "Pick roles, representative tasks and participants. Agree acceptance criteria and list capabilities in scope versus follow-on work.",
+        title: "Integration and policy setup",
+        body: "Deploy in your private environment, connect directory, models, knowledge bases, business connectors or channels, and configure least-privilege approval rules.",
       },
       {
-        title: "Fit existing collaboration",
-        body: "Connect human–AI workflows and governance to current handoffs, approval and management habits. Expand users and scenarios after pilot acceptance.",
+        title: "Real-workflow pilot",
+        body: "Run real tasks in the selected department to verify deliverable quality, permission enforcement and exception handling against the acceptance checklist.",
+      },
+      {
+        title: "Ongoing operations and expansion",
+        body: "Iterate based on completion time, manual handoffs and acceptance rate, then expand to additional roles and departments after pilot sign-off.",
       },
     ],
     comparisonOverline: "OPEN DESKTOP & ENTERPRISE",
@@ -726,10 +860,12 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparisonHint: "Scroll to compare",
     headers: ["Dimension", "Open-source desktop", "Seriya Enterprise"],
     comparison: [
-      ["Focus", "Individual use of the open desktop companion on a local machine", "AI Native operating foundation and governed human–AI operations"],
-      ["Primary UI", "Local desktop app", "Web chat and admin (private deployment supported)"],
-      ["Identity & access", "User-configured models and tools", "Enterprise identity, role permissions, model authorization and managed-tool data scope"],
-      ["Getting started", "Download and follow the documentation", "Evaluation, role pilot and phased delivery"],
+      ["Focus", "Individual use of the open desktop companion on a local machine", "Enterprise platform for running and governing digital employees"],
+      ["Entry points", "macOS / Windows desktop app", "Employee web workbench, admin console, plus enterprise email and IM channels"],
+      ["Deployment", "Local install with optional local GGUF inference", "Private or air-gapped Kubernetes deployment with multi-model gateway routing"],
+      ["Identity & access", "User-configured models, tools and authorized folders", "Enterprise identity, role assignment, requester data-scope checks, in-thread approvals and audit logs"],
+      ["Knowledge & assets", "Local folders and user-configured MCP tools", "Enterprise knowledge base (WeKnora), managed connectors, collaboration spaces and SSH asset management"],
+      ["Getting started", "Download from the website and follow the docs", "Evaluation, intranet demo, role pilot and phased delivery"],
     ],
     contactOverline: "CONTACT",
     contactTitle: "Define your first pilot",

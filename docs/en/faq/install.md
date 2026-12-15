@@ -7,12 +7,12 @@ Download the version for your operating system from the homepage of the official
 | Edition | Platforms | Best for |
 | --- | --- | --- |
 | Lite | Windows only | Cloud models only, no local inference; smallest installer |
-| CPU | Windows, Linux, macOS (Apple Silicon and Intel) | Running GGUF models locally. Windows/Linux bundle CPU and Vulkan inference; macOS uses Metal |
-| CUDA | Windows, Linux | PCs with an NVIDIA RTX 40-series GPU; bundles CUDA inference and falls back to the CPU when the GPU is unavailable |
+| CPU | Windows, macOS (Apple Silicon and Intel) | Running GGUF models locally. Windows bundles CPU and Vulkan inference; macOS uses Metal |
+| CUDA | Windows only | PCs with an NVIDIA RTX 40-series GPU; bundles CUDA inference and falls back to the CPU when the GPU is unavailable |
 
-macOS and Linux have no lite edition. Every edition bundles its components offline, so installation downloads nothing extra.
+macOS has no lite edition. Every edition bundles its components offline, so installation downloads nothing extra.
 
-The homepage download section offers the Windows lite, CPU and CUDA installers; switch editions on the Windows card to download. macOS and Linux get the CPU edition there, and the Linux CUDA edition is available under "Release notes". The CUDA edition is for PCs with an RTX 40-series GPU and falls back to the CPU when the GPU is unavailable. Per-edition installers are available starting with the first release built with edition support; earlier releases have a single installer per platform.
+The homepage download section offers the Windows lite, CPU and CUDA installers; switch editions on the Windows card to download. macOS gets the CPU edition there. The CUDA edition is for PCs with an RTX 40-series GPU and falls back to the CPU when the GPU is unavailable. Per-edition installers are available starting with the first release built with edition support; earlier releases have a single installer per platform.
 
 ## Windows
 
@@ -43,9 +43,8 @@ To remove everything, delete these two folders manually after uninstalling.
 | --- | --- |
 | Windows | `%APPDATA%\ZhiYuanAgent` |
 | macOS | `~/Library/Application Support/ZhiYuanAgent` |
-| Linux | `~/.config/ZhiYuanAgent` |
 
-On macOS and Linux, local models are stored by default under `models/llamacpp` inside the application data.
+On macOS, local models are stored by default under `models/llamacpp` inside the application data.
 
 ## Troubleshooting
 

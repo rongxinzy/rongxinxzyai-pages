@@ -29,9 +29,21 @@
   --color-mist: #f8fafc;
   --color-ink: #090d16;
   --color-muted: #525c71;
-  --color-accent: #0f172a;
-  --color-accent-2: #2563eb;
+  /* 唯一品牌色：天顶蓝，呼应首屏云层。白底对比 5.2:1，可作正文链接色。
+     主行动按钮仍用 ink；accent 只承担强调、链接、焦点与进度。 */
+  --color-accent: #2563eb;
+  /* 仅用于渐变末端与装饰，不作白底文字色。 */
+  --color-accent-2: #38bdf8;
+  /* 语义色：只表示状态，不作装饰。 */
+  --color-positive: #047857;
+  --color-caution: #b45309;
   --color-hairline: rgb(15 23 42 / var(--hairline-alpha));
+
+  /* 字号阶梯。小于 13px 一律 text-micro（随 1x 屏抬升）。 */
+  --text-micro: var(--fs-micro);
+  --text-micro--line-height: 1.5;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.6;
 
   --font-sans:
     "Geist Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -100,7 +112,7 @@
   }
 
   ::selection {
-    background-color: rgb(15 23 42 / 0.12);
+    background-color: rgb(37 99 235 / 0.16);
     color: var(--color-ink);
   }
 
@@ -274,17 +286,18 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(88px / var(--beam-scale, 1));
-  height: calc(14px / var(--beam-scale, 1));
+  /* 光斑贴着 0.6px 路径走：细、短、只用品牌色，读作沿线流动的光，不读作污渍。 */
+  width: calc(64px / var(--beam-scale, 1));
+  height: calc(2px / var(--beam-scale, 1));
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(15 23 42 / 0.6) 35%,
-    rgb(37 99 235 / 0.45) 65%,
+    rgb(56 189 248 / 0.5) 40%,
+    rgb(37 99 235 / 0.85) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 calc(20px / var(--beam-scale, 1)) rgb(15 23 42 / 0.22);
+  box-shadow: 0 0 calc(8px / var(--beam-scale, 1)) rgb(37 99 235 / 0.25);
   offset-rotate: auto;
   offset-anchor: center;
   animation: oss-beam-travel linear infinite;
@@ -325,8 +338,10 @@
     --color-mist: #181e2a;
     --color-ink: #f3f5f8;
     --color-muted: #c5cedb;
-    --color-accent: #f3f5f8;
+    --color-accent: #9cc0ff;
     --color-accent-2: #8eb7ff;
+    --color-positive: #6ee7b7;
+    --color-caution: #fcd34d;
     --color-hairline: rgb(243 245 248 / var(--hairline-alpha));
     color-scheme: dark;
   }

@@ -7,12 +7,12 @@
 | 版本 | 平台 | 适合 |
 | --- | --- | --- |
 | 轻量版（lite） | 仅 Windows | 只使用云端模型，不需要本地推理，安装包最小 |
-| CPU 版 | Windows、Linux、macOS（Apple Silicon 与 Intel） | 需要在本机运行 GGUF 模型。Windows/Linux 内置 CPU 与 Vulkan 推理，macOS 使用 Metal |
-| CUDA 版 | Windows、Linux | 配备 NVIDIA RTX 40 系列显卡的电脑，内置 CUDA 推理，无法使用显卡时自动回退到 CPU |
+| CPU 版 | Windows、macOS（Apple Silicon 与 Intel） | 需要在本机运行 GGUF 模型。Windows 内置 CPU 与 Vulkan 推理，macOS 使用 Metal |
+| CUDA 版 | 仅 Windows | 配备 NVIDIA RTX 40 系列显卡的电脑，内置 CUDA 推理，无法使用显卡时自动回退到 CPU |
 
-macOS 和 Linux 没有轻量版。所有版本都离线内置所需组件，安装时不需要再下载。
+macOS 没有轻量版。所有版本都离线内置所需组件，安装时不需要再下载。
 
-首页下载区提供 Windows 轻量版、CPU 版和 CUDA 版三个安装包，在 Windows 卡片上切换版本即可下载；macOS 和 Linux 提供 CPU 版，Linux CUDA 版可在“版本记录”中下载。CUDA 版适用于配备 RTX 40 系列显卡的电脑，显卡不可用时会自动回退到 CPU。按版本分发的安装包从第一个包含多版本构建的发布开始提供，更早的版本只有单一安装包。
+首页下载区提供 Windows 轻量版、CPU 版和 CUDA 版三个安装包，在 Windows 卡片上切换版本即可下载；macOS 提供 CPU 版。CUDA 版适用于配备 RTX 40 系列显卡的电脑，显卡不可用时会自动回退到 CPU。按版本分发的安装包从第一个包含多版本构建的发布开始提供，更早的版本只有单一安装包。
 
 ## Windows
 
@@ -43,9 +43,8 @@ Windows 上从系统“设置 → 应用”卸载知远。卸载会删除程序�
 | --- | --- |
 | Windows | `%APPDATA%\ZhiYuanAgent` |
 | macOS | `~/Library/Application Support/ZhiYuanAgent` |
-| Linux | `~/.config/ZhiYuanAgent` |
 
-macOS 和 Linux 的本地模型默认保存在应用数据下的 `models/llamacpp`。
+macOS 的本地模型默认保存在应用数据下的 `models/llamacpp`。
 
 ## 遇到问题
 

@@ -46,16 +46,11 @@ function isRelease(value: unknown): value is SiteRelease {
       isReleaseArtifact(artifacts.windowsCuda)) &&
     (artifacts.macos === undefined || isReleaseArtifact(artifacts.macos)) &&
     (artifacts.macosIntel === undefined ||
-      isReleaseArtifact(artifacts.macosIntel)) &&
-    (artifacts.linux === undefined || isReleaseArtifact(artifacts.linux)) &&
-    (artifacts.linuxAppImage === undefined ||
-      isReleaseArtifact(artifacts.linuxAppImage))
+      isReleaseArtifact(artifacts.macosIntel))
   );
 }
 
-function detectPlatform():
-  | Exclude<SitePlatform, "linuxAppImage" | "macosIntel">
-  | undefined {
+function detectPlatform(): Exclude<SitePlatform, "macosIntel"> | undefined {
   const agent = navigator.userAgent.toLowerCase();
   // Desktop-mode iPadOS reports a Mac user agent; none of these packages run on mobile.
   if (
@@ -64,7 +59,6 @@ function detectPlatform():
   )
     return undefined;
   if (agent.includes("mac")) return "macos";
-  if (agent.includes("linux")) return "linux";
   if (agent.includes("windows")) return "windows";
   return undefined;
 }

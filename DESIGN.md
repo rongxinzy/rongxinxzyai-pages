@@ -11,14 +11,33 @@ CloudShader（`src/effects/CloudShader.tsx`）：零依赖原生 WebGL 云层 sh
 | Token | 值 | 用途 |
 |---|---|---|
 | ground | `#ffffff` | 主地面 |
-| mist | `#f6f8fb` | 分区交替 |
-| ink | `#0c1222` | 正文墨色 |
-| muted | `#5b6478` | 次级文字（白底 ≥4.5:1） |
-| accent | `#4f46e5` | 主行动、强调 |
-| accent-2 | `#0ea5e9` | 辅助强调（不作白底正文色） |
-| hairline | `rgb(12 18 34 / 0.08)` | 唯一边线，1x 屏升至 0.14 |
+| mist | `#f8fafc` | 分区交替 |
+| ink | `#090d16` | 正文墨色；主行动按钮底色 |
+| muted | `#525c71` | 次级文字（白底 ≥4.5:1） |
+| accent | `#2563eb` | 唯一品牌色：小标签、链接、编号、图标、焦点环、进度。不作按钮底色 |
+| accent-2 | `#38bdf8` | 仅作渐变末端与光束，不作文字色 |
+| positive / caution | `#047857` / `#b45309` | 只表示状态（已安装、运行中 / 不含本地推理），不作装饰 |
+| hairline | `rgb(15 23 42 / 0.08)` | 唯一边线，1x 屏升至 0.14 |
 
-字体：Geist Variable（显示+正文）、JetBrains Mono Variable（仅代码/日志/数据）。小于 13px 的字号一律 `var(--fs-micro)`（11px，1x 屏 12px）。
+禁止直接写 Tailwind 色板（sky-*、emerald-*、amber-* 等）。路线图暗色模式在 `.roadmap-root` 内覆盖同名 token。
+
+字体：Geist Variable（显示+正文）、JetBrains Mono Variable（仅代码/日志/数据/小标签）。
+
+字号 token：`text-micro`（小于 13px 的唯一写法，11px，1x 屏 12px）、`text-caption`（13px）。不写 `text-[var(--fs-micro)]`：Tailwind v4 会把它解析成颜色。自定义字号已在 `src/lib/utils.ts` 登记给 tailwind-merge，新增字号 token 时同步登记，否则 `cn()` 会把它当颜色丢弃。
+
+## 区块标题
+
+`src/editorial/SectionHead.tsx` 是全站区块标题的唯一写法：品牌色短线 + mono 小标签（`text-micro`，字距 0.14em）、`clamp(28px,3.4vw,40px)` 标题、导语。文档与博客 h1 用同一标题阶梯。
+
+## 版式
+
+首页与企业页不连续使用「标题 + 三张等大卡片」。可用版式：
+
+- 主次卡片：一张主卡（lg 7/12）配两张次卡（本地模型区）。演示读数放在主卡内，只读，不画滑块把手。
+- 吸顶编号列表：左侧标题 sticky，右侧发丝线分隔的编号条目（原则区、企业能力区）。
+- 丝线网格：1px 间隙拼成的 2×2 格（企业架构区）。
+- 顶线分栏：无卡片的三栏，每栏一条 ink 顶线（企业边界区）。
+- 索引列表：日期左栏 + 标题摘要（博客列表）。
 
 ## 组件语法（`src/effects/`）
 
@@ -36,6 +55,7 @@ TextGenerateEffect（首屏大标题逐词浮现）、MovingBorderButton（主 C
 
 ## 规则
 
+- 组件语法中 CardSpotlight 已不在首页与企业页使用；BackgroundBeams 必须带遮罩，光束避开文字区。
 - 一次海拔：hairline 边或柔和阴影（`0 20px 60px rgb(12 18 34 / 0.10)`）二选一，不叠加。卡片圆角 12–16px，pill 只用于小控件。
 - 玻璃芯片用 `.glass-chip`（白底 0.72 + blur 12px，`@supports` 实底兜底）。
 - 数字用 `.tnum`。不用文字渐变、不用 emoji 当图标（`src/editorial/icons.tsx` 1.5 stroke SVG）。

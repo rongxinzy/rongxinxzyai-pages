@@ -53,24 +53,25 @@ A task usually goes through the following process:
 
 If this is your first time using Seriya, it is recommended to complete the [Quick Start](./quick-start.md) first, configure a model, [create your first Work Page](./first-work-page.md), and then start with a small, clearly scoped task.
 
-## Enterprise: Persona Agent and enterprise governance
+## Enterprise: Digital employee platform and governance
 
-The open-source desktop edition is for individuals working on their own computer. The enterprise product brings together personal companions, departmental digital employees and enterprise governance for work across employees and departments.
+The open-source desktop edition is for individuals working on their own computer. Seriya Enterprise is built for production use and cross-team collaboration, combining role-based digital employees, personal companions and end-to-end governance.
 
-- **Personal companion (Persona Agent)**: serves a specific user, carrying context across goals, materials and follow-ups to support daily work.
-- **Departmental digital employee**: a specialist with department-specific knowledge, models and tools. It handles defined business tasks and delivers results to the requester. Employees can assign work directly; personal companions can also make requests within the collaboration design.
-- **Enterprise governance**: manages enterprise identity and model authorization. Managed business tools check the requester's data scope, and operation events support troubleshooting.
+- **Role digital employees**: assigned to departments, teams or roles with enterprise knowledge bases (WeKnora), business connectors and MCP tools. Role capabilities stay maintainable and transferable across owner changes.
+- **Personal companions**: bound to one enterprise account with an isolated personal workspace (supporting container and Firecracker microVM isolation) for multi-day follow-ups, email handling and cross-person coordination.
+- **Natural delegation and durable tasks**: connects the employee web workbench, enterprise email, authorized group chats and voice, supporting one-off and recurring schedules, follow-up reminders and in-thread deliverable review.
+- **Enterprise governance and cloud-native deployment**: packaged on Kubernetes (`zhiyuan-stack` Helm chart) for private and air-gapped intranet deployment. The AEP control plane enforces original requester identity and data scope so delegation never escalates privileges. Model credentials are injected at the gateway rather than agent containers, private chats stay out of shared knowledge, and sensitive outbound or SSH actions require in-thread approval with full audit logs.
 
-Task completion efficiency, response time and operational reliability are the priorities. Governance provides access and execution boundaries for collaboration.
+### Typical scenarios
 
-### Personal Workspace
-
-The multi-companion design provides a Personal Workspace for each user. That user's companions share workspace files and browser sign-in state; workspaces are isolated between users. Each companion maintains its own memory, with authorization required for sharing between companions. This is the runtime product design; available capabilities are confirmed within each project.
+- **Budget consolidation and follow-up**: splits departmental tasks by reporting rules, collects inputs via messages and email, flags discrepancies and sends overdue reminders.
+- **Project tracking and deliverable review**: tracks tasks, owners and deadlines across authorized project groups and collaboration spaces, summarizing blockers with versioned review loops.
+- **Server inspection and governed maintenance**: runs scheduled status and log checks on managed SSH servers, alerts asset owners and executes approved changes with audit records.
 
 ### Delivery scope
 
-Enterprise delivery is phased by use case. Resuming ongoing tasks, shared environments for multiple companions and collaboration across employees require individual assessment of feature status and acceptance criteria. The enterprise product is separate from the open-source desktop download and installation guide.
+Enterprise delivery is phased by scenario. Deployment topology, offline image BOM, model gateway routing, task resumption and cross-employee collaboration are confirmed item by item during project evaluation. The enterprise product is separate from the open-source desktop download and installation guide.
 
-A pilot defines departments, typical tasks, data scope, connected systems and acceptance criteria. Data flows depend on deployment and the configured models and tools. Desktop storage descriptions do not apply to every enterprise deployment.
+A pilot defines departments, typical tasks, data scope, connected systems and acceptance criteria. Data flows depend on deployment and configured models and tools; desktop local-storage descriptions do not apply to enterprise deployments.
 
 See the [enterprise page](/en/enterprise/) for the product overview and contact details.

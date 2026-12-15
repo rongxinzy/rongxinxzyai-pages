@@ -8,18 +8,13 @@ import type {
 import { GITHUB, type EditorialCopy } from "./copy";
 import { Icon } from "./icons";
 import { cn } from "../lib/utils";
+import { SectionHead } from "./SectionHead";
 
-type DownloadPlatform =
-  Exclude<SitePlatform, "linuxAppImage" | "macosIntel"> | "linuxAppImage";
+type DownloadPlatform = Exclude<SitePlatform, "macosIntel">;
 
-const PLATFORM_ICONS: Record<
-  DownloadPlatform,
-  "apple" | "monitor" | "windows" | "linux"
-> = {
+const PLATFORM_ICONS: Record<DownloadPlatform, "apple" | "windows"> = {
   macos: "apple",
   windows: "windows",
-  linux: "linux",
-  linuxAppImage: "linux",
 };
 
 type WindowsEdition = "lite" | "cpu" | "cuda";
@@ -74,7 +69,7 @@ export function Downloads({
   copy: EditorialCopy;
   release: SiteRelease | null;
   status: SiteReleaseStatus;
-  preferredPlatform?: Exclude<SitePlatform, "linuxAppImage" | "macosIntel">;
+  preferredPlatform?: Exclude<SitePlatform, "macosIntel">;
 }) {
   const [macArch, setMacArch] = useState<"arm64" | "x64">(detectMacArch);
   const [windowsEdition, setWindowsEdition] = useState<WindowsEdition>("lite");
@@ -123,23 +118,10 @@ export function Downloads({
         `${editionLabels[activeWindowsEdition].name} · ${editionLabels[activeWindowsEdition].note}`,
       ],
     },
-    {
-      id: "linux",
-      title: "Linux",
-      detail: "Ubuntu / Debian",
-      meta: [".deb"],
-    },
-    {
-      id: "linuxAppImage",
-      title: "Linux",
-      detail: locale === "en" ? "Generic Linux" : "通用 Linux 发行版",
-      meta: [".AppImage"],
-    },
   ];
 
   function artifactOf(id: DownloadPlatform) {
     if (!release) return undefined;
-    if (id === "linuxAppImage") return release.artifacts.linuxAppImage;
     if (id === "windows") return windowsArtifactOf(activeWindowsEdition);
     if (id === "macos") {
       return macArch === "x64"
@@ -170,21 +152,13 @@ export function Downloads({
       aria-labelledby="download-title"
     >
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-2xl">
-          <span className="font-mono text-[var(--fs-micro)] tracking-[0.18em] text-accent uppercase">
-            {copy.downloadOverline}
-          </span>
-          <h2
-            id="download-title"
-            className="mt-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl"
-          >
-            {copy.downloadTitle}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-            {copy.downloadLead}
-          </p>
-        </div>
-        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-hairline bg-mist px-4 py-2 text-[13px] text-muted">
+        <SectionHead
+          id="download-title"
+          overline={copy.downloadOverline}
+          title={copy.downloadTitle}
+          lead={copy.downloadLead}
+        />
+        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-caption text-muted">
           <Icon name="check-circle" size={16} className="text-accent" />
           {copy.downloadAssurance}
         </span>
@@ -217,7 +191,7 @@ export function Downloads({
       </p>
 
       <div
-        className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-6 grid gap-4 sm:grid-cols-2"
         aria-busy={status === "loading"}
       >
         {platforms.map((platform) => {
@@ -230,7 +204,9 @@ export function Downloads({
             <article
               className={cn(
                 "flex flex-col rounded-2xl border bg-white p-5",
-                isPreferred ? "border-accent" : "border-hairline",
+                isPreferred
+                  ? "border-accent/50 ring-1 ring-accent/20"
+                  : "border-hairline",
               )}
               key={platform.id}
             >
@@ -247,7 +223,7 @@ export function Downloads({
                     <Icon name={PLATFORM_ICONS[platform.id]} size={22} />
                   </span>
                   {isPreferred ? (
-                    <span className="rounded-full bg-ink px-2.5 py-1 text-[var(--fs-micro)] font-medium text-white shadow-sm">
+                    <span className="rounded-full bg-ink px-2.5 py-1 text-micro font-medium text-white shadow-sm">
                       {locale === "en" ? "Recommended" : "推荐"}
                     </span>
                   ) : null}
@@ -334,7 +310,7 @@ export function Downloads({
                         platform.id === "windows" &&
                           index === 1 &&
                           activeWindowsEdition === "lite"
-                          ? "text-amber-700"
+                          ? "text-caution"
                           : "text-muted",
                       )}
                     >
@@ -362,23 +338,15 @@ export function Downloads({
                           ? locale === "en"
                             ? `Download .dmg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
                             : `下载 .dmg · ${macArch === "arm64" ? "Apple Silicon" : "Intel"}`
-                          : platform.id === "windows"
-                            ? locale === "en"
-                              ? `Download .exe · ${editionLabels[activeWindowsEdition].name}`
-                              : `下载 .exe · ${editionLabels[activeWindowsEdition].name}`
-                            : platform.id === "linux"
-                              ? locale === "en"
-                                ? "Download .deb"
-                                : "下载 .deb"
-                              : locale === "en"
-                                ? "Download AppImage"
-                                : "下载 AppImage"}
+                          : locale === "en"
+                            ? `Download .exe · ${editionLabels[activeWindowsEdition].name}`
+                            : `下载 .exe · ${editionLabels[activeWindowsEdition].name}`}
                       </span>
                     </a>
                     {platform.id === "macos" && altMacArtifact ? (
                       <p className="mt-2 text-center">
                         <a
-                          className="text-[12px] text-muted transition-colors hover:text-ink hover:underline"
+                          className="text-micro text-muted transition-colors hover:text-ink hover:underline"
                           href={altMacArtifact.url}
                         >
                           {macArch === "arm64"
@@ -400,7 +368,7 @@ export function Downloads({
                             return (
                               <p className="mt-2 text-center" key={edition}>
                                 <a
-                                  className="text-[12px] text-muted transition-colors hover:text-ink hover:underline"
+                                  className="text-micro text-muted transition-colors hover:text-ink hover:underline"
                                   href={other.url}
                                 >
                                   {locale === "en"
@@ -422,7 +390,7 @@ export function Downloads({
                     className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
                     href={`${GITHUB}/releases`}
                   >
-                    {release ? copy.noLinux : copy.releases}
+                    {release ? copy.noPlatform : copy.releases}
                   </a>
                 )}
               </div>
@@ -431,11 +399,11 @@ export function Downloads({
         })}
       </div>
 
-      <p className="mt-4 text-[var(--fs-micro)] text-muted">
+      <p className="mt-4 text-micro text-muted">
         {copy.signingNote}
       </p>
 
-      <div className="mt-6 flex flex-col gap-4 rounded-xl border-l border-accent bg-mist p-5 md:flex-row md:items-center md:justify-between">
+      <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-hairline bg-white p-5 md:flex-row md:items-center md:justify-between md:gap-10">
         <div className="flex items-start gap-3">
           <Icon name="info" size={18} className="mt-0.5 shrink-0 text-accent" />
           <p className="text-sm leading-relaxed text-muted">

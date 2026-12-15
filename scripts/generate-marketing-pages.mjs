@@ -45,7 +45,7 @@ const pages = [
     alternatePath: "/en/",
     title: "知远 — 开源桌面 AI 工作台，在本机运行大模型",
     description:
-      "知远是开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。内置 llama.cpp，在本机运行 GGUF 模型，也可接入兼容 OpenAI 接口的服务。支持 macOS、Windows、Linux。",
+      "知远是开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。内置 llama.cpp，在本机运行 GGUF 模型，也可接入兼容 OpenAI 接口的服务。支持 macOS、Windows。",
     heroTitle: "你的电脑，就是 AI 工作台。",
     heroLead:
       "在一个窗口中撰写报告、整理表格和修改代码。知远内置 llama.cpp，在本机运行开源模型。本地推理不向云端发送输入，联网工具按所选服务处理数据。",
@@ -63,7 +63,7 @@ const pages = [
     alternatePath: "/",
     title: "Seriya — Local-first desktop AI agent (llama.cpp, GGUF, AGPL)",
     description:
-      "Seriya is an open-source desktop AI agent for reports, spreadsheets and code. Run GGUF models locally with llama.cpp or connect OpenAI-compatible cloud APIs. macOS, Windows and Linux.",
+      "Seriya is an open-source desktop AI agent for reports, spreadsheets and code. Run GGUF models locally with llama.cpp or connect OpenAI-compatible cloud APIs. macOS and Windows.",
     heroTitle: "Your desktop, with an intelligent companion.",
     heroLead:
       "Write reports, organize spreadsheets and edit code in one window. Seriya includes llama.cpp for running open models locally. Local inference does not send inputs to cloud models, while online tools process data through the services you configure.",
@@ -80,12 +80,12 @@ const pages = [
     page: "enterprise",
     path: "/enterprise/",
     alternatePath: "/en/enterprise/",
-    title: "知远企业版 — AI Native 经营底座",
+    title: "知远企业版 — AI Native 经营底座与数字员工平台",
     description:
-      "知远企业版面向企业提供 AI Native 经营底座：数字员工与人机协作，重塑决策、落地与持续运转。Web 对话与管理端，支持私有化部署，按场景分阶段交付。",
+      "面向企业生产的数字员工运行与管理平台。通过岗位数字员工、专属个人搭档、Kubernetes 私有化部署与全链路权限治理，将自然交办转化为可追踪的业务交付。",
     heroTitle: "AI Native 经营底座",
     heroLead:
-      "知远企业版面向企业提供 AI Native 经营底座：用数字员工与人机协作，重塑组织怎么做决策、怎么落地、怎么持续运转。",
+      "面向企业生产的数字员工运行与管理平台。通过岗位数字员工、专属个人搭档与全链路权限治理，将自然交办转化为可追踪、可验收的业务交付。",
     staticAction: "讨论企业试点",
     staticHref: "/enterprise/#contact",
     imageAlt: "知远桌面工作台界面",
@@ -98,12 +98,12 @@ const pages = [
     page: "enterprise",
     path: "/en/enterprise/",
     alternatePath: "/enterprise/",
-    title: "Seriya Enterprise — AI-native operating foundation for teams",
+    title: "Seriya Enterprise — Digital Employee Platform & AI Native Foundation",
     description:
-      "Seriya Enterprise: digital employees, personal companions and governance for AI-native operations. Web chat and admin, private deployment, phased delivery by scenario.",
+      "Seriya Enterprise: platform for running and governing digital employees, personal companions, private Kubernetes deployment and end-to-end access controls.",
     heroTitle: "AI Native operating foundation",
     heroLead:
-      "Seriya Enterprise is an AI Native operating foundation for organizations: digital employees and human–AI collaboration reshape how decisions are made, work is executed and operations keep running.",
+      "Seriya Enterprise is a platform for running and governing digital employees. Role-based digital employees, personal companions and end-to-end access controls turn natural requests into auditable deliverables.",
     staticAction: "Discuss a pilot",
     staticHref: "/en/enterprise/#contact",
     imageAlt: "Seriya snowy owl companion mark",
@@ -234,7 +234,7 @@ function renderPage(page) {
       codeRepository: "https://github.com/rongxinzy/RongxinAI",
       downloadUrl: `${siteUrl}${isEnglish ? "/en/#download" : "/#download"}`,
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "Windows 10, Windows 11, macOS, Ubuntu Linux",
+      operatingSystem: "Windows 10, Windows 11, macOS",
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
       ...(isEnglish
         ? {

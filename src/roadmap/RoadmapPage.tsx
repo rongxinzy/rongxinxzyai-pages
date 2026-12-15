@@ -157,7 +157,7 @@ function Milestone({
             aria-label={`${title} ${done} / ${total}`}
           >
             <div
-              className="roadmap-progress-fill h-full w-full rounded-full bg-accent-2 motion-reduce:transition-none"
+              className="roadmap-progress-fill h-full w-full rounded-full bg-accent motion-reduce:transition-none"
               style={{ transform: `scaleX(${progress})` }}
             />
           </div>
@@ -223,10 +223,11 @@ export function RoadmapPage({ locale, copy }: { locale: SiteLocale; copy: Editor
         <header>
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[length:var(--fs-micro)] font-medium uppercase tracking-[0.18em] text-muted">
+              <p className="flex items-center gap-3 font-mono text-micro font-medium uppercase tracking-[0.14em] text-accent">
+                <span className="h-px w-6 bg-current" aria-hidden="true" />
                 {copy.roadmapBadge}
               </p>
-              <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">
+              <h1 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-ink md:text-5xl">
                 {copy.roadmapTitle}
               </h1>
             </div>

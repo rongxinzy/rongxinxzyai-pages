@@ -3,12 +3,12 @@ const DOWNLOAD_HOST = "downloads.rongxzyai.com";
 const SUCCESS_CACHE_CONTROL = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
 
 type ArtifactTarget = {
-  name: "linux" | "linuxAppImage" | "macos" | "macosIntel" | "windows" | "windowsCpu" | "windowsCuda";
-  platform: "darwin" | "linux" | "win32";
+  name: "macos" | "macosIntel" | "windows" | "windowsCpu" | "windowsCuda";
+  platform: "darwin" | "win32";
   arch: "arm64" | "x64";
   /** Variants to request in order; later entries are fallbacks for older releases. */
   variants: string[];
-  extension: ".AppImage" | ".deb" | ".dmg" | ".exe";
+  extension: ".dmg" | ".exe";
 };
 
 type UpdateArtifact = {
@@ -32,14 +32,6 @@ const ARTIFACT_TARGETS: ArtifactTarget[] = [
   { name: "windowsCuda", platform: "win32", arch: "x64", variants: ["cuda"], extension: ".exe" },
   { name: "macos", platform: "darwin", arch: "arm64", variants: ["cpu", "default"], extension: ".dmg" },
   { name: "macosIntel", platform: "darwin", arch: "x64", variants: ["cpu", "default"], extension: ".dmg" },
-  { name: "linux", platform: "linux", arch: "x64", variants: ["deb-cpu", "deb"], extension: ".deb" },
-  {
-    name: "linuxAppImage",
-    platform: "linux",
-    arch: "x64",
-    variants: ["appimage-cpu", "appimage"],
-    extension: ".AppImage",
-  },
 ];
 
 function json(data: unknown, init: ResponseInit = {}) {
@@ -91,9 +83,9 @@ function normalizeArtifact(value: unknown, target: ArtifactTarget): ReleaseArtif
   return { url: url.toString(), size: artifact.size };
 }
 
-// Releases built since the lite/cpu/cuda editions publish cpu, deb-cpu and
-// appimage-cpu; older releases (e.g. v2026.8.13) only know default, deb and
-// appimage. Try each variant in order and use the first that validates.
+// Releases built since the lite/cpu/cuda editions publish cpu; older releases
+// (e.g. v2026.8.13) only know default. Try each variant in order and use the
+// first that validates.
 async function fetchRelease(target: ArtifactTarget): Promise<ReleasePayload> {
   let lastError: unknown;
   for (const variant of target.variants) {
@@ -143,14 +135,12 @@ async function fetchReleaseVariant(target: ArtifactTarget, variant: string): Pro
 
 export async function onRequestGet(): Promise<Response> {
   try {
-    const [windows, windowsCpu, windowsCuda, macos, macosIntel, linux, linuxAppImage] = await Promise.all([
+    const [windows, windowsCpu, windowsCuda, macos, macosIntel] = await Promise.all([
       fetchRelease(ARTIFACT_TARGETS[0]),
       fetchRelease(ARTIFACT_TARGETS[1]).catch(() => null),
       fetchRelease(ARTIFACT_TARGETS[2]).catch(() => null),
       fetchRelease(ARTIFACT_TARGETS[3]).catch(() => null),
       fetchRelease(ARTIFACT_TARGETS[4]).catch(() => null),
-      fetchRelease(ARTIFACT_TARGETS[5]).catch(() => null),
-      fetchRelease(ARTIFACT_TARGETS[6]).catch(() => null),
     ]);
 
     const withVersion = (release: ReleasePayload) => ({ ...release.artifact, version: release.version });
@@ -160,12 +150,10 @@ export async function onRequestGet(): Promise<Response> {
     // Releases before the inference editions only publish the lite installer.
     if (windowsCpu?.version === windows.version) artifacts.windowsCpu = withVersion(windowsCpu);
     if (windowsCuda?.version === windows.version) artifacts.windowsCuda = withVersion(windowsCuda);
-    // Platforms ship in stages (Windows, then macOS, then Linux), so each one
-    // serves its own latest stable release; a missing platform is left out.
+    // Platforms ship in stages (Windows, then macOS), so each one serves its
+    // own latest stable release; a missing platform is left out.
     if (macos) artifacts.macos = withVersion(macos);
     if (macosIntel) artifacts.macosIntel = withVersion(macosIntel);
-    if (linux) artifacts.linux = withVersion(linux);
-    if (linuxAppImage) artifacts.linuxAppImage = withVersion(linuxAppImage);
 
     return json({
       version: windows.version,

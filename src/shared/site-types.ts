@@ -2,12 +2,7 @@ export type SiteLocale = "zh-CN" | "en";
 
 export type SitePage = "home" | "enterprise" | "roadmap";
 
-export type SitePlatform =
-  | "windows"
-  | "macos"
-  | "macosIntel"
-  | "linux"
-  | "linuxAppImage";
+export type SitePlatform = "windows" | "macos" | "macosIntel";
 
 export type SiteReleaseArtifact = {
   url: string;
@@ -22,8 +17,6 @@ export type SiteRelease = {
     windowsCuda?: SiteReleaseArtifact;
     macos?: SiteReleaseArtifact;
     macosIntel?: SiteReleaseArtifact;
-    linux?: SiteReleaseArtifact;
-    linuxAppImage?: SiteReleaseArtifact;
   };
 };
 
@@ -34,5 +27,5 @@ export type SiteSiteProps = {
   page: SitePage;
   release: SiteRelease | null;
   releaseStatus: SiteReleaseStatus;
-  preferredPlatform?: Exclude<SitePlatform, "linuxAppImage" | "macosIntel">;
+  preferredPlatform?: Exclude<SitePlatform, "macosIntel">;
 };

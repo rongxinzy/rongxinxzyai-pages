@@ -279,7 +279,7 @@ const HOME_GROUPS: Record<
 function DocsHome({ locale, ui }: { locale: DocsLocale; ui: Ui }) {
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">
+      <h1 className="text-[clamp(30px,3.6vw,40px)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink">
         {ui.homeTitle}
       </h1>
       <p className="mt-3 text-base leading-7 text-muted">{ui.homeLead}</p>
@@ -485,7 +485,7 @@ export function DocsApp() {
                 </>
               ) : (
                 <div>
-                  <h1 className="text-3xl font-semibold tracking-tight text-ink">{ui.notFound}</h1>
+                  <h1 className="text-[clamp(30px,3.6vw,40px)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink">{ui.notFound}</h1>
                   <p className="mt-3 text-base leading-7 text-muted">{ui.notFoundLead}</p>
                   <a className="mt-6 inline-block text-sm text-accent underline" href={docsHref("", locale)}>{ui.home}</a>
                 </div>

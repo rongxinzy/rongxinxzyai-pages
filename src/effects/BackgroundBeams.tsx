@@ -68,8 +68,9 @@ export function BackgroundBeams({ className }: { className?: string }) {
           <path
             key={`base-${index}`}
             d={d}
-            stroke="rgb(12 18 34 / 0.06)"
-            strokeWidth="0.6"
+            stroke="rgb(15 23 42 / 0.07)"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
           />
         ))}
       </svg>

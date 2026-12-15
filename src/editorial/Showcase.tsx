@@ -5,6 +5,7 @@ import { demoCopy } from './copy';
 import { DemoMessage, readDemoMessage } from '../live-demo/constants';
 import { Icon } from './icons';
 import { DesktopPetGallery } from './DesktopPetGallery';
+import { SectionHead } from './SectionHead';
 
 export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLocale }) {
   const text = demoCopy(locale);
@@ -172,31 +173,28 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
   return (
     <section id="workbench" aria-labelledby="workbench-title" className="bg-ground py-24 md:py-32">
       <div className="mx-auto max-w-7xl xl:max-w-[1328px] px-4 sm:px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="workbench-title"
-            className="text-3xl font-semibold tracking-tight text-ink md:text-4xl"
-          >
-            {copy.showcaseTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">
-            {copy.showcaseLead}
-          </p>
-        </div>
+        <SectionHead
+          id="workbench-title"
+          align="center"
+          overline={copy.showcaseOverline}
+          title={copy.showcaseTitle}
+          lead={copy.showcaseLead}
+          className="max-w-3xl"
+        />
         <div
           ref={windowRef}
-          className={`demo-window mt-10 overflow-hidden rounded-2xl bg-ground shadow-xl md:mt-12 ${
+          className={`demo-window mt-10 overflow-hidden rounded-2xl bg-ground shadow-[0_20px_60px_rgb(12_18_34/0.10)] md:mt-14 ${
             isFullscreen ? 'is-fullscreen' : ''
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3 md:px-5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h3 className="text-sm font-medium text-ink">{text.title}</h3>
-              <span className="text-[length:var(--fs-micro)] text-muted">{text.sample}</span>
+              <span className="text-micro text-muted">{text.sample}</span>
             </div>
             <div className="flex items-center gap-1">
               {!failed && (slow || warning) && (
-                <span role="status" className="text-[length:var(--fs-micro)] text-muted">
+                <span role="status" className="text-micro text-muted">
                   {slow ? text.slowLoading : text.runtimeIssue}
                 </span>
               )}
@@ -283,7 +281,7 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
               {copy.showcaseCards[4].desc}
             </p>
           ) : null}
-          <p className="mt-2 text-[length:var(--fs-micro)] text-muted md:hidden">{text.mobile}</p>
+          <p className="mt-2 text-micro text-muted md:hidden">{text.mobile}</p>
         </div>
         {locale !== 'en' ? <DesktopPetGallery /> : null}
       </div>

@@ -11,7 +11,7 @@ const outfile = join(mkdtempSync(join(tmpdir(), "release-api-")), "release.mjs")
 await build({ entryPoints: ["functions/api/release.ts"], outfile, format: "esm", bundle: true, logLevel: "silent" });
 const { onRequestGet } = await import(pathToFileURL(outfile).href);
 
-const EXT = { lite: ".exe", cuda: ".exe", cpu: ".dmg", default: ".dmg", "deb-cpu": ".deb", deb: ".deb", "appimage-cpu": ".AppImage", appimage: ".AppImage" };
+const EXT = { lite: ".exe", cuda: ".exe", cpu: ".dmg", default: ".dmg" };
 
 // `version` may be a string or a { platform: version } map for staged releases.
 function mockService(available, version = "2026.10.17") {
@@ -31,7 +31,7 @@ function mockService(available, version = "2026.10.17") {
 }
 
 test("new releases resolve the cpu edition variants", async () => {
-  const requested = mockService(new Set(["win32:x64:lite", "win32:x64:cpu", "win32:x64:cuda", "darwin:arm64:cpu", "darwin:x64:cpu", "linux:x64:deb-cpu", "linux:x64:appimage-cpu"]));
+  const requested = mockService(new Set(["win32:x64:lite", "win32:x64:cpu", "win32:x64:cuda", "darwin:arm64:cpu", "darwin:x64:cpu"]));
   const body = await (await onRequestGet()).json();
   assert.equal(body.version, "2026.10.17");
   assert.match(body.artifacts.windows.url, /win32-x64-lite\.exe$/);
@@ -39,13 +39,13 @@ test("new releases resolve the cpu edition variants", async () => {
   assert.match(body.artifacts.windowsCuda.url, /win32-x64-cuda\.exe$/);
   assert.match(body.artifacts.macos.url, /darwin-arm64-cpu\.dmg$/);
   assert.match(body.artifacts.macosIntel.url, /darwin-x64-cpu\.dmg$/);
-  assert.match(body.artifacts.linux.url, /linux-x64-deb-cpu\.deb$/);
-  assert.match(body.artifacts.linuxAppImage.url, /linux-x64-appimage-cpu\.AppImage$/);
-  assert.ok(!requested.includes("linux:x64:deb"), "no fallback request when cpu variant exists");
+  assert.equal(body.artifacts.linux, undefined);
+  assert.equal(body.artifacts.linuxAppImage, undefined);
+  assert.ok(!requested.some((key) => key.startsWith("linux:")), "no linux artifact requests");
 });
 
-test("older releases fall back to default, deb and appimage", async () => {
-  mockService(new Set(["win32:x64:lite", "darwin:arm64:default", "darwin:x64:default", "linux:x64:deb", "linux:x64:appimage"]), "2026.8.13-build.2");
+test("older releases fall back to default", async () => {
+  mockService(new Set(["win32:x64:lite", "darwin:arm64:default", "darwin:x64:default"]), "2026.8.13-build.2");
   const response = await onRequestGet();
   assert.equal(response.status, 200);
   const body = await response.json();
@@ -54,14 +54,12 @@ test("older releases fall back to default, deb and appimage", async () => {
   assert.equal(body.artifacts.windowsCuda, undefined);
   assert.match(body.artifacts.macos.url, /darwin-arm64-default\.dmg$/);
   assert.match(body.artifacts.macosIntel.url, /darwin-x64-default\.dmg$/);
-  assert.match(body.artifacts.linux.url, /linux-x64-deb\.deb$/);
-  assert.match(body.artifacts.linuxAppImage.url, /linux-x64-appimage\.AppImage$/);
 });
 
 test("staged releases serve each platform's own stable version", async () => {
   mockService(
-    new Set(["win32:x64:lite", "win32:x64:cpu", "win32:x64:cuda", "darwin:arm64:cpu", "darwin:x64:cpu", "linux:x64:deb-cpu", "linux:x64:appimage-cpu"]),
-    { win32: "2026.10.19-build.6", darwin: "2026.10.15-build.1", linux: "2026.10.15-build.1" },
+    new Set(["win32:x64:lite", "win32:x64:cpu", "win32:x64:cuda", "darwin:arm64:cpu", "darwin:x64:cpu"]),
+    { win32: "2026.10.19-build.6", darwin: "2026.10.15-build.1" },
   );
   const response = await onRequestGet();
   assert.equal(response.status, 200);
@@ -73,22 +71,19 @@ test("staged releases serve each platform's own stable version", async () => {
   assert.equal(body.artifacts.macos.version, "2026.10.15-build.1");
   assert.match(body.artifacts.macos.url, /darwin-arm64-cpu\.dmg$/);
   assert.equal(body.artifacts.macosIntel.version, "2026.10.15-build.1");
-  assert.equal(body.artifacts.linux.version, "2026.10.15-build.1");
-  assert.match(body.artifacts.linux.url, /linux-x64-deb-cpu\.deb$/);
-  assert.equal(body.artifacts.linuxAppImage.version, "2026.10.15-build.1");
 });
 
 test("a missing platform is left out instead of failing the whole API", async () => {
-  mockService(new Set(["win32:x64:lite", "linux:x64:deb-cpu"]), { win32: "2026.10.19-build.6", linux: "2026.10.15-build.1" });
+  mockService(new Set(["win32:x64:lite"]), { win32: "2026.10.19-build.6" });
   const response = await onRequestGet();
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.deepEqual(Object.keys(body.artifacts).sort(), ["linux", "windows"]);
+  assert.deepEqual(Object.keys(body.artifacts).sort(), ["windows"]);
   assert.equal(body.artifacts.macos, undefined);
 });
 
 test("missing Windows release still fails with 502", async () => {
-  mockService(new Set(["darwin:arm64:cpu", "linux:x64:deb-cpu"]));
+  mockService(new Set(["darwin:arm64:cpu"]));
   assert.equal((await onRequestGet()).status, 502);
 });
 

@@ -366,7 +366,7 @@ export function Footer({
             </p>
             <p className="tnum mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-hairline bg-ground px-3 py-1.5 text-[13px] text-muted">
               <span
-                className="size-1.5 shrink-0 rounded-full bg-accent-2"
+                className="size-1.5 shrink-0 rounded-full bg-accent"
                 aria-hidden="true"
               />
               {release
