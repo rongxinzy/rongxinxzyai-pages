@@ -28,12 +28,18 @@ const WINDOWS_EDITION_LABELS: Record<
   "zh-CN": {
     lite: { name: "轻量版", note: "不含本地推理" },
     cpu: { name: "CPU 版", note: "内置 CPU / Vulkan 本地推理" },
-    cuda: { name: "CUDA 版", note: "RTX 40 系列显卡加速，显卡不可用时回退 CPU" },
+    cuda: {
+      name: "CUDA 版",
+      note: "RTX 40 系列显卡加速，显卡不可用时回退 CPU",
+    },
   },
   en: {
     lite: { name: "Lite", note: "No local inference" },
     cpu: { name: "CPU", note: "CPU / Vulkan local inference built in" },
-    cuda: { name: "CUDA", note: "RTX 40-series GPU acceleration, CPU fallback" },
+    cuda: {
+      name: "CUDA",
+      note: "RTX 40-series GPU acceleration, CPU fallback",
+    },
   },
 };
 
@@ -93,7 +99,9 @@ export function Downloads({
     id: DownloadPlatform;
     title: string;
     detail: string;
-    meta: string[];
+    ext: string;
+    capability: string;
+    isCaution?: boolean;
   }> = [
     {
       id: "macos",
@@ -104,19 +112,17 @@ export function Downloads({
             ? "Apple silicon"
             : "Apple Silicon"
           : "Intel",
-      meta: [
-        ".dmg",
+      ext: ".dmg",
+      capability:
         locale === "en" ? "llama.cpp built in" : "内置 llama.cpp 本地推理",
-      ],
     },
     {
       id: "windows",
       title: "Windows",
       detail: "x64",
-      meta: [
-        ".exe",
-        `${editionLabels[activeWindowsEdition].name} · ${editionLabels[activeWindowsEdition].note}`,
-      ],
+      ext: ".exe",
+      capability: editionLabels[activeWindowsEdition].note,
+      isCaution: activeWindowsEdition === "lite",
     },
   ];
 
@@ -151,36 +157,40 @@ export function Downloads({
       id="download"
       aria-labelledby="download-title"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <SectionHead
-          id="download-title"
-          overline={copy.downloadOverline}
-          title={copy.downloadTitle}
-          lead={copy.downloadLead}
-        />
-        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-caption text-muted">
-          <Icon name="check-circle" size={16} className="text-accent" />
-          {copy.downloadAssurance}
-        </span>
-      </div>
+      <SectionHead
+        id="download-title"
+        overline={copy.downloadOverline}
+        title={copy.downloadTitle}
+        lead={copy.downloadLead}
+      />
 
-      <p
-        className="mt-10 flex flex-wrap items-center justify-between gap-3 border-y border-hairline py-3"
+      {/* Single calm top hairline bar: version + signing assurance + release notes */}
+      <div
+        className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-hairline py-3.5"
         role="status"
       >
-        <span
-          className={cn(
-            "tnum font-mono text-caption",
-            release ? "text-ink" : "text-muted",
-            status === "loading" && "motion-safe:animate-pulse",
-          )}
-        >
-          {release
-            ? `${copy.version} / v${release.version}`
-            : status === "loading"
-              ? copy.loading
-              : copy.unavailable}
-        </span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span
+            className={cn(
+              "tnum font-mono text-caption",
+              release ? "text-ink" : "text-muted",
+              status === "loading" && "motion-safe:animate-pulse",
+            )}
+          >
+            {release
+              ? `${copy.version} v${release.version}`
+              : status === "loading"
+                ? copy.loading
+                : copy.unavailable}
+          </span>
+          <span className="hidden text-muted/40 sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <span className="text-caption text-muted">
+            {copy.downloadAssurance}
+          </span>
+        </div>
+
         <a
           className="inline-flex items-center gap-1 text-caption font-medium text-accent hover:underline"
           href={`${GITHUB}/releases`}
@@ -188,10 +198,10 @@ export function Downloads({
           {copy.releases}
           <Icon name="arrow-forward" size={14} />
         </a>
-      </p>
+      </div>
 
       <div
-        className="mt-6 grid gap-4 sm:grid-cols-2"
+        className="mt-7 grid gap-5 sm:grid-cols-2"
         aria-busy={status === "loading"}
       >
         {platforms.map((platform) => {
@@ -203,36 +213,32 @@ export function Downloads({
           return (
             <article
               className={cn(
-                "flex flex-col rounded-2xl border bg-white p-5",
-                isPreferred
-                  ? "border-accent/50 ring-1 ring-accent/20"
-                  : "border-hairline",
+                "flex flex-col rounded-2xl border bg-ground p-7 md:p-9",
+                isPreferred ? "border-accent/45" : "border-hairline",
               )}
               key={platform.id}
             >
               <div className="flex-1">
                 <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={cn(
-                      "flex h-10 w-10 items-center justify-center rounded-xl",
-                      isPreferred
-                        ? "bg-accent/10 text-accent"
-                        : "bg-mist text-ink",
-                    )}
-                  >
-                    <Icon name={PLATFORM_ICONS[platform.id]} size={22} />
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <Icon
+                      name={PLATFORM_ICONS[platform.id]}
+                      size={22}
+                      className={isPreferred ? "text-accent" : "text-ink"}
+                    />
+                    <h3 className="text-xl font-semibold tracking-tight text-ink">
+                      {platform.title}
+                    </h3>
+                  </div>
                   {isPreferred ? (
-                    <span className="rounded-full bg-ink px-2.5 py-1 text-micro font-medium text-white shadow-sm">
+                    <span className="font-mono text-micro font-medium text-accent">
                       {locale === "en" ? "Recommended" : "推荐"}
                     </span>
                   ) : null}
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-ink">
-                  {platform.title}
-                </h3>
+
                 {platform.id === "macos" ? (
-                  <div className="mt-2">
+                  <div className="mt-5">
                     <div
                       role="group"
                       aria-label={
@@ -240,28 +246,30 @@ export function Downloads({
                           ? "macOS architecture"
                           : "macOS 芯片架构"
                       }
-                      className="inline-flex rounded-lg border border-hairline bg-mist p-0.5 text-xs font-medium"
+                      className="inline-flex rounded-lg bg-mist p-1"
                     >
                       <button
                         type="button"
+                        aria-pressed={macArch === "arm64"}
                         onClick={() => setMacArch("arm64")}
                         className={cn(
-                          "rounded-md px-2.5 py-1 text-xs transition-colors",
+                          "rounded-md border px-3 py-1 text-micro transition-colors",
                           macArch === "arm64"
-                            ? "bg-white font-medium text-ink shadow-sm"
-                            : "text-muted hover:text-ink",
+                            ? "border-hairline bg-ground font-medium text-ink"
+                            : "border-transparent text-muted hover:text-ink",
                         )}
                       >
                         Apple Silicon
                       </button>
                       <button
                         type="button"
+                        aria-pressed={macArch === "x64"}
                         onClick={() => setMacArch("x64")}
                         className={cn(
-                          "rounded-md px-2.5 py-1 text-xs transition-colors",
+                          "rounded-md border px-3 py-1 text-micro transition-colors",
                           macArch === "x64"
-                            ? "bg-white font-medium text-ink shadow-sm"
-                            : "text-muted hover:text-ink",
+                            ? "border-hairline bg-ground font-medium text-ink"
+                            : "border-transparent text-muted hover:text-ink",
                         )}
                       >
                         Intel
@@ -269,13 +277,13 @@ export function Downloads({
                     </div>
                   </div>
                 ) : platform.id === "windows" && windowsEditions.length > 1 ? (
-                  <div className="mt-2">
+                  <div className="mt-5">
                     <div
                       role="group"
                       aria-label={
                         locale === "en" ? "Windows edition" : "Windows 版本"
                       }
-                      className="inline-flex rounded-lg border border-hairline bg-mist p-0.5 text-xs font-medium"
+                      className="inline-flex rounded-lg bg-mist p-1"
                     >
                       {windowsEditions.map((edition) => (
                         <button
@@ -284,10 +292,10 @@ export function Downloads({
                           aria-pressed={activeWindowsEdition === edition}
                           onClick={() => setWindowsEdition(edition)}
                           className={cn(
-                            "rounded-md px-2.5 py-1 text-xs transition-colors",
+                            "rounded-md border px-3 py-1 text-micro transition-colors",
                             activeWindowsEdition === edition
-                              ? "bg-white font-medium text-ink shadow-sm"
-                              : "text-muted hover:text-ink",
+                              ? "border-hairline bg-ground font-medium text-ink"
+                              : "border-transparent text-muted hover:text-ink",
                           )}
                         >
                           {editionLabels[edition].name}
@@ -296,38 +304,36 @@ export function Downloads({
                     </div>
                   </div>
                 ) : (
-                  <p className="mt-1 text-sm text-muted">{platform.detail}</p>
+                  <p className="mt-4 font-mono text-micro text-muted">
+                    {platform.detail}
+                  </p>
                 )}
-                <div className="mt-4 space-y-1.5">
-                  <span className="tnum block text-caption text-muted">
-                    {copy.sizeLabel}: {size ?? "—"}
-                  </span>
-                  {platform.meta.map((line, index) => (
-                    <span
-                      key={line}
-                      className={cn(
-                        "block text-caption",
-                        platform.id === "windows" &&
-                          index === 1 &&
-                          activeWindowsEdition === "lite"
-                          ? "text-caution"
-                          : "text-muted",
-                      )}
-                    >
-                      {line}
-                    </span>
-                  ))}
+
+                <div className="mt-5 space-y-1.5">
+                  <p
+                    className={cn(
+                      "text-sm leading-6",
+                      platform.isCaution ? "text-caution" : "text-muted",
+                    )}
+                  >
+                    {platform.capability}
+                  </p>
+                  <p className="tnum font-mono text-micro text-muted">
+                    {platform.ext}
+                    {size ? ` · ${copy.sizeLabel} ${size}` : ""}
+                  </p>
                 </div>
               </div>
-              <div className="mt-6">
+
+              <div className="mt-8">
                 {artifact ? (
                   <>
                     <a
                       className={cn(
-                        "inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,background-color,box-shadow]",
+                        "inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors",
                         isPreferred
-                          ? "bg-ink text-white shadow-[0_1px_2px_rgb(9_13_22/0.2),0_4px_12px_rgb(9_13_22/0.1)] hover:bg-black hover:shadow-[0_6px_20px_rgb(9_13_22/0.18)]"
-                          : "border border-hairline bg-white text-ink hover:border-ink/25 hover:bg-mist",
+                          ? "bg-ink text-ground hover:bg-ink/90"
+                          : "border border-hairline bg-ground text-ink hover:border-ink/30 hover:bg-mist",
                       )}
                       href={artifact.url}
                       aria-label={`${copy.headerDownload} ${platform.title} ${platform.detail}`}
@@ -343,46 +349,49 @@ export function Downloads({
                             : `下载 .exe · ${editionLabels[activeWindowsEdition].name}`}
                       </span>
                     </a>
+
                     {platform.id === "macos" && altMacArtifact ? (
-                      <p className="mt-2 text-center">
+                      <p className="mt-3 text-center">
                         <a
                           className="text-micro text-muted transition-colors hover:text-ink hover:underline"
                           href={altMacArtifact.url}
                         >
                           {macArch === "arm64"
                             ? locale === "en"
-                              ? `Download Intel build · .dmg · ${altMacSize}`
-                              : `下载 Intel 版 · .dmg · ${altMacSize}`
+                              ? `Intel build · .dmg · ${altMacSize}`
+                              : `Intel 版 · .dmg · ${altMacSize}`
                             : locale === "en"
-                              ? `Download Apple Silicon build · .dmg · ${altMacSize}`
-                              : `下载 Apple Silicon 版 · .dmg · ${altMacSize}`}
+                              ? `Apple Silicon build · .dmg · ${altMacSize}`
+                              : `Apple Silicon 版 · .dmg · ${altMacSize}`}
                         </a>
                       </p>
                     ) : null}
-                    {platform.id === "windows"
-                      ? windowsEditions
+
+                    {platform.id === "windows" && windowsEditions.length > 1 ? (
+                      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                        {windowsEditions
                           .filter((edition) => edition !== activeWindowsEdition)
                           .map((edition) => {
                             const other = windowsArtifactOf(edition);
                             if (!other) return null;
                             return (
-                              <p className="mt-2 text-center" key={edition}>
-                                <a
-                                  className="text-micro text-muted transition-colors hover:text-ink hover:underline"
-                                  href={other.url}
-                                >
-                                  {locale === "en"
-                                    ? `Download ${editionLabels[edition].name} edition · .exe · ${(other.size / 1_000_000).toFixed(0)} MB`
-                                    : `下载${/^[A-Za-z]/.test(editionLabels[edition].name) ? " " : ""}${editionLabels[edition].name} · .exe · ${(other.size / 1_000_000).toFixed(0)} MB`}
-                                </a>
-                              </p>
+                              <a
+                                key={edition}
+                                className="text-micro text-muted transition-colors hover:text-ink hover:underline"
+                                href={other.url}
+                              >
+                                {locale === "en"
+                                  ? `${editionLabels[edition].name} · ${(other.size / 1_000_000).toFixed(0)} MB`
+                                  : `${editionLabels[edition].name} · ${(other.size / 1_000_000).toFixed(0)} MB`}
+                              </a>
                             );
-                          })
-                      : null}
+                          })}
+                      </div>
+                    ) : null}
                   </>
                 ) : status === "loading" ? (
                   <span
-                    className="block h-10 w-full motion-safe:animate-pulse rounded-full bg-mist"
+                    className="block h-11 w-full motion-safe:animate-pulse rounded-full bg-mist"
                     aria-hidden="true"
                   />
                 ) : (
@@ -399,29 +408,26 @@ export function Downloads({
         })}
       </div>
 
-      <p className="mt-4 text-micro text-muted">
-        {copy.signingNote}
-      </p>
-
-      <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-hairline bg-white p-5 md:flex-row md:items-center md:justify-between md:gap-10">
-        <div className="flex items-start gap-3">
-          <Icon name="info" size={18} className="mt-0.5 shrink-0 text-accent" />
-          <p className="text-sm leading-relaxed text-muted">
-            <strong className="font-semibold text-ink">
-              {copy.windowsNoteTitle}
-            </strong>
+      {/* Quiet inline Windows edition note & signing disclosure (no heavy box) */}
+      <div className="mt-8 border-t border-hairline pt-6">
+        <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between md:gap-8">
+          <p className="max-w-4xl text-caption leading-6 text-muted">
+            <span className="font-medium text-ink">{copy.windowsNoteTitle}</span>
             {copy.windowsNote}
           </p>
+          <a
+            className="inline-flex shrink-0 items-center gap-1 text-caption font-medium text-accent hover:underline"
+            href={
+              locale === "en" ? "/en/docs/faq/install/" : "/docs/faq/install/"
+            }
+          >
+            {copy.windowsGuide}
+            <Icon name="arrow-forward" size={14} />
+          </a>
         </div>
-        <a
-          className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent hover:underline"
-          href={
-            locale === "en" ? "/en/docs/faq/install/" : "/docs/faq/install/"
-          }
-        >
-          {copy.windowsGuide}
-          <Icon name="arrow-forward" size={14} />
-        </a>
+        <p className="mt-3 text-micro leading-relaxed text-muted">
+          {copy.signingNote}
+        </p>
       </div>
     </section>
   );

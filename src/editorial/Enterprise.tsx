@@ -13,7 +13,7 @@ import { SectionHead } from "./SectionHead";
 const BOUNDARY_ICONS = ["dataset", "shield-check", "description"] as const;
 const ARCH_ICONS = ["memory", "key", "terminal", "rule"] as const;
 
-const sectionPad = "mx-auto max-w-7xl px-6 pt-24 pb-16 md:pt-28 md:pb-20";
+const sectionPad = "mx-auto max-w-7xl px-6 py-28 md:py-40";
 
 export function Enterprise({
   copy,
@@ -36,7 +36,7 @@ export function Enterprise({
     <main id="main" className="site-main" tabIndex={-1}>
       <section
         aria-labelledby="enterprise-title"
-        className="relative flex min-h-[70vh] flex-col overflow-hidden bg-ground"
+        className="relative flex min-h-[78vh] flex-col overflow-hidden bg-ground"
       >
         <div className="absolute inset-0" aria-hidden="true">
           <CloudShader
@@ -46,17 +46,14 @@ export function Enterprise({
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-[radial-gradient(56%_56%_at_50%_42%,rgb(255_255_255/0.65),transparent_75%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[76%] bg-[radial-gradient(58%_58%_at_50%_40%,rgb(255_255_255/0.72),transparent_76%)]"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-28 pb-20 text-center">
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-36 pb-24 text-center md:pt-44 md:pb-28">
           <span className="glass-chip rounded-full border border-hairline px-4 py-1.5 font-mono text-micro font-medium uppercase tracking-[0.18em] text-muted">
             {copy.enterpriseBadge}
           </span>
-          <h1
-            id="enterprise-title"
-            className="mt-8 text-ink"
-          >
+          <h1 id="enterprise-title" className="mt-9 text-ink">
             <TextGenerateEffect
               words={copy.enterpriseTitle[0]}
               staggerDelay={0.055}
@@ -71,13 +68,13 @@ export function Enterprise({
               staggerDelay={0.06}
               initialDelay={0.2}
               tokenClassName="hero-obsidian-glint"
-              className="hero-accent-line mt-2 block text-[clamp(36px,6vw,68px)] leading-[1.08] md:mt-2.5"
+              className="hero-accent-line mt-2.5 block text-[clamp(38px,6vw,70px)] leading-[1.06] md:mt-3"
             />
           </h1>
-          <p className="mt-6 max-w-[62ch] text-base leading-8 text-muted md:text-lg">
+          <p className="mt-7 max-w-[52ch] text-balance text-base leading-8 text-muted md:text-lg md:leading-8">
             {copy.enterpriseLead}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <MovingBorderButton
               as="a"
               href="#contact"
@@ -97,7 +94,7 @@ export function Enterprise({
               <Icon name="arrow-forward" size={16} />
             </a>
           </div>
-          <p className="mt-6 max-w-2xl text-sm leading-6 text-muted">
+          <p className="mt-10 max-w-xl text-caption leading-6 text-muted">
             {copy.enterpriseStatus}
           </p>
         </div>
@@ -107,8 +104,8 @@ export function Enterprise({
         aria-labelledby="enterprise-vision-title"
         className="border-t border-hairline bg-mist"
       >
-        <div className={`${sectionPad} pt-16 md:pt-20`}>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className={sectionPad}>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
             <SectionHead
               id="enterprise-vision-title"
               overline={copy.enterpriseVisionOverline}
@@ -119,15 +116,15 @@ export function Enterprise({
             <div
               aria-labelledby="enterprise-audience-title"
               role="group"
-              className="self-end border-t border-ink pt-6 lg:col-span-5"
+              className="self-end border-t border-ink pt-7 lg:col-span-4 lg:col-start-9"
             >
               <h2
                 id="enterprise-audience-title"
-                className="text-lg font-semibold text-ink"
+                className="text-base font-semibold tracking-tight text-ink"
               >
                 {copy.enterpriseAudienceTitle}
               </h2>
-              <p className="mt-3 text-base leading-7 text-muted">
+              <p className="mt-3.5 text-[15px] leading-7 text-muted">
                 {copy.enterpriseAudienceBody}
               </p>
             </div>
@@ -140,21 +137,21 @@ export function Enterprise({
         className="bg-ground"
       >
         <div className={sectionPad}>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
               <SectionHead
                 id="enterprise-capabilities-title"
                 overline={copy.enterpriseCapabilitiesOverline}
                 title={copy.enterpriseBenefitsTitle}
                 lead={copy.enterpriseCapabilitiesLead}
-                className="lg:sticky lg:top-28"
+                className="lg:sticky lg:top-32"
               />
             </div>
-            <ol className="border-b border-hairline lg:col-span-7">
+            <ol className="border-b border-hairline lg:col-span-7 lg:col-start-6">
               {copy.enterpriseBenefits.map((benefit, index) => (
                 <li
                   key={benefit.title}
-                  className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-hairline py-8 sm:grid-cols-[3.5rem_1fr]"
+                  className="grid grid-cols-[2.5rem_1fr] gap-x-5 border-t border-hairline py-10 sm:grid-cols-[3.5rem_1fr] md:py-12"
                 >
                   <span
                     className="tnum pt-1 font-mono text-sm font-medium text-accent"
@@ -166,7 +163,7 @@ export function Enterprise({
                     <h3 className="text-xl font-semibold tracking-tight text-ink">
                       {benefit.title}
                     </h3>
-                    <p className="mt-3 max-w-[52ch] text-base leading-7 text-muted">
+                    <p className="mt-3.5 max-w-[54ch] text-[15px] leading-7 text-muted">
                       {benefit.body}
                     </p>
                   </div>
@@ -188,24 +185,24 @@ export function Enterprise({
             title={copy.enterpriseScenariosTitle}
             lead={copy.enterpriseScenariosLead}
           />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-16 grid gap-y-12 border-t border-hairline pt-10 md:grid-cols-3 md:gap-y-0 md:divide-x md:divide-hairline">
             {copy.enterpriseScenarios.map((scenario) => (
               <article
                 key={scenario.title}
-                className="flex flex-col justify-between rounded-2xl border border-hairline bg-white p-6"
+                className="flex flex-col justify-between md:px-9 first:md:pl-0 last:md:pr-0"
               >
                 <div>
-                  <span className="text-micro font-medium text-accent">
+                  <span className="font-mono text-micro font-medium text-accent">
                     {scenario.kicker}
                   </span>
-                  <h3 className="mt-3 text-lg font-semibold text-ink">
+                  <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
                     {scenario.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">
+                  <p className="mt-4 text-[15px] leading-7 text-muted">
                     {scenario.body}
                   </p>
                 </div>
-                <p className="mt-6 flex items-start gap-2 border-t border-hairline pt-4 text-caption leading-6 text-ink">
+                <p className="mt-8 flex items-start gap-2.5 border-t border-hairline pt-5 text-caption font-medium leading-6 text-ink">
                   <Icon
                     name="check-circle"
                     size={16}
@@ -227,27 +224,32 @@ export function Enterprise({
             title={copy.enterpriseArchTitle}
             lead={copy.enterpriseArchLead}
           />
-          <div className="mt-12 grid overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-2" style={{ gap: "1px" }}>
+          <div
+            className="mt-16 grid overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-2"
+            style={{ gap: "1px" }}
+          >
             {copy.enterpriseArchSpecs.map((spec, index) => (
-              <article key={spec.title} className="bg-white p-6 md:p-8">
+              <article key={spec.title} className="bg-white p-8 md:p-11">
                 <div className="flex items-center justify-between gap-3">
                   <Icon
                     name={ARCH_ICONS[index]}
-                    size={22}
+                    size={20}
                     className="text-accent"
                   />
                   <span className="font-mono text-micro font-medium uppercase tracking-[0.12em] text-muted">
                     {spec.badge}
                   </span>
                 </div>
-                <h3 className="mt-6 text-lg font-semibold text-ink">
+                <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
                   {spec.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{spec.body}</p>
+                <p className="mt-3.5 text-[15px] leading-7 text-muted">
+                  {spec.body}
+                </p>
               </article>
             ))}
           </div>
-          <p className="mt-5 max-w-3xl text-caption leading-6 text-muted">
+          <p className="mt-8 max-w-2xl text-caption leading-6 text-muted">
             {copy.enterpriseArchNote}
           </p>
         </div>
@@ -263,51 +265,74 @@ export function Enterprise({
             title={copy.architectureTitle}
             lead={copy.architectureLead}
           />
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
-            {copy.architecture.map((row, index) => (
-              <div key={row.title} className="border-t border-ink pt-6">
-                <Icon
-                  name={BOUNDARY_ICONS[index]}
-                  size={22}
-                  className="text-accent"
-                />
-                <h3 className="mt-5 text-lg font-semibold text-ink">
-                  {row.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{row.items}</p>
-              </div>
-            ))}
+          <div className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-3">
+            {copy.architecture.map((row, index) => {
+              const clauses = row.items
+                .split(/\s*[·/]\s*/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+              return (
+                <div key={row.title} className="border-t border-ink pt-7">
+                  <Icon
+                    name={BOUNDARY_ICONS[index]}
+                    size={20}
+                    className="text-accent"
+                  />
+                  <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">
+                    {row.title}
+                  </h3>
+                  <ul className="mt-5 space-y-2.5 text-sm leading-6 text-muted">
+                    {clauses.map((clause) => (
+                      <li key={clause} className="flex items-start gap-2.5">
+                        <span
+                          className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
+                        <span>{clause}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section aria-labelledby="delivery-title" className="bg-ground">
         <div className={sectionPad}>
-          <SectionHead
-            id="delivery-title"
-            overline={copy.deliveryOverline}
-            title={copy.deliveryTitle}
-          />
-          <TracingBeam className="mt-12">
-            <ol className="space-y-12 pb-4 pl-6">
-              {copy.delivery.map((step, index) => (
-                <li key={step.title}>
-                  <span
-                    className="tnum font-mono text-sm font-medium text-accent"
-                    aria-hidden="true"
-                  >
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-2 text-lg font-semibold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-base leading-7 text-muted">
-                    {step.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </TracingBeam>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <SectionHead
+                id="delivery-title"
+                overline={copy.deliveryOverline}
+                title={copy.deliveryTitle}
+                className="lg:sticky lg:top-32"
+              />
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <TracingBeam>
+                <ol className="space-y-14 pb-4 pl-8">
+                  {copy.delivery.map((step, index) => (
+                    <li key={step.title}>
+                      <span
+                        className="tnum font-mono text-sm font-medium text-accent"
+                        aria-hidden="true"
+                      >
+                        0{index + 1}
+                      </span>
+                      <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 max-w-[56ch] text-pretty text-[15px] leading-7 text-muted">
+                        {step.body}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </TracingBeam>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -325,7 +350,7 @@ export function Enterprise({
             {copy.comparisonHint}
           </p>
           <div
-            className="mt-10 overflow-x-auto rounded-2xl border border-hairline bg-white"
+            className="mt-14 overflow-x-auto rounded-2xl border border-hairline bg-white"
             tabIndex={0}
             role="region"
             aria-label={copy.comparisonTitle}
@@ -333,11 +358,13 @@ export function Enterprise({
             <table className="tnum w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-mist">
-                  {copy.headers.map((label) => (
+                  {copy.headers.map((label, index) => (
                     <th
                       key={label}
                       scope="col"
-                      className="px-5 py-3.5 text-caption font-medium text-muted"
+                      className={`px-6 py-4 font-mono text-micro font-medium uppercase tracking-[0.12em] ${
+                        index === 2 ? "text-ink" : "text-muted"
+                      }`}
                     >
                       {label}
                     </th>
@@ -349,12 +376,12 @@ export function Enterprise({
                   <tr key={row[0]} className="border-t border-hairline">
                     <th
                       scope="row"
-                      className="sticky left-0 bg-white px-5 py-4 font-medium text-ink"
+                      className="sticky left-0 bg-white px-6 py-5 font-medium text-ink"
                     >
                       {row[0]}
                     </th>
-                    <td className="px-5 py-4 text-muted">{row[1]}</td>
-                    <td className="px-5 py-4 text-muted">{row[2]}</td>
+                    <td className="px-6 py-5 leading-6 text-muted">{row[1]}</td>
+                    <td className="px-6 py-5 leading-6 text-ink">{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -370,8 +397,8 @@ export function Enterprise({
       >
         <div className={sectionPad}>
           <div className="relative overflow-hidden rounded-2xl border border-hairline bg-white">
-            <BackgroundBeams className="[mask-image:linear-gradient(to_right,transparent_20%,black_75%)]" />
-            <div className="relative grid gap-10 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:p-12">
+            <BackgroundBeams className="[mask-image:linear-gradient(to_right,transparent_25%,black_80%)]" />
+            <div className="relative grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:p-16">
               <div>
                 <SectionHead
                   id="contact-title"
@@ -382,7 +409,7 @@ export function Enterprise({
                 />
                 <a
                   href="mailto:likeran@rongxinzy.com"
-                  className="mt-6 inline-flex max-w-full flex-wrap items-center gap-2 font-mono text-sm font-medium text-accent underline-offset-4 hover:underline"
+                  className="mt-7 inline-flex max-w-full flex-wrap items-center gap-2 font-mono text-sm font-medium text-accent underline-offset-4 hover:underline"
                 >
                   likeran@rongxinzy.com
                   <Icon name="arrow-forward" size={14} />
@@ -391,12 +418,12 @@ export function Enterprise({
                   {copy.scope}
                 </p>
               </div>
-              <div className="grid grid-cols-1 items-start gap-4 min-[420px]:grid-cols-2">
+              <div className="grid grid-cols-1 items-start gap-5 min-[420px]:grid-cols-2">
                 {["/zhiyuan-community-qr.png", "/zhiyuan-official-qr.png"].map(
                   (src, index) => (
                     <figure
                       key={src}
-                      className="flex w-full max-w-56 flex-col items-center justify-center justify-self-center rounded-2xl border border-hairline bg-white p-5"
+                      className="flex w-full max-w-56 flex-col items-center justify-center justify-self-center rounded-xl bg-mist p-6"
                     >
                       <img
                         src={src}
@@ -404,9 +431,9 @@ export function Enterprise({
                         height="136"
                         alt={copy.qr[index]}
                         loading="lazy"
-                        className="h-auto w-full max-w-36"
+                        className="h-auto w-full max-w-36 rounded-lg bg-white p-1.5"
                       />
-                      <figcaption className="mt-3 text-caption text-muted">
+                      <figcaption className="mt-3.5 text-caption font-medium text-muted">
                         {copy.qr[index]}
                       </figcaption>
                     </figure>

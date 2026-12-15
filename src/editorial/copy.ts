@@ -262,11 +262,11 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     star: "Star",
     releaseStable: "稳定版",
     releaseFallback: "知远",
-    heroBadgeSub: "本地模型与任务自动化的桌面工作台",
+    heroBadgeSub: "内置本地模型的桌面 AI 工作台",
     headlineTop: "你的电脑，",
     headlineAccent: "就是 AI 工作台。",
     heroLead:
-      "在一个窗口中撰写报告、整理表格和修改代码。知远内置 llama.cpp，在本机运行开源模型。本地推理不向云端发送输入，联网工具按所选服务处理数据。",
+      "内置 llama.cpp，在本机运行开源模型，处理文档、表格与代码。本地推理不出本机，联网工具按所选服务运行。",
     heroCtaPrimary: "免费下载",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "查看界面",
@@ -277,44 +277,44 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     showcaseOverline: "DESKTOP WORKBENCH",
     showcaseTitle: "在一个工作区完成拆解、执行与交付。",
     showcaseLead:
-      "左侧栏集中切换会话、本地模型与技能。在模型库检索并下载 GGUF 权重，即可启动本地推理服务。通用设置可开启桌面伙伴，七种官方形象可选。",
+      "左侧栏切换会话、本地模型与技能。在模型库下载 GGUF 即可本地推理，桌面伙伴可在通用设置按需开启。",
     showcaseCards: [
       {
         title: "任务对话",
-        desc: "输入任务目标与参考资料，知远拆解步骤并依次调用工具。执行过程、调用参数与产出文件保留在同一会话中。",
+        desc: "输入目标与参考资料，知远拆解步骤并依次调用工具，过程、参数与产出留在同一会话。",
         alt: "任务对话界面，展示多步骤任务执行记录",
       },
       {
         title: "模型库",
-        desc: "在界面内搜索、下载并加载 GGUF 模型。知远在后台管理推理服务启停，无需命令行配置。",
+        desc: "界面内搜索、下载并加载 GGUF 模型，后台自动管理推理服务，无需命令行。",
         alt: "模型库界面，列出可下载的本地模型",
       },
       {
         title: "专家与技能",
-        desc: "将周报撰写、数据清洗、代码审查等固定流程封装为技能，在对应任务中按需调用。",
+        desc: "将周报、数据清洗、代码审查等固定流程封装为技能，按任务调用。",
         alt: "专家与技能页面，列出可安装的技能模块",
       },
       {
         title: "本机工作区",
-        desc: "知远仅在授权目录内读写文件，生成的结果直接写回本地文件夹。",
+        desc: "仅读写授权目录，结果直接写回本地文件夹。",
         alt: "工作台主界面与任务输入区",
       },
       {
         title: "桌面伙伴",
-        desc: "可选的桌面角色只读展示任务状态，默认关闭。七种官方形象可在通用设置切换，含原有小远与六款新角色。",
+        desc: "可选角色只读显示任务状态，默认关闭，通用设置提供七种形象。",
         alt: "通用设置中的桌面伙伴与官方形象选择",
       },
     ],
     petsOverline: "DESKTOP COMPANIONS",
     petsTitle: "七种官方形象，只读映照任务状态。",
     petsLead:
-      "桌面伙伴默认关闭，可在通用设置中开启并切换形象。它以独立透明小窗停留在桌面一角，只读展示 Cowork 任务进度，不发起模型调用。",
+      "默认关闭，可在通用设置开启。独立透明小窗停驻桌面一角，只读映照 Cowork 进度，不调用模型。",
     petsAssurance: "默认关闭 · 只读投影 · 不调用模型",
     petsBlogLink: "七款角色说明",
     petsOriginLink: "定位与边界",
     petsStageMeta: "192 × 192 PX · 12 姿态",
     petsStateLabel: "任务状态投影",
-    petsStateHint: "切换状态以预览桌面气泡与托盘文案的同步变化。",
+    petsStateHint: "切换状态，预览气泡与托盘文案。",
     petsRosterLabel: "选择官方桌面伙伴",
     petsSpecs: [
       { key: "默认状态", value: "关闭，支持免打扰与全屏隐藏" },
@@ -334,8 +334,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "雪鸮",
         origin: "原有形象",
         accessory: "蓝紫色围巾",
-        summary:
-          "首发白色雪鸮形象。待机时可沿屏幕边缘轻步漫游，空闲播放观察、点头与展翅序列。",
+        summary: "首发白色雪鸮，待机沿屏边漫游，空闲播放观察与展翅序列。",
       },
       {
         id: "youli",
@@ -343,8 +342,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "赤狐",
         origin: "新增形象",
         accessory: "深蓝三角巾",
-        summary:
-          "赤狐形象，含 12 组状态姿态。在通用设置中切换形象时，当前任务与失败提醒状态保留。",
+        summary: "赤狐，含 12 组姿态，切换形象时保留当前任务与报错提醒。",
       },
       {
         id: "tuantuan",
@@ -352,8 +350,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "海獭",
         origin: "新增形象",
         accessory: "青绿色领巾",
-        summary:
-          "海獭形象。透明像素区域穿透鼠标点击，置顶显示而不影响其他窗口操作。",
+        summary: "海獭，透明区域穿透点击，置顶不遮挡其他窗口操作。",
       },
       {
         id: "mianmian",
@@ -361,8 +358,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "垂耳兔",
         origin: "新增形象",
         accessory: "灰绿色领巾",
-        summary:
-          "垂耳兔形象。空闲时播放 6–15 秒的伸展与小憩序列，系统开启减少动态效果时自动停用。",
+        summary: "垂耳兔，空闲播放伸展与小憩序列，减少动态效果时自动停用。",
       },
       {
         id: "zhuli",
@@ -370,8 +366,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "小熊猫",
         origin: "新增形象",
         accessory: "姜黄色领巾",
-        summary:
-          "小熊猫形象。任务出现待确认或报错时，状态气泡优先显示，不与空闲序列冲突。",
+        summary: "小熊猫，待确认与报错气泡优先显示，不被空闲动画覆盖。",
       },
       {
         id: "yunmo",
@@ -379,8 +374,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "幼龙",
         origin: "新增形象",
         accessory: "暖黄色领巾",
-        summary:
-          "幼龙形象。右键打开系统原生菜单，可直接查看待处理任务、回到角落或收起伙伴。",
+        summary: "幼龙，右键唤出系统菜单，查看待办、回角落或收起伙伴。",
       },
       {
         id: "maixiao",
@@ -388,14 +382,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "柯基",
         origin: "新增形象",
         accessory: "灰青色领巾",
-        summary:
-          "柯基形象。窗口记住上次停留位置，锁屏或休眠时隐藏，醒来后按当前设置恢复。",
+        summary: "柯基，记住上次位置，锁屏或休眠时隐藏并按设置恢复。",
       },
     ],
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
     modelsTitle: "在本机运行开源模型。",
     modelsLead:
-      "知远内置 llama.cpp 推理引擎，负责模型下载、加载与服务启停。可运行的参数规模取决于本机内存与显存容量。",
+      "内置 llama.cpp，自动管理模型下载、加载与启停。可运行规模取决于本机内存与显存。",
     monitorLabel: "显存 / 内存占用",
     monitorValue: "36.4 GB / 64 GB",
     monitorState: "运行中",
@@ -405,7 +398,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "installed",
         statusText: "已安装",
         title: "通用写作、代码与工具调用",
-        desc: "稀疏 MoE 架构，每次推理激活 3B 参数。适用于长文档整理、代码分析与多步骤工具调用。",
+        desc: "稀疏 MoE，每次激活 3B 参数。适合长文档、代码分析与多步工具调用。",
         specs: [
           { key: "量化", value: "GGUF Q4_K_M / Q8_0" },
           { key: "上下文", value: "128K tokens" },
@@ -417,7 +410,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "fetch",
         statusText: "可下载",
         title: "多模态视觉与文档识别",
-        desc: "视觉语言 MoE 模型，每次激活 4B 参数，配套 mmproj 视觉投影权重，适用于截图解析、文档识别与推理。",
+        desc: "视觉语言 MoE，每次激活 4B 参数，配 mmproj 权重，适合截图与文档识别。",
         specs: [
           { key: "量化", value: "Q4_K_M / Q4_0" },
           { key: "上下文", value: "128K tokens" },
@@ -429,7 +422,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "fetch",
         statusText: "可下载",
         title: "单卡高速推理与日常辅助",
-        desc: "轻量 MoE 模型，每次激活 2.5B 参数，可在 16 GB 显存或统一内存设备运行，适用于日常写作、摘要与代码辅助。",
+        desc: "轻量 MoE，每次激活 2.5B 参数，16 GB 显存或统一内存即可运行。",
         specs: [
           { key: "量化", value: "Q4_K_M / Q8_0" },
           { key: "上下文", value: "64K tokens" },
@@ -439,36 +432,36 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     ],
     benchLabel: "参数设置",
     benchTitle: "上下文长度",
-    benchNote: "按任务调节上下文窗口。窗口越大，显存与内存占用越高。",
+    benchNote: "按任务调节上下文，窗口越大显存占用越高。",
     benchCurrent: "当前：32,768 tokens",
     benchMax: "模型上限：最高 128K",
     benchFlag: "GPU 加速已开启",
     modelsNote:
-      "推理速度受芯片架构、内存带宽与量化精度影响。模型库另含 Qwen3 4B / 8B 等 8 GB 级轻量模型。Windows 轻量版不含本地推理，CPU 与 CUDA 版内置。",
+      "推理速度取决于芯片、内存带宽与量化精度。库内另含 Qwen3 4B / 8B 等 8 GB 级模型。Windows 轻量版不含本地推理，CPU 与 CUDA 版内置。",
     pillarsOverline: "PRIVACY & CONTROL",
     pillarsTitle: "数据位置与执行边界可控。",
     pillarsLead:
-      "处理源代码、会议记录和业务表格时，你可以限定文件读写目录、按任务切换本地或云端模型，并在操作执行前核对参数。",
+      "限定文件读写目录，按任务切换本地或云端模型，执行前核对工具参数。",
     principles: [
       {
         title: "数据保存在本机",
-        body: "会话记录、文档索引与配置保存在本地设备。知远仅读写你明确授权的文件夹。",
+        body: "会话、索引与配置存于本机，仅读写明确授权的文件夹。",
         foot: "macOS 支持离线运行",
       },
       {
         title: "按任务选择本地或云端",
-        body: "敏感资料交由本机模型处理。需要更大参数量时，可接入兼容 OpenAI 接口的云端服务。",
+        body: "敏感资料走本地模型。需更大参数量时，接入兼容 OpenAI 接口的云端服务。",
         foot: "API 密钥加密存储于本机",
       },
       {
         title: "调用参数可见，操作留痕",
-        body: "运行代码、抓取网页或写入文件前，界面会列出具体参数。自动化脚本在沙箱环境中执行。",
+        body: "运行代码、抓取网页或写文件前展示具体参数，自动化脚本在沙箱内执行。",
         foot: "完整操作日志可逐条回查",
       },
     ],
     downloadOverline: "DOWNLOAD",
     downloadTitle: "下载知远",
-    downloadLead: "按操作系统选择安装包。安装后配置本地或云端模型即可开始任务。",
+    downloadLead: "按系统选择安装包，配置本地或云端模型后即可开始。",
     downloadAssurance: "Certum 与 Apple 代码签名 · SHA-256 校验",
     sizeLabel: "大小",
     releases: "版本记录",
@@ -478,21 +471,21 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     noPlatform: "当前版本未提供该平台安装包。",
     windowsNoteTitle: "Windows 版本说明：",
     windowsNote:
-      "Windows 提供三个版本：轻量版不含本地推理，体积最小；CPU 版内置 CPU 与 Vulkan 推理；CUDA 版适用于配备 RTX 40 系列显卡的电脑（显卡不可用时回退到 CPU）。如需在本机运行 GGUF 模型，请选择 CPU 版或 CUDA 版。三个版本均可离线安装。",
+      "轻量版不含本地推理，体积最小。CPU 版内置 CPU 与 Vulkan 推理。CUDA 版适配 RTX 40 系列显卡，不可用时回退 CPU。本机运行 GGUF 需选 CPU 或 CUDA 版，三版均支持离线安装。",
     windowsGuide: "查看 Windows 安装指南",
     signingNote:
-      "Windows 安装包经 Certum 代码签名，macOS 签名版本通过 Apple 公证。更新清单附带签名与 SHA-256 校验值。",
+      "Windows 经 Certum 签名，macOS 签名版通过 Apple 公证。更新清单附签名与 SHA-256 校验值。",
     ossOverline: "OPEN SOURCE · AGPL-3.0",
     ossTitle: "核心代码开源，可检视、可构建。",
     ossBody:
-      "工作流编排、任务界面与本地模型管理的代码托管于 GitHub，采用 AGPL-3.0 协议发布。你可以克隆仓库自行构建，或通过 Issue 与 Pull Request 参与开发。",
+      "工作流编排、界面与本地模型管理代码托管于 GitHub，以 AGPL-3.0 发布，支持自行构建或提交 PR 参与。",
     cloneCommand: "git clone https://github.com/rongxinzy/RongxinAI.git",
     copyCommand: "复制命令",
     copiedCommand: "已复制",
     copyFailedCommand: "复制失败，请手动复制命令。",
     ossStar: "在 GitHub 上 Star",
     footerBrand:
-      "知远是开源的桌面 AI 工作台，内置 llama.cpp 本地推理，支持本机文件处理与多步骤任务执行。",
+      "开源桌面 AI 工作台，内置 llama.cpp 本地推理，支持本机文件处理与多步骤任务。",
     footerRelease: "稳定版",
     footerPlatforms: "macOS / Windows",
     footerColumns: [
@@ -534,120 +527,120 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     enterpriseBadge: "ZHIYUAN ENTERPRISE",
     enterpriseTitle: ["AI Native", "经营底座"],
     enterpriseLead:
-      "面向企业生产的数字员工运行与管理平台。通过岗位数字员工、专属个人搭档与全链路权限治理，将自然交办转化为可追踪、可验收的业务交付。",
+      "企业级数字员工运行与治理平台。将自然语言交办转化为可追踪、可验收的业务交付。",
     enterpriseStatus:
-      "支持 Kubernetes 私有化与离线内网交付，按业务场景分阶段推进。可用能力、接入范围与验收标准在项目评估中逐项确认。",
+      "支持 Kubernetes 私有化与离线内网交付。接入范围与验收标准按场景在评估阶段确认。",
     enterpriseVisionOverline: "AI NATIVE",
-    enterpriseVisionTitle: "受治理的公司大脑与人机协作",
+    enterpriseVisionTitle: "受治理的组织上下文与人机协作",
     enterpriseVisionBody:
-      "传统层级承担了大量信息路由、状态汇总与跨部门转述。知远企业版将岗位能力、个人工作连续性与受权组织上下文收拢至受控平台：员工用自然语言交办，个人搭档持续推进并联系获授权的数字员工与同事，正式交付与协作决议在企业权限边界内沉淀为可查询、可溯源的组织上下文。建设按具体业务场景逐步验证，不要求先行调整现有组织架构。",
+      "员工用自然语言交办，个人搭档持续跟进并协调授权数字员工与同事。经确认的交付与决议在权限边界内沉淀为可溯源的组织上下文，按场景渐进落地，不要求先改组织架构。",
     enterpriseAudienceTitle: "为谁而做",
     enterpriseAudienceBody:
-      "需要把人机协作纳入日常经营、且对权限隔离、内网部署与合规审计有明确要求的组织。常见起点是财务汇总、项目跟进、制度咨询或 IT 巡检等职责清晰的岗位试点。",
+      "对权限隔离、内网部署与合规审计有明确要求的组织。通常从财务汇总、项目跟进、制度咨询或 IT 巡检等边界清晰的岗位试点切入。",
     enterpriseCapabilitiesOverline: "CAPABILITIES",
     enterpriseCapabilitiesLead:
-      "覆盖岗位数字员工、个人搭档、持续任务、企业连接器与合规审计四层能力。",
+      "从岗位配属到权限审计，四层能力覆盖完整交付闭环。",
     enterpriseBenefitsTitle: "核心能力体系",
     enterpriseBenefits: [
       {
         title: "岗位数字员工与个人搭档",
-        body: "数字员工按部门、小组或岗位配属，接入知识库、业务连接器与专业工具，职责与经验可交接。个人搭档固定归属企业账号并配独立工作区，承接跨日任务、邮件代办与跨人协作。",
+        body: "数字员工按岗位配属知识库、连接器与工具，经验可交接。个人搭档归属企业账号，在独立工作区承接跨日任务与协作。",
       },
       {
         title: "自然交办与持久任务闭环",
-        body: "识别目标、责任人与截止时间，支持一次性与周期定时安排。贯通员工工作台、企业邮箱、授权群聊与语音渠道，跨日跟进阻塞并将成果回送原对话，支持版本提交与退回修订。",
+        body: "识别目标、责任人与截止时间，支持单次与周期调度。打通工作台、邮箱、授权群聊与语音，成果回送原对话并支持退回修订。",
       },
       {
-        title: "企业连接器、知识库与资产纳管",
-        body: "接入企业知识库（WeKnora）、业务系统 API 与 MCP 工具，生成结构化交付。支持 SSH 服务器受控纳管，定期巡检状态与日志，区分只读查询与变更审批。",
+        title: "企业连接器与资产纳管",
+        body: "接入企业知识库 WeKnora、业务 API 与 MCP 工具。受控纳管 SSH 服务器，定期巡检日志，区分只读查询与变更审批。",
       },
       {
         title: "权限隔离、审批与全链路审计",
-        body: "按原请求者身份与数据范围校验工具和资料权限，跨人委托不提权。敏感外发与系统变更经对话内审批执行，全链路记录身份、委托与调用事件。",
+        body: "按原请求者身份与数据范围校验权限，跨人委托不提权。敏感外发与系统变更经对话内审批，全程记录审计日志。",
       },
     ],
     enterpriseScenariosOverline: "SCENARIOS",
     enterpriseScenariosTitle: "典型企业应用场景",
     enterpriseScenariosLead:
-      "从职责明确、高频跟进的岗位任务切入，以可检查的业务产物作为验收依据。",
+      "切入职责明确的高频岗位，以可检查的业务产物验收。",
     enterpriseScenarios: [
       {
         kicker: "跨部门协同 · 财务 / 经营管理",
         title: "预算汇总与事项催办",
-        body: "确认汇总口径后拆分各部门待办，经消息与邮件收集材料、核对数据差异，对逾期未复人员按规则提醒与升级。",
+        body: "按确认口径拆分各部门待办，经消息与邮件收集材料、核对差异，逾期按规则提醒与升级。",
         outcome: "交付物：预算汇总表 + 未确认缺口清单",
       },
       {
         kicker: "团队交付 · 项目 / 业务推进",
         title: "项目跟进与成果审阅",
-        body: "在授权项目群与协作空间中跟踪任务、责任人与截止时间，定期汇总阻塞项，在对话内完成成果审阅或退回修订。",
+        body: "在授权群与协作空间跟踪任务、责任人与截止时间，定期汇总阻塞，对话内审阅或退回修订。",
         outcome: "交付物：实时进展视图 + 可追溯版本记录",
       },
       {
         kicker: "技术保障 · IT / 运维支持",
         title: "服务器巡检与受控运维",
-        body: "对纳管 SSH 资产按周期巡检运行状态与关键配置，分析异常日志并通知资产负责人，变更操作经审批后执行并留痕。",
+        body: "定期巡检纳管 SSH 资产状态与配置，分析异常日志并通知负责人，变更经审批后执行留痕。",
         outcome: "交付物：周期巡检报告 + 审批留痕变更记录",
       },
     ],
     enterpriseArchOverline: "CLOUD-NATIVE ARCHITECTURE",
     enterpriseArchTitle: "云原生架构与私有化交付",
     enterpriseArchLead:
-      "基于 Kubernetes 声明式编排、控制面与数据面分离、统一运行时与隔离沙箱构建，适配企业内网与安全评审。",
+      "Kubernetes 声明式编排、控数分离与隔离沙箱，适配企业内网与安全评审。",
     enterpriseArchSpecs: [
       {
         badge: "K8S + HELM",
         title: "声明式编排与离线交付",
-        body: "全栈组件收编于 zhiyuan-stack Helm 伞图，由 de-operator 调和实例。提供离线镜像包导入企业私有 Harbor，支持无公网内网集群运行。",
+        body: "全栈收编于 zhiyuan-stack Helm 伞图，由 de-operator 调和。提供离线镜像包导入私有 Harbor，支持无公网运行。",
       },
       {
         badge: "ZERO-SECRET EDGE",
         title: "控制面与数据面分离",
-        body: "AEP 控制面负责企业身份、数据范围与授权；模型请求经网关鉴权并由服务端注入上游凭证，密钥不下发至 Agent 运行环境或客户端，支持商用与私有模型路由。",
+        body: "AEP 管理身份与授权。模型请求经网关服务端注入凭证，密钥不下发至运行时或客户端，支持商用与私有模型路由。",
       },
       {
         badge: "ISOLATED RUNTIME",
         title: "统一运行时与硬隔离沙箱",
-        body: "统一 pi-durable 运行时以个人与企业双模承载；个人工作区支持容器与 Firecracker microVM 内核级隔离，代码与文档执行走独立沙箱网关。",
+        body: "pi-durable 运行时双模承载个人与企业场景。工作区支持容器与 Firecracker microVM 隔离，代码与文档走独立沙箱网关。",
       },
       {
         badge: "AUDIT & DECOUPLED STATE",
         title: "状态分层解耦与合规审计",
-        body: "会话存储、长期记忆、企业知识库与工作区磁盘相互隔离，私人对话默认不进入公共库。统一输出身份映射、委托链路、审批与模型调用审计记录。",
+        body: "会话、记忆、知识库与工作区磁盘相互隔离，私聊默认不入公共库。统一输出身份、委托、审批与模型调用审计。",
       },
     ],
     enterpriseArchNote:
-      "具体部署拓扑、离线镜像清单、模型网关与硬件隔离配置按客户集群条件在方案评审阶段确认。",
+      "部署拓扑、离线镜像清单、模型网关与隔离配置在方案评审阶段按集群条件确认。",
     enterpriseDocsAction: "阅读企业版产品说明",
     enterpriseDocsHref: "/docs/guide/what-is-zhiyuan",
     contactAction: "讨论企业试点",
-    scope: "功能状态、部署方式、数据范围与验收标准在项目评估中确认，交付内容以合同约定为准。",
+    scope: "功能状态、部署方式与验收标准在评估阶段确认，交付以合同为准。",
     architectureTitle: "治理边界与原则",
     architectureLead:
-      "岗位数字员工、个人搭档与人类负责者分责运行；权限校验遵循默认拒绝（fail-closed），不因接入组织上下文而扩大可见范围。",
+      "数字员工、个人搭档与人类负责人分责运行。权限默认拒绝，不因接入组织上下文扩大可见范围。",
     architecture: [
-      { title: "逻辑统一、执行分责", items: "数字员工按岗位或服务范围配属 / 个人搭档归属单个账号 / 每项任务保持唯一当前承接主体" },
-      { title: "按请求者裁剪视野", items: "服务端校验原请求者身份与数据范围 / 跨人跨部门委托不提权 / 敏感外发与变更未经批准不执行" },
-      { title: "私域隔离、正式产物入脑", items: "私聊、草稿与个人工作区默认不入公共库 / 仅经确认的正式交付与受权知识沉淀 / 事实来源与模型记忆分离" },
+      { title: "逻辑统一、执行分责", items: "数字员工按岗位配属 · 个人搭档归属单账号 · 每项任务唯一承接主体" },
+      { title: "按请求者裁剪视野", items: "服务端校验原请求者范围 · 委托不提权 · 敏感外发与变更未经批准不执行" },
+      { title: "私域隔离、正式产物入脑", items: "私聊与草稿默认不入公共库 · 仅正式交付沉淀 · 事实来源与模型记忆分离" },
     ],
     deliveryOverline: "LANDING",
     deliveryTitle: "怎么落地",
     delivery: [
       {
         title: "岗位梳理与内网演示",
-        body: "在隔离环境演示员工工作台与管理后台，确定试点岗位、典型任务、网络边界与成果验收标准。",
+        body: "隔离环境演示工作台与后台，确认试点岗位、任务边界与验收标准。",
       },
       {
         title: "能力接入与权限配置",
-        body: "部署企业私有环境，接入组织架构、模型、知识库、业务连接器或通道，配置最小权限与审批规则。",
+        body: "部署私有环境，接入组织架构、模型、知识库与连接器，配置最小权限与审批。",
       },
       {
         title: "真实场景试运行",
-        body: "在选定部门使用真实任务验证交付质量、权限拦截与异常处理，逐项核对验收清单。",
+        body: "在选定部门用真实任务验证交付质量、权限拦截与异常处理，逐项核对清单。",
       },
       {
         title: "持续运营与范围扩展",
-        body: "依据任务完成时长、人工转述次数与验收通过率迭代配置，试点验收后再扩展岗位与部门。",
+        body: "按完成时长、转述次数与验收率迭代配置，验收通过后再扩展岗位。",
       },
     ],
     comparisonOverline: "OPEN DESKTOP & ENTERPRISE",
@@ -655,17 +648,17 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparisonHint: "左右滑动查看对比",
     headers: ["维度", "开源桌面版", "知远企业版"],
     comparison: [
-      ["定位", "个人在本机使用开源工作台", "企业级数字员工运行与管理平台"],
-      ["使用入口", "macOS / Windows 桌面应用", "员工 Web 工作台、管理后台，支持接入企业邮箱与 IM 渠道"],
-      ["部署与运行", "本机安装运行，支持本地 GGUF 模型", "Kubernetes 私有化或内网离线部署，支持商用与私有化多模型统一路由"],
-      ["身份与权限", "用户自行配置模型、工具与授权目录", "企业身份、岗位配属、请求者数据范围校验、对话内审批与审计日志"],
-      ["知识与资产", "本机文件夹与个人配置 MCP 工具", "企业知识库（WeKnora）、受管业务连接器、协作空间与 SSH 资产纳管"],
-      ["起步方式", "官网下载安装，按文档配置使用", "需求评估、内网演示、岗位试点与分阶段交付"],
+      ["定位", "个人本机开源工作台", "企业级数字员工运行与治理平台"],
+      ["使用入口", "macOS / Windows 桌面应用", "Web 工作台、管理后台、企业邮箱与 IM"],
+      ["部署与运行", "本机安装，支持本地 GGUF 模型", "K8s 私有化或离线部署，多模型统一路由"],
+      ["身份与权限", "用户自配模型、工具与授权目录", "企业身份、请求者范围校验、对话审批与审计"],
+      ["知识与资产", "本地文件夹与个人 MCP 工具", "WeKnora 知识库、业务连接器与 SSH 资产纳管"],
+      ["起步方式", "官网下载安装，按文档配置", "需求评估、内网演示、岗位试点、分阶段交付"],
     ],
     contactOverline: "CONTACT",
     contactTitle: "确定第一个试点场景",
     contactBody:
-      "请提供使用部门、典型任务、预计人数与需接入的系统。我们据此评估现有能力、部署条件与交付范围。",
+      "告知试点部门、典型任务、人数与待接入系统，我们据此评估部署条件与交付范围。",
     qr: ["用户社区", "官方公众号"],
   },
 
@@ -701,11 +694,11 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     star: "Star",
     releaseStable: "stable",
     releaseFallback: "Seriya",
-    heroBadgeSub: "Local models, task automation, optional desktop companions",
+    heroBadgeSub: "Local models · desktop task workbench",
     headlineTop: "Your desktop,",
     headlineAccent: "with an intelligent companion.",
     heroLead:
-      "Write reports, organize spreadsheets and edit code in one window. Seriya includes llama.cpp for running open models locally. Local inference does not send inputs to cloud models, while online tools process data through the services you configure.",
+      "Run open models locally with built-in llama.cpp to write reports, process spreadsheets, and edit code. Local inference stays on device; online tools use only the services you configure.",
     heroCtaPrimary: "Download for free",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "Product tour",
@@ -716,44 +709,44 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     showcaseOverline: "LOCAL-FIRST DESKTOP",
     showcaseTitle: "From task breakdown to file delivery in one workspace.",
     showcaseLead:
-      "Switch between sessions, local models and skills from the sidebar. Search and download GGUF weights in the model library to start the local inference service. Seven scarf companions live under General settings; the snowy owl is the lead mark.",
+      "Switch sessions, local models, and skills from the sidebar. Download GGUF weights to run local inference; enable optional desktop companions under General settings.",
     showcaseCards: [
       {
         title: "Task chat",
-        desc: "Provide a goal and reference files. Seriya breaks the task into steps and calls tools in sequence, keeping every action, argument and output in the thread.",
+        desc: "Give a goal and reference files. Seriya breaks down steps, calls tools in order, and keeps every argument and output in one thread.",
         alt: "Task chat view showing multi-step task execution",
       },
       {
         title: "Model library",
-        desc: "Search, download and load GGUF models from the UI. Seriya manages the inference server in the background without terminal setup.",
+        desc: "Search, download, and load GGUF models in the UI. Seriya manages the inference server automatically.",
         alt: "Model library listing downloadable local models",
       },
       {
         title: "Experts & skills",
-        desc: "Package recurring workflows such as weekly reports, data cleanup and code review into reusable skills and invoke them per task.",
+        desc: "Save recurring flows—weekly reports, data cleanup, code review—as reusable skills invoked per task.",
         alt: "Experts and skills view listing installable skill modules",
       },
       {
         title: "Local workspace",
-        desc: "Seriya reads and writes only within directories you authorize, saving generated files directly back to the local folder.",
+        desc: "Reads and writes only in authorized folders, saving outputs straight to disk.",
         alt: "Main desktop window and task input area",
       },
       {
         title: "Desktop companion",
-        desc: "An optional on-desktop character reflects task state read-only and stays off by default. General settings offer seven scarf companions, led by the snowy owl.",
+        desc: "Optional read-only status character, off by default. Seven scarf companions available in General settings.",
         alt: "General settings for the desktop companion and appearance picker",
       },
     ],
     petsOverline: "DESKTOP COMPANIONS",
     petsTitle: "Seven companions for read-only task status.",
     petsLead:
-      "Desktop companions stay off by default and can be enabled or switched under General settings. Each sits in a transparent corner window, projecting Cowork task state read-only without calling any model.",
+      "Off by default; enable in General settings. Each sits in a transparent corner window, projecting Cowork status read-only with zero model calls.",
     petsAssurance: "Off by default · Read-only · Zero model calls",
     petsBlogLink: "Character notes (ZH)",
     petsOriginLink: "Design boundaries (ZH)",
     petsStageMeta: "192 × 192 PX · 12 POSES",
     petsStateLabel: "Task state projection",
-    petsStateHint: "Switch states to preview the status bubble and tray label.",
+    petsStateHint: "Switch states to preview bubble and tray updates.",
     petsRosterLabel: "Select an official desktop companion",
     petsSpecs: [
       { key: "Default", value: "Off; DND and fullscreen hide supported" },
@@ -773,8 +766,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Snowy Owl",
         origin: "Original",
         accessory: "Indigo scarf",
-        summary:
-          "Lead white snowy owl companion. Supports screen-edge roaming while idle and plays look-around, nod, and wing-stretch sequences.",
+        summary: "Lead snowy owl. Roams screen edges while idle with look-around, nod, and wing-stretch sequences.",
       },
       {
         id: "youli",
@@ -782,8 +774,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Red Fox",
         origin: "Added",
         accessory: "Navy kerchief",
-        summary:
-          "Red fox with 12 state poses. Switching companions in General settings preserves active task status and error reminders.",
+        summary: "Red fox with 12 poses. Switching companions keeps active task status and error alerts intact.",
       },
       {
         id: "tuantuan",
@@ -791,8 +782,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Sea Otter",
         origin: "Added",
         accessory: "Teal kerchief",
-        summary:
-          "Sea otter companion. Transparent pixels pass pointer events through so the always-on-top window never blocks other apps.",
+        summary: "Sea otter. Transparent pixels pass clicks through so the always-on-top window never blocks work.",
       },
       {
         id: "mianmian",
@@ -800,8 +790,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Lop Rabbit",
         origin: "Added",
         accessory: "Sage kerchief",
-        summary:
-          "Lop rabbit companion. Plays 6–15 s idle stretch and nap sequences, paused automatically when reduced motion is enabled.",
+        summary: "Lop rabbit. Plays 6–15 s idle sequences; pauses automatically under reduced motion.",
       },
       {
         id: "zhuli",
@@ -809,8 +798,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Red Panda",
         origin: "Added",
         accessory: "Ochre kerchief",
-        summary:
-          "Red panda companion. Approval requests and error status bubbles always take priority over idle sequences.",
+        summary: "Red panda. Approval and error bubbles always take priority over idle sequences.",
       },
       {
         id: "yunmo",
@@ -818,8 +806,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Baby Dragon",
         origin: "Added",
         accessory: "Amber kerchief",
-        summary:
-          "Baby dragon companion. Right-click opens the native menu to inspect pending tasks, return to corner, or hide.",
+        summary: "Baby dragon. Right-click opens the native menu to inspect tasks, return to corner, or hide.",
       },
       {
         id: "maixiao",
@@ -827,14 +814,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         species: "Corgi",
         origin: "Added",
         accessory: "Slate-teal kerchief",
-        summary:
-          "Corgi companion. Remembers its last screen position and hides automatically on lock or sleep.",
+        summary: "Corgi. Remembers its last screen position and hides automatically on lock or sleep.",
       },
     ],
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
     modelsTitle: "Run open models on your machine.",
     modelsLead:
-      "Seriya embeds llama.cpp to handle model downloads, loading and server lifecycle. Supported model sizes depend on your system memory and GPU VRAM.",
+      "Built-in llama.cpp handles downloads, loading, and server lifecycle. Usable model sizes depend on your RAM and VRAM.",
     monitorLabel: "Memory in use",
     monitorValue: "36.4 GB / 64 GB",
     monitorState: "Running",
@@ -844,7 +830,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "installed",
         statusText: "Installed",
         title: "Writing, code and tool calling",
-        desc: "Sparse MoE activating 3B parameters per token. Suited to long documents, code analysis and tool calling.",
+        desc: "Sparse MoE activating 3B parameters per token. Built for long documents, code analysis, and tool calling.",
         specs: [
           { key: "Quant", value: "GGUF Q4_K_M / Q8_0" },
           { key: "Context", value: "128K tokens" },
@@ -856,7 +842,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "fetch",
         statusText: "Available",
         title: "Multimodal vision and OCR",
-        desc: "Vision-language MoE activating 4B parameters per token with paired mmproj weights for screenshot inspection, document OCR and reasoning.",
+        desc: "Vision-language MoE activating 4B parameters with mmproj weights for screenshot and document OCR.",
         specs: [
           { key: "Quant", value: "Q4_K_M / Q4_0" },
           { key: "Context", value: "128K tokens" },
@@ -868,7 +854,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
         status: "fetch",
         statusText: "Available",
         title: "Single-GPU daily inference",
-        desc: "Compact MoE activating 2.5B parameters per token. Runs on 16 GB VRAM or unified memory for drafting, summarization and coding.",
+        desc: "Compact MoE activating 2.5B parameters. Runs on 16 GB VRAM or unified memory for daily tasks.",
         specs: [
           { key: "Quant", value: "Q4_K_M / Q8_0" },
           { key: "Context", value: "64K tokens" },
@@ -878,37 +864,37 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     ],
     benchLabel: "Settings",
     benchTitle: "Context length",
-    benchNote: "Adjust the context window per task. Larger windows require more memory.",
+    benchNote: "Adjust per task. Larger windows use more memory.",
     benchCurrent: "Current: 32,768 tokens",
     benchMax: "Model max: up to 128K",
     benchFlag: "GPU offload enabled",
     modelsNote:
-      "Inference speed depends on chip architecture, memory bandwidth and quantization. The model library also includes 8 GB-class options such as Qwen3 4B and 8B. The Windows lite edition has no local inference; the CPU and CUDA editions bundle it.",
+      "Speed depends on hardware, bandwidth, and quantization. The library also includes 8 GB-class models such as Qwen3 4B and 8B. Windows Lite excludes local inference; CPU and CUDA bundle it.",
     pillarsOverline: "PRIVACY & CONTROL",
     pillarsTitle: "Control over files, models and execution.",
     pillarsLead:
-      "When working with source code, meeting notes and business sheets, you define which directories Seriya can access, choose local or cloud models per task, and review tool parameters before execution.",
+      "Scope directory access, pick local or cloud models per task, and review tool arguments before execution.",
     principles: [
       {
         title: "Data stored on device",
-        body: "Session history, document indexes and settings are stored on your computer. Seriya only accesses directories you explicitly authorize.",
+        body: "Sessions, indexes, and settings stay on your machine. Access is limited to explicitly authorized folders.",
         foot: "Offline mode on macOS",
       },
       {
         title: "Local or cloud per task",
-        body: "Process sensitive materials with a local model. Connect any OpenAI-compatible API when a task requires larger cloud models.",
+        body: "Keep sensitive files on local models. Connect any OpenAI-compatible API when you need larger cloud models.",
         foot: "API keys encrypted on disk",
       },
       {
         title: "Visible parameters and audit log",
-        body: "Before running code, fetching web pages or writing files, the UI lists the exact parameters. Automation scripts execute in a sandbox.",
+        body: "Tool parameters are shown before running code, fetching pages, or writing files. Scripts execute in a sandbox.",
         foot: "Full operation log for inspection",
       },
     ],
     downloadOverline: "DOWNLOAD",
     downloadTitle: "Download Seriya",
     downloadLead:
-      "Select an installer for your operating system. Configure a local or cloud model after installation to start a task.",
+      "Pick your OS installer, configure a local or cloud model, and start.",
     downloadAssurance: "Certum & Apple code-signed · SHA-256 verified",
     sizeLabel: "Size",
     releases: "Release notes",
@@ -918,21 +904,21 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     noPlatform: "No installer for this platform in the current release.",
     windowsNoteTitle: "Windows editions: ",
     windowsNote:
-      "Windows comes in three editions: Lite is the smallest and has no local inference; CPU bundles CPU and Vulkan inference; CUDA is for PCs with an RTX 40-series GPU (with a CPU fallback). To run GGUF models locally, pick CPU or CUDA. All three install offline.",
+      "Lite is smallest with no local inference. CPU bundles CPU and Vulkan inference. CUDA targets RTX 40-series GPUs with CPU fallback. Choose CPU or CUDA to run GGUF models locally. All three install offline.",
     windowsGuide: "Windows setup guide",
     signingNote:
-      "Windows installers are Certum code-signed, and signed macOS builds are notarized by Apple. Update manifests include signatures and SHA-256 checksums.",
+      "Windows installers are Certum code-signed; signed macOS builds are Apple-notarized. Update manifests include signatures and SHA-256 checksums.",
     ossOverline: "OPEN SOURCE · AGPL-3.0",
     ossTitle: "Core source code open for inspection and builds.",
     ossBody:
-      "Workflow orchestration, the task UI and local model management are hosted on GitHub under AGPL-3.0. Clone the repository to build from source, or contribute via issues and pull requests.",
+      "Workflow orchestration, task UI, and local model management live on GitHub under AGPL-3.0. Clone to build from source or contribute via PRs.",
     cloneCommand: "git clone https://github.com/rongxinzy/RongxinAI.git",
     copyCommand: "Copy",
     copiedCommand: "Copied",
     copyFailedCommand: "Copy failed. Select and copy the command manually.",
     ossStar: "Star on GitHub",
     footerBrand:
-      "Seriya is an open-source, local-first desktop AI companion with built-in llama.cpp inference for local file processing and multi-step tasks.",
+      "Open-source desktop AI workbench with built-in llama.cpp for local file processing and multi-step tasks.",
     footerRelease: "Stable",
     footerPlatforms: "macOS / Windows",
     footerColumns: [
@@ -974,120 +960,120 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     enterpriseBadge: "SERIYA ENTERPRISE",
     enterpriseTitle: ["AI Native", "operating foundation"],
     enterpriseLead:
-      "Seriya Enterprise is a platform for running and governing digital employees. Role-based digital employees, personal companions and end-to-end access controls turn natural requests into auditable deliverables.",
+      "Run and govern digital employees at scale. Turn natural delegation into traceable, auditable business deliverables.",
     enterpriseStatus:
-      "Supports Kubernetes private and air-gapped intranet deployment, rolled out by scenario. Capabilities, integration scope and acceptance criteria are confirmed per project.",
+      "Private Kubernetes and air-gapped intranet delivery. Integration scope and acceptance criteria are confirmed per scenario.",
     enterpriseVisionOverline: "AI NATIVE",
-    enterpriseVisionTitle: "Governed organizational context and human–AI collaboration",
+    enterpriseVisionTitle: "Governed context and human–AI operations",
     enterpriseVisionBody:
-      "Traditional hierarchies spend significant effort routing information, summarizing status and relaying context across teams. Seriya Enterprise consolidates role capabilities, personal task continuity and authorized organizational context in one governed platform: employees delegate in plain language, personal companions follow through with authorized digital employees and colleagues, and accepted deliverables accumulate as traceable organizational context inside enterprise permission boundaries. Rollout proceeds scenario by scenario without requiring upfront reorganization.",
+      "Employees delegate in plain language; personal companions follow through with authorized digital employees and colleagues. Accepted deliverables accumulate as traceable organizational context inside enterprise permission boundaries—rolled out scenario by scenario, with no upfront reorganization.",
     enterpriseAudienceTitle: "Who it is for",
     enterpriseAudienceBody:
-      "Organizations bringing human–AI collaboration into daily operations with strict requirements for permission isolation, private deployment and compliance auditing. Typical pilots start with bounded roles such as budget consolidation, project tracking, policy Q&A or IT inspection.",
+      "Organizations requiring strict permission isolation, private deployment, and compliance auditing. Pilots typically start with bounded roles such as budget consolidation, project tracking, policy Q&A, or IT inspection.",
     enterpriseCapabilitiesOverline: "CAPABILITIES",
     enterpriseCapabilitiesLead:
-      "Four capability layers covering digital employees, personal companions, durable tasks, enterprise connectors and compliance auditing.",
+      "Four layers from role assignment to full-chain compliance auditing.",
     enterpriseBenefitsTitle: "Core capability stack",
     enterpriseBenefits: [
       {
         title: "Role digital employees and personal companions",
-        body: "Digital employees are assigned to departments, teams or roles with knowledge bases, connectors and tools that can be handed over cleanly. Personal companions belong to one enterprise account with an isolated workspace for multi-day follow-ups, email handling and cross-person coordination.",
+        body: "Digital employees are assigned by role with knowledge bases, connectors, and tools that hand over cleanly. Personal companions belong to one account with an isolated workspace for multi-day follow-ups.",
       },
       {
         title: "Natural delegation and durable task lifecycle",
-        body: "Identifies goals, owners and deadlines, with one-off and recurring schedules. Works across the employee web workbench, enterprise email, authorized group chats and voice, returning deliverables to the original thread with version review and revision loops.",
+        body: "Captures goals, owners, and deadlines on one-off or recurring schedules across web workbench, email, authorized chats, and voice—returning deliverables to the thread for review.",
       },
       {
         title: "Enterprise connectors, knowledge base and IT assets",
-        body: "Connects enterprise knowledge bases (WeKnora), internal APIs and MCP tools to produce structured deliverables. Supports managed SSH servers for scheduled health checks and log analysis, separating read-only queries from approved changes.",
+        body: "Connects WeKnora knowledge bases, internal APIs, and MCP tools. Manages SSH servers for scheduled health checks, separating read-only queries from approved changes.",
       },
       {
         title: "Permission isolation, approval and full audit trail",
-        body: "Enforces the original requester's identity and data scope on every tool and document access, preventing privilege escalation during delegation. Sensitive outbound actions and changes run through in-thread approval cards with end-to-end audit records.",
+        body: "Enforces the original requester's identity and data scope on every call; delegation never escalates privileges. Sensitive actions run through in-thread approvals with full audit logs.",
       },
     ],
     enterpriseScenariosOverline: "SCENARIOS",
     enterpriseScenariosTitle: "Typical enterprise scenarios",
     enterpriseScenariosLead:
-      "Start with high-frequency, clearly scoped role workflows judged by inspectable deliverables.",
+      "Start with high-frequency, clearly scoped roles judged by inspectable deliverables.",
     enterpriseScenarios: [
       {
         kicker: "Cross-team coordination · Finance / Operations",
         title: "Budget consolidation and follow-up",
-        body: "Splits departmental tasks after confirming reporting rules, gathers inputs via messages and email, flags discrepancies and sends scheduled reminders or escalations for overdue responses.",
+        body: "Splits departmental tasks by reporting rules, gathers inputs via chat and email, flags discrepancies, and escalates overdue responses.",
         outcome: "Deliverables: Consolidated budget sheet + open gaps list",
       },
       {
         kicker: "Team delivery · Projects / Execution",
         title: "Project tracking and deliverable review",
-        body: "Tracks tasks, owners and deadlines across authorized project groups and collaboration spaces, summarizes blockers on schedule and supports in-thread deliverable review or revision requests.",
+        body: "Tracks tasks, owners, and deadlines across authorized spaces, surfaces blockers on schedule, and handles in-thread deliverable review.",
         outcome: "Deliverables: Live progress view + traceable version history",
       },
       {
         kicker: "Technical operations · IT / SRE",
         title: "Server inspection and governed maintenance",
-        body: "Runs scheduled status and configuration checks on managed SSH servers, analyzes error logs, alerts asset owners and executes approved recovery actions with full audit logs.",
+        body: "Runs scheduled checks on managed SSH assets, analyzes error logs, alerts owners, and executes approved changes with audit logs.",
         outcome: "Deliverables: Scheduled inspection report + approved change log",
       },
     ],
     enterpriseArchOverline: "CLOUD-NATIVE ARCHITECTURE",
     enterpriseArchTitle: "Cloud-native architecture and private deployment",
     enterpriseArchLead:
-      "Built on declarative Kubernetes orchestration, strict control/data plane separation, a unified runtime and isolated sandboxes for enterprise security review.",
+      "Declarative Kubernetes orchestration, control/data plane separation, and isolated sandboxes built for enterprise security review.",
     enterpriseArchSpecs: [
       {
         badge: "K8S + HELM",
         title: "Declarative orchestration and offline delivery",
-        body: "Full stack packaged in the zhiyuan-stack Helm umbrella chart with de-operator reconciling instances. Offline image bundles import into private Harbor registries for air-gapped intranet clusters.",
+        body: "Packaged in the zhiyuan-stack Helm chart with de-operator reconciliation. Offline image bundles import into private Harbor registries for air-gapped clusters.",
       },
       {
         badge: "ZERO-SECRET EDGE",
         title: "Control plane and data plane separation",
-        body: "AEP manages enterprise identity, data scope and authorization. Model traffic authenticates at the gateway where upstream credentials are injected server-side—never exposed to agent containers or clients—routing across commercial and private models.",
+        body: "AEP governs identity and scope. The gateway injects upstream credentials server-side—never exposing secrets to agents or clients—across commercial and private models.",
       },
       {
         badge: "ISOLATED RUNTIME",
         title: "Unified runtime and isolated sandboxes",
-        body: "The unified pi-durable runtime serves both personal and enterprise modes. Personal workspaces support container and Firecracker microVM isolation; code and document tasks run in a dedicated sandbox gateway.",
+        body: "Unified pi-durable runtime serves personal and enterprise modes. Workspaces support container and Firecracker microVM isolation; execution routes through a dedicated sandbox gateway.",
       },
       {
         badge: "AUDIT & DECOUPLED STATE",
         title: "Decoupled state and compliance auditing",
-        body: "Session storage, long-term memory, enterprise knowledge bases and workspace disks are isolated so private chats never leak into shared knowledge. Exports structured audit events covering identity, delegation, approvals and model calls.",
+        body: "Sessions, memory, knowledge bases, and workspace disks stay isolated so private chats never leak. Exports structured audits for identity, delegation, approvals, and model calls.",
       },
     ],
     enterpriseArchNote:
-      "Exact deployment topology, offline image BOM, model gateway routing and isolation profile are confirmed against your cluster requirements during solution review.",
+      "Deployment topology, offline image BOM, model gateway, and isolation profile are confirmed during solution review.",
     enterpriseDocsAction: "Read the enterprise product overview",
     enterpriseDocsHref: "/en/docs/guide/what-is-seriya",
     contactAction: "Discuss a pilot",
-    scope: "Feature availability, deployment, data scope and acceptance criteria are confirmed during evaluation. The contract defines deliverables.",
+    scope: "Capabilities, deployment, and acceptance criteria are confirmed during evaluation; the contract defines deliverables.",
     architectureTitle: "Governance boundaries",
     architectureLead:
-      "Role digital employees, personal companions and human owners operate with clear accountability. Permission checks fail closed so organizational context never widens access.",
+      "Digital employees, personal companions, and human owners operate with clear accountability. Checks fail closed so shared context never widens access.",
     architecture: [
-      { title: "Unified view, split accountability", items: "Digital employees assigned by role or service scope / Personal companions bound to one account / Each task has one active owner at a time" },
-      { title: "Requester-scoped visibility", items: "Server verifies original requester identity and data scope / Delegation never escalates privileges / Outbound writes and changes wait for approval" },
-      { title: "Private isolation, formal knowledge only", items: "Private chats, drafts and personal workspaces stay out of shared context / Only accepted deliverables and authorized knowledge enter shared context / Source citations stay separate from summaries" },
+      { title: "Unified view, split accountability", items: "Role-assigned digital employees · Single-account companions · One active owner per task" },
+      { title: "Requester-scoped visibility", items: "Server-verified requester scope · No privilege escalation · Approval required for writes" },
+      { title: "Private isolation, formal knowledge only", items: "Private chats stay out of shared context · Accepted deliverables only · Citations separate from memory" },
     ],
     deliveryOverline: "LANDING",
     deliveryTitle: "How to land",
     delivery: [
       {
         title: "Role scoping and intranet demo",
-        body: "Demonstrate the employee workbench and admin console in an isolated environment. Define pilot roles, typical tasks, network boundaries and acceptance criteria.",
+        body: "Demo workbench and admin console in an isolated environment; define pilot roles, boundaries, and acceptance criteria.",
       },
       {
         title: "Integration and policy setup",
-        body: "Deploy in your private environment, connect directory, models, knowledge bases, business connectors or channels, and configure least-privilege approval rules.",
+        body: "Deploy privately, connect directory, models, knowledge bases, and connectors, and set least-privilege approvals.",
       },
       {
         title: "Real-workflow pilot",
-        body: "Run real tasks in the selected department to verify deliverable quality, permission enforcement and exception handling against the acceptance checklist.",
+        body: "Run real tasks in the pilot department to verify deliverable quality, permission checks, and exception handling.",
       },
       {
         title: "Ongoing operations and expansion",
-        body: "Iterate based on completion time, manual handoffs and acceptance rate, then expand to additional roles and departments after pilot sign-off.",
+        body: "Iterate on cycle time, handoffs, and acceptance rate, then expand to additional roles after sign-off.",
       },
     ],
     comparisonOverline: "OPEN DESKTOP & ENTERPRISE",
@@ -1095,17 +1081,17 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparisonHint: "Scroll to compare",
     headers: ["Dimension", "Open-source desktop", "Seriya Enterprise"],
     comparison: [
-      ["Focus", "Individual use of the open desktop companion on a local machine", "Enterprise platform for running and governing digital employees"],
-      ["Entry points", "macOS / Windows desktop app", "Employee web workbench, admin console, plus enterprise email and IM channels"],
-      ["Deployment", "Local install with optional local GGUF inference", "Private or air-gapped Kubernetes deployment with multi-model gateway routing"],
-      ["Identity & access", "User-configured models, tools and authorized folders", "Enterprise identity, role assignment, requester data-scope checks, in-thread approvals and audit logs"],
-      ["Knowledge & assets", "Local folders and user-configured MCP tools", "Enterprise knowledge base (WeKnora), managed connectors, collaboration spaces and SSH asset management"],
-      ["Getting started", "Download from the website and follow the docs", "Evaluation, intranet demo, role pilot and phased delivery"],
+      ["Focus", "Individual local open-source workbench", "Enterprise digital employee platform"],
+      ["Entry points", "macOS / Windows desktop app", "Web workbench, admin console, email & IM"],
+      ["Deployment", "Local install with optional GGUF models", "Private or air-gapped Kubernetes, multi-model gateway"],
+      ["Identity & access", "User-configured models, tools, and folders", "Enterprise identity, requester scope, approvals & audit"],
+      ["Knowledge & assets", "Local folders and personal MCP tools", "WeKnora knowledge base, connectors & SSH assets"],
+      ["Getting started", "Download from website and follow docs", "Evaluation, intranet demo, pilot & phased delivery"],
     ],
     contactOverline: "CONTACT",
     contactTitle: "Define your first pilot",
     contactBody:
-      "Tell us the department, typical tasks, expected number of users and systems involved. We will assess available capabilities, deployment requirements and delivery scope.",
+      "Share the pilot department, typical tasks, user count, and target systems. We will assess deployment requirements and delivery scope.",
     qr: ["User community", "Official account"],
   },
 };
