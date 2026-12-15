@@ -221,6 +221,27 @@
           "textEn": "Before release, the signed Windows Lite, CPU, and CUDA installers are each frozen and independently checked for install, upgrade, uninstall, and runtime — previously only the Lite installer went through full acceptance.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1432",
           "done": true
+        },
+        {
+          "date": "2026-11-16",
+          "text": "Windows 与 Linux 调整为只发布 Lite 与 CUDA 版安装包（随后 Linux 仅保留 CUDA 版），并补齐 Windows Python 辅助程序的编译与签名。",
+          "textEn": "Adjusted Windows and Linux releases to ship Lite and CUDA installers (later narrowing Linux to CUDA only), with compilation and signing added for the Windows Python job helper.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1461",
+          "done": true
+        },
+        {
+          "date": "2026-11-26",
+          "text": "启用原生增量差分下载，更新校验改走系统代理并保留 beta 差分基线，减少重复下载全量安装包。",
+          "textEn": "Enabled native differential downloads, routed update manifest checks through the system proxy, and preserved beta differential baselines to avoid re-downloading full installers.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1499",
+          "done": true
+        },
+        {
+          "date": "2026-12-01",
+          "text": "应用内更新迁移到基于 desync 的目录级增量更新，同步下线 Linux 安装包发布并加固 Windows NSIS 静默升级与更新器校验。",
+          "textEn": "Migrated in-app updates to desync directory-level incremental updates, retired Linux release builds, and hardened Windows NSIS upgrades and updater checks.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1508",
+          "done": true
         }
       ]
     },
@@ -443,6 +464,27 @@
           "textEn": "If you cancel a model download, the bytes already written are kept accurately, so the next try can resume from where it left off instead of showing progress for an empty or mismatched file.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1424",
           "done": true
+        },
+        {
+          "date": "2026-11-19",
+          "text": "移除独立的 Strata 推理引擎与目录支持，统一由内置 llama.cpp 承担本地推理；升级时保留已下载权重并清理旧版绑定。",
+          "textEn": "Removed Strata engine and catalog support so built-in llama.cpp serves as the sole local inference runtime, preserving downloaded weights on upgrade.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1477",
+          "done": true
+        },
+        {
+          "date": "2026-11-20",
+          "text": "Windows CUDA 运行时固定按 AVX2 指令集编译，避免不支持 AVX-512 的机器启动崩溃。",
+          "textEn": "Pinned the Windows CUDA runtime build to AVX2 to prevent crashes on machines without AVX-512 support.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1484",
+          "done": true
+        },
+        {
+          "date": "2026-11-23",
+          "text": "加载本地模型时不再每次弹出启动参数设置窗，避免打断正常使用。",
+          "textEn": "Removed the model startup settings dialog so loading a local model no longer interrupts workflow.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1489",
+          "done": true
         }
       ]
     },
@@ -647,6 +689,27 @@
           "text": "常见预置服务商现在会显示品牌头像，早前以自动生成名称保存的服务商也能被正确识别；点击服务商即可进入编辑，添加向导搜索无结果时可以一键改用自定义服务商。",
           "textEn": "Popular providers now show their brand avatars — including ones previously saved under auto-generated names — a provider can be edited with one click, and if the add-provider wizard finds no match you can switch to a custom provider in a single step.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1454",
+          "done": true
+        },
+        {
+          "date": "2026-11-16",
+          "text": "修复设置页泄露内部服务名称和原始推理强度键名的问题。",
+          "textEn": "Prevented internal model service names and raw reasoning-effort keys from appearing in settings UI.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1462",
+          "done": true
+        },
+        {
+          "date": "2026-11-17",
+          "text": "修复首次添加服务商保存后向导未自动关闭的问题。",
+          "textEn": "Fixed the first-time provider setup wizard not closing after saving.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1467",
+          "done": true
+        },
+        {
+          "date": "2026-12-02",
+          "text": "精简产品架构，移除独立的 Ollama 运行时与相关绑定，模型接入统一收口到标准服务商与内置 llama.cpp。",
+          "textEn": "Streamlined product architecture by removing Ollama runtime and bindings, unifying model access on standard providers and built-in llama.cpp.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1510",
           "done": true
         }
       ]
@@ -958,6 +1021,48 @@
           "textEn": "A round of detail fixes landed across the app: the coding workspace's top bar no longer covers the first message, parallel instances with the same name are numbered, sidebar titles no longer get clipped at the start on hover, pages such as shortcuts, usage, skills, and connectors are clearer, and the model service running status and wording such as “backup combinations” are easier to understand.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1455",
           "done": true
+        },
+        {
+          "date": "2026-11-17",
+          "text": "重建对话界面：保留持久输入框、合并连续的思考与工具调用记录、将思考状态指示替换为与主题一致的动态光球，并完善 HTML 交付物预览框。",
+          "textEn": "Rebuilt the conversation view with a persistent composer, coalesced reasoning and tool steps, theme-matched animated thinking orbs, and framed HTML deliverable previews.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1463",
+          "done": true
+        },
+        {
+          "date": "2026-11-19",
+          "text": "优化桌面伙伴「小远」的移动跟随与小憩动画，并使失败任务提醒更明确。",
+          "textEn": "Refined desktop companion Xiaoyuan's pointer-following motion and nap animations, and clarified failed task reminders.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1481",
+          "done": true
+        },
+        {
+          "date": "2026-11-23",
+          "text": "统一主界面、本地推理、模型市场、活动与自动化五个桌面页面的布局，修复设置页居中与输入框清空问题。",
+          "textEn": "Unified desktop layouts across Home, Local Inference, Model Market, Activity, and Automation, and fixed settings centering and composer clearing.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1488",
+          "done": true
+        },
+        {
+          "date": "2026-12-03",
+          "text": "恢复压缩锁定状态与诊断聚焦提示；新建任务后自动展开所属工作区。",
+          "textEn": "Restored compaction locking and diagnostics focus, and auto-expanded workspaces when creating new tasks.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1515",
+          "done": true
+        },
+        {
+          "date": "2026-12-04",
+          "text": "推出纯黑白单色主题与「冬日静雪」界面细节（首页与空闲会话输入框边缘积雪动效、打字消融）；优化流式输出渲染与代码块高亮缓存，消除逐帧重绘瓶颈。",
+          "textEn": "Adopted pure monochrome palettes with ambient idle snowdrift on Home and Session composers, and removed per-frame streaming bottlenecks in Markdown and code-block highlighting.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1526",
+          "done": true
+        },
+        {
+          "date": "2026-12-05",
+          "text": "提升 Windows 低分屏与 14 寸笔记本视口下的显示清晰度：内置多字重 MiSans 字体、按屏幕密度收紧边线，支持 Ctrl/Cmd +/-/0 界面缩放并放宽最小窗口尺寸。",
+          "textEn": "Improved Windows low-DPR clarity and 14-inch viewport layout with bundled MiSans font weights, density-aware tokens, persisted UI zoom shortcuts, and smaller minimum window bounds.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1533",
+          "done": true
         }
       ]
     },
@@ -1015,6 +1120,27 @@
           "text": "中文环境下的提示更干净，不再夹带英文默认说明；只读类工具可按需使用，权限判断更贴合工具本身；任务中更新的连接器会在合适时机重新加载；中途引导和追问改走统一队列，更不容易丢失或排错。",
           "textEn": "Prompts in Chinese are now cleaner, without leftover English boilerplate; read-only tools can be used as needed, and permission checks follow each tool's own labeling; connectors updated mid-task reload at the right moment; mid-task guidance and follow-up questions now share one queue, so fewer items get lost or arrive out of order.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1444",
+          "done": true
+        },
+        {
+          "date": "2026-11-19",
+          "text": "移除应用启动时的 MCP 急切发现，减少启动阻塞。",
+          "textEn": "Removed eager MCP server discovery on app startup to reduce startup blocking.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1480",
+          "done": true
+        },
+        {
+          "date": "2026-11-23",
+          "text": "从自定义专家列表中隐藏内置默认主智能体，避免与用户自建专家混淆。",
+          "textEn": "Hid the built-in default main agent from the custom experts list.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1494",
+          "done": true
+        },
+        {
+          "date": "2026-12-03",
+          "text": "在 Work 模式下补全 web_search 工具注册；默认将 MCP 工具与技能改为按需延迟加载。",
+          "textEn": "Registered web_search in Work mode and defaulted MCP servers and skills to on-demand deferred loading.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1524",
           "done": true
         }
       ]
@@ -1236,6 +1362,62 @@
           "text": "拒绝某个工具权限时，当前任务不再被中止，可以继续执行；任务中更新的技能会等到空闲时再重新加载；达到输出长度上限时会干净收尾而不是显示成中断；追问消息会正确排队，聊天回复也不再被额外的输出上限截短。",
           "textEn": "Denying a tool permission no longer aborts the current task, so it can keep going; skills updated mid-task reload when idle instead of while the model is still writing; hitting the output length limit now finishes cleanly instead of showing as an interruption; follow-up messages queue properly, and chat replies are no longer cut short by an extra output cap.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1442",
+          "done": true
+        },
+        {
+          "date": "2026-11-17",
+          "text": "统一工作区工具与技能的 Python 运行环境，从随包依赖基线初始化隔离环境并支持原子回滚。",
+          "textEn": "Unified workspace and skill Python environments from the bundled dependency baseline with atomic rollback.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1466",
+          "done": true
+        },
+        {
+          "date": "2026-11-18",
+          "text": "将 Office 文档解析移出 Windows 启动链路，改用按需 WASM Worker 解析，避免原生绑定失败影响启动。",
+          "textEn": "Moved Office document parsing out of Windows startup into an on-demand WASM worker.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1473",
+          "done": true
+        },
+        {
+          "date": "2026-11-20",
+          "text": "消除 KV-cache 失效与冗余提示开销，并将排队技能和定时交付精确绑定到原生会话执行。",
+          "textEn": "Eliminated KV-cache invalidation and redundant prompt overhead, and bound queued skills and scheduled deliveries to native runs.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1483",
+          "done": true
+        },
+        {
+          "date": "2026-11-22",
+          "text": "收拢桌面端 Agent 执行与状态归属，移除对底层运行时的补丁依赖并恢复上下文溢出与队列保护。",
+          "textEn": "Converged desktop agent execution and state ownership, removing runtime patches while restoring context-pressure and follow-up queue guards.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1486",
+          "done": true
+        },
+        {
+          "date": "2026-11-24",
+          "text": "恢复原生推理输出预算与终态错误透传，补齐压缩并发保护，并增加回放测试通道。",
+          "textEn": "Restored native output budgets and terminal error propagation, guarded compaction, and added record/replay test lanes.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1496",
+          "done": true
+        },
+        {
+          "date": "2026-11-30",
+          "text": "解耦工作区 Python 环境初始化超时并加速 Windows 基线环境复制。",
+          "textEn": "Decoupled workspace Python provisioning timeout and sped up Windows baseline seeding.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1503",
+          "done": true
+        },
+        {
+          "date": "2026-12-02",
+          "text": "修复生产环境任务卡死、空白回复误判为成功及 Python IPC 退出竞态，为命令执行与权限等待增加超时与诊断日志。",
+          "textEn": "Fixed silent task hangs, empty completions, and Python IPC exit races, and added default execution timeouts and diagnostic logging.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1511",
+          "done": true
+        },
+        {
+          "date": "2026-12-04",
+          "text": "为压缩摘要关闭推理思考以加快收尾，修复 keepRecentTokens 阻断压缩裁剪的问题，并支持 Windows 盘符路径解析。",
+          "textEn": "Disabled reasoning for compaction summaries, fixed keepRecentTokens blocking post-compaction cuts, and accepted Windows drive paths in local path resolution.",
+          "url": "https://github.com/rongxinzy/RongxinAI/pull/1531",
           "done": true
         }
       ]
