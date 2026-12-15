@@ -79,7 +79,9 @@ export function Header({
       ? "enterprise/"
       : page === "roadmap"
         ? "roadmap/"
-        : "";
+        : page === "changelog"
+          ? "changelog/"
+          : "";
   const alternate = alternateHref ?? `${en ? "/" : "/en/"}${section}`;
 
   useEffect(() => {
@@ -169,7 +171,7 @@ export function Header({
     {
       label: copy.navRoadmap,
       href: `${home}roadmap/`,
-      current: page === "roadmap",
+      current: page === "roadmap" || page === "changelog",
     },
     {
       label: copy.navDocs,

@@ -56,6 +56,12 @@ export default defineConfig({
         englishRoadmap: fileURLToPath(
           new URL("./en/roadmap/index.html", import.meta.url),
         ),
+        changelog: fileURLToPath(
+          new URL("./changelog/index.html", import.meta.url),
+        ),
+        englishChangelog: fileURLToPath(
+          new URL("./en/changelog/index.html", import.meta.url),
+        ),
         docs: fileURLToPath(new URL("./docs.html", import.meta.url)),
         blog: fileURLToPath(new URL("./blog.html", import.meta.url)),
       },

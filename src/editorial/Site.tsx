@@ -14,6 +14,10 @@ const RoadmapPage = lazy(() =>
   import("../roadmap/RoadmapPage").then((m) => ({ default: m.RoadmapPage })),
 );
 
+const ChangelogPage = lazy(() =>
+  import("../roadmap/ChangelogPage").then((m) => ({ default: m.ChangelogPage })),
+);
+
 export function EditorialSite(props: SiteSiteProps) {
   const copy = COPY[props.locale];
   useLayoutEffect(() => {
@@ -32,7 +36,7 @@ export function EditorialSite(props: SiteSiteProps) {
   return (
     <div
       className={
-        props.page === "roadmap"
+        props.page === "roadmap" || props.page === "changelog"
           ? "editorial-site roadmap-root min-h-screen bg-ground"
           : "editorial-site"
       }
@@ -47,22 +51,28 @@ export function EditorialSite(props: SiteSiteProps) {
       <Header locale={props.locale} page={props.page} copy={copy} />
       {props.page === "home" ? (
         <Home {...props} copy={copy} />
-      ) : props.page === "roadmap" ? (
+      ) : props.page === "roadmap" || props.page === "changelog" ? (
         <Suspense
           fallback={
             <main
               id="main"
-              className="mx-auto min-h-[70vh] max-w-3xl px-6 pb-20 pt-28"
+              className="mx-auto min-h-[70vh] max-w-5xl px-6 pb-20 pt-28"
               aria-busy="true"
             >
               <h1 className="text-3xl font-semibold tracking-tight text-ink md:text-5xl">
-                {copy.roadmapTitle}
+                {props.page === "changelog" ? copy.changelogTitle : copy.roadmapTitle}
               </h1>
-              <p className="mt-4 text-base leading-7 text-muted">{copy.roadmapLead}</p>
+              <p className="mt-4 text-base leading-7 text-muted">
+                {props.page === "changelog" ? copy.changelogLead : copy.roadmapLead}
+              </p>
             </main>
           }
         >
-          <RoadmapPage copy={copy} locale={props.locale} />
+          {props.page === "changelog" ? (
+            <ChangelogPage copy={copy} locale={props.locale} />
+          ) : (
+            <RoadmapPage copy={copy} locale={props.locale} />
+          )}
         </Suspense>
       ) : (
         <Suspense

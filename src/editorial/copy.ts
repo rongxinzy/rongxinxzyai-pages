@@ -71,6 +71,13 @@ export type EditorialCopy = {
   roadmapStar: string;
   roadmapStarAria: string;
   roadmapStarCountAria: string;
+  roadmapActiveSection: string;
+  roadmapDeliveredSection: string;
+  roadmapSwitchLabel: string;
+  changelogSwitchLabel: string;
+  changelogTitle: string;
+  changelogLead: string;
+  changelogAll: string;
   headerDownload: string;
   star: string;
   releaseStable: string;
@@ -198,7 +205,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     navBlog: "博客",
     roadmapBadge: "DESKTOP · OPEN SOURCE",
     roadmapTitle: "桌面版路线图",
-    roadmapLead: "开源桌面应用的里程碑。每条进展对应一个 Pull Request 或 Issue。",
+    roadmapLead: "开源桌面应用的阶段规划与推进状态。每项规划关联对应 Pull Request 或 Issue。",
     roadmapDone: "已完成",
     roadmapActive: "进行中",
     roadmapPlanned: "计划中",
@@ -206,6 +213,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     roadmapStar: "在 GitHub 上 Star",
     roadmapStarAria: "在 GitHub 上给 RongxinAI 加 Star",
     roadmapStarCountAria: "在 GitHub 上给 RongxinAI 加 Star，当前 {count} 个",
+    roadmapActiveSection: "推进中",
+    roadmapDeliveredSection: "已交付基石",
+    roadmapSwitchLabel: "路线图",
+    changelogSwitchLabel: "更新日志",
+    changelogTitle: "桌面版更新日志",
+    changelogLead: "按日期与模块整理的已合并变更记录，每条对应一个 Pull Request。",
+    changelogAll: "全部模块",
     headerDownload: "免费下载",
     star: "Star",
     releaseStable: "稳定版",
@@ -364,6 +378,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
           { label: "产品界面", href: "/#workbench" },
           { label: "企业服务", href: "/enterprise/" },
           { label: "路线图", href: "/roadmap/" },
+          { label: "更新日志", href: "/changelog/" },
           { label: "博客", href: "/blog/" },
           { label: "版本记录", href: `${GITHUB}/releases` },
         ],
@@ -542,7 +557,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     navBlog: "Blog",
     roadmapBadge: "DESKTOP · OPEN SOURCE",
     roadmapTitle: "Desktop roadmap",
-    roadmapLead: "Milestones for the open-source desktop app. Each entry links to its pull request or issue.",
+    roadmapLead: "Active tracks and delivered milestones for the open-source desktop app. Each item links to its pull request or issue.",
     roadmapDone: "Done",
     roadmapActive: "In progress",
     roadmapPlanned: "Planned",
@@ -550,6 +565,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     roadmapStar: "Star on GitHub",
     roadmapStarAria: "Star RongxinAI on GitHub",
     roadmapStarCountAria: "Star RongxinAI on GitHub, {count} stars",
+    roadmapActiveSection: "Active & planned",
+    roadmapDeliveredSection: "Delivered foundation",
+    roadmapSwitchLabel: "Roadmap",
+    changelogSwitchLabel: "Changelog",
+    changelogTitle: "Desktop changelog",
+    changelogLead: "Merged changes grouped by date and area. Each entry links to its pull request.",
+    changelogAll: "All areas",
     headerDownload: "Download",
     star: "Star",
     releaseStable: "stable",
@@ -709,6 +731,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
           { label: "Product tour", href: "/en/#workbench" },
           { label: "For teams", href: "/en/enterprise/" },
           { label: "Roadmap", href: "/en/roadmap/" },
+          { label: "Changelog", href: "/en/changelog/" },
           { label: "Blog", href: "/blog/" },
           { label: "Release notes", href: `${GITHUB}/releases` },
         ],
