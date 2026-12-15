@@ -1,0 +1,1 @@
+import{j as a,c as r}from"../client-BPiNA0H7.js";function o({className:e,...t}){return a.jsx("textarea",{"data-slot":"textarea",className:r("theme-textarea flex field-sizing-content w-full disabled:cursor-not-allowed",e),...t})}export{o as T};

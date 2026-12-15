@@ -1,6 +1,0 @@
-import{a as n,b as o,j as t,B as r,i as l}from"../client.js";import{r as c}from"./localfileUrl-DkAJSvvs.js";import{E as p}from"./external-link-5jyiKfvL.js";/**
- * @license lucide-react v1.61.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */const s={name:"file-exclamation-point",size:24,node:[["path",{d:"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",key:"1oefj6"}],["path",{d:"M12 9v4",key:"juzpu7"}],["path",{d:"M12 17h.01",key:"p32p05"}]],aliases:["file-warning"]};s.node;const d=n(s),a=e=>l.t(e),m=({artifact:e})=>{const i=o.useCallback(()=>{e.filePath&&window.electron?.shell?.openPath(c(e.filePath))},[e.filePath]);return t.jsxs("div",{className:"flex h-full flex-col items-center justify-center gap-4 px-6 text-center",children:[t.jsx(d,{className:"size-8 text-muted-foreground","aria-hidden":"true"}),t.jsx("p",{className:"text-sm text-muted-foreground",children:a("artifactPreviewUnsupported")}),e.filePath&&t.jsxs(r,{variant:"outline",onClick:i,children:[t.jsx(p,{className:"size-4"}),a("artifactOpenWithApp")]})]})};export{m as default};
