@@ -1,6 +1,7 @@
 import { build, createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import {
   readFileSync,
@@ -148,6 +149,20 @@ if (process.argv.includes('--serve')) {
   await build(config);
   const output = path.join(site, 'public/client-demo');
   mkdirSync(output, { recursive: true });
+  const clientJsHash = createHash('sha256')
+    .update(readFileSync(path.join(output, 'client.js')))
+    .digest('hex')
+    .slice(0, 10);
+  const indexPath = path.join(output, 'index.html');
+  const indexHtml = readFileSync(indexPath, 'utf8');
+  const versionedIndexHtml = indexHtml.replace(
+    'src="/client-demo/client.js"',
+    `src="/client-demo/client.js?v=${clientJsHash}"`,
+  );
+  if (versionedIndexHtml === indexHtml) {
+    throw new Error('Expected src="/client-demo/client.js" in public/client-demo/index.html');
+  }
+  writeFileSync(indexPath, versionedIndexHtml);
   for (const asset of [
     ...readdirSync(path.join(client, 'public')).filter(name =>
       /\.(svg|png|jpe?g|webp)$/.test(name),

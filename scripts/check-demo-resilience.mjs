@@ -41,7 +41,7 @@ try {
       const gate = new Promise(resolve => {
         release = resolve;
       });
-      await page.route('**/client-demo/client.js', async route => {
+      await page.route('**/client-demo/client.js*', async route => {
         await gate;
         await route.continue();
       });

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { SiteLocale } from '../shared/site-types';
 import type { EditorialCopy } from './copy';
 import { demoCopy } from './copy';
+import clientSource from '../client-demo/client-source.json';
 import { DemoMessage, readDemoMessage } from '../live-demo/constants';
 import { Icon } from './icons';
 import { SectionHead } from './SectionHead';
@@ -299,7 +300,7 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
                     <iframe
                       key={`${locale}-${revision}`}
                       ref={frame}
-                      src={`/client-demo/index.html?locale=${locale}`}
+                      src={`/client-demo/index.html?locale=${locale}&v=${clientSource.revision.slice(0, 9)}`}
                       title={text.title}
                       sandbox="allow-scripts allow-same-origin allow-forms"
                       referrerPolicy="no-referrer"
