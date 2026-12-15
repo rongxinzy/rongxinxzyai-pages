@@ -4,6 +4,7 @@ import type { EditorialCopy } from "./copy";
 import { GITHUB } from "./copy";
 import { Icon } from "./icons";
 import { Showcase } from "./Showcase";
+import { DesktopPetGallery } from "./DesktopPetGallery";
 import { Models } from "./Models";
 import { Pillars } from "./Pillars";
 import { Downloads } from "./Downloads";
@@ -122,17 +123,23 @@ export function Home({
 
       <div className="bg-mist">
         <div className={sectionPad}>
-          <Models copy={copy} />
+          <DesktopPetGallery copy={copy} locale={locale} />
         </div>
       </div>
 
       <div className="bg-ground">
         <div className={sectionPad}>
-          <Pillars copy={copy} />
+          <Models copy={copy} />
         </div>
       </div>
 
       <div className="bg-mist">
+        <div className={sectionPad}>
+          <Pillars copy={copy} />
+        </div>
+      </div>
+
+      <div className="bg-ground">
         <div className={sectionPad}>
           <Downloads
             locale={locale}
@@ -144,7 +151,9 @@ export function Home({
         </div>
       </div>
 
-      <OssSection copy={copy} />
+      <div className="border-t border-hairline">
+        <OssSection copy={copy} />
+      </div>
     </main>
   );
 }
