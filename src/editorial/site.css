@@ -130,9 +130,9 @@
   }
 
   .glass-chip {
-    background: rgb(255 255 255 / 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgb(255 255 255 / 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
@@ -219,17 +219,17 @@
   top: 0;
   left: 0;
   /* 光斑贴着 0.6px 路径走：细、短、只用品牌色，读作沿线流动的光，不读作污渍。 */
-  width: calc(64px / var(--beam-scale, 1));
-  height: calc(2px / var(--beam-scale, 1));
+  width: calc(56px / var(--beam-scale, 1));
+  height: calc(1.75px / var(--beam-scale, 1));
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(56 189 248 / 0.5) 40%,
-    rgb(37 99 235 / 0.85) 80%,
+    rgb(56 189 248 / 0.34) 40%,
+    rgb(37 99 235 / 0.58) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 calc(8px / var(--beam-scale, 1)) rgb(37 99 235 / 0.25);
+  box-shadow: 0 0 calc(6px / var(--beam-scale, 1)) rgb(37 99 235 / 0.16);
   offset-rotate: auto;
   offset-anchor: center;
   animation: oss-beam-travel linear infinite;
@@ -440,13 +440,13 @@
 }
 .demo-control {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 36px; padding: 6px 12px; border-radius: 8px;
-  color: var(--color-muted); font-size: 14px; cursor: pointer;
-  transition: color 150ms ease-out, background-color 150ms ease-out;
+  min-height: 32px; padding: 5px 10px; border-radius: 8px;
+  color: var(--color-muted); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
 }
 .demo-control:hover { background: var(--color-mist); color: var(--color-ink); }
-.demo-control:active { transform: translateY(1px); }
-.demo-control:disabled { opacity: 0.5; cursor: not-allowed; }
+.demo-control:active { transform: translateY(0.5px); }
+.demo-control:disabled { opacity: 0.45; cursor: not-allowed; }
 .demo-loading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center; align-items: center; background: var(--color-ground); color: var(--color-muted); }
 .demo-boot-logo { width: 42%; max-width: 440px; height: auto; }
 @media (prefers-reduced-motion: reduce) { .demo-control { transition: none; } }

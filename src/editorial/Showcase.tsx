@@ -170,7 +170,7 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
   }
 
   return (
-    <section id="workbench" aria-labelledby="workbench-title" className="bg-ground py-24 md:py-32">
+    <section id="workbench" aria-labelledby="workbench-title" className="bg-ground py-28 md:py-36">
       <div className="mx-auto max-w-7xl xl:max-w-[1328px] px-4 sm:px-6">
         <SectionHead
           id="workbench-title"
@@ -182,13 +182,14 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
         />
         <div
           ref={windowRef}
-          className={`demo-window mt-10 overflow-hidden rounded-2xl bg-ground shadow-[0_20px_60px_rgb(12_18_34/0.10)] md:mt-14 ${
+          className={`demo-window mt-10 overflow-hidden rounded-2xl bg-ground shadow-[0_24px_70px_rgb(9_13_22/0.08)] md:mt-12 ${
             isFullscreen ? 'is-fullscreen' : ''
           }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3 md:px-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h3 className="text-sm font-medium text-ink">{text.title}</h3>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-ground/95 px-4 py-2.5 md:px-5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h3 className="text-caption font-medium text-ink">{text.title}</h3>
+              <span aria-hidden="true" className="select-none text-ink/25">·</span>
               <span className="text-micro text-muted">{text.sample}</span>
             </div>
             <div className="flex items-center gap-1">
@@ -269,8 +270,8 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
             )}
           </div>
         </div>
-        <div className="mx-auto mt-5 w-full max-w-3xl text-center" aria-live="polite">
-          <p className="demo-description text-sm leading-6 text-muted">
+        <div className="mx-auto mt-6 w-full max-w-4xl text-center" aria-live="polite">
+          <p className="demo-description text-caption leading-6 text-muted">
             {copy.showcaseCards[0].desc}
           </p>
           <p className="mt-2 text-micro text-muted md:hidden">{text.mobile}</p>

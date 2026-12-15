@@ -27,7 +27,7 @@ CloudShader（`src/effects/CloudShader.tsx`）：零依赖原生 WebGL 云层 sh
 
 ## 区块标题
 
-`src/editorial/SectionHead.tsx` 是全站区块标题的唯一写法：品牌色短线 + mono 小标签（`text-micro`，字距 0.14em）、`clamp(28px,3.4vw,40px)` 标题、导语。文档与博客 h1 用同一标题阶梯。
+`src/editorial/SectionHead.tsx` 是全站区块标题的唯一写法：品牌色短线 + mono 小标签（`text-micro`，字距 0.16em）、`clamp(30px,3.8vw,46px)` 标题（字距 `-0.03em`，行高 `1.12`）、导语（`max-w-[46ch]`）。文档与博客 h1 用同一标题阶梯。
 
 ## 版式
 
@@ -56,9 +56,9 @@ TextGenerateEffect（首屏大标题逐词浮现）、MovingBorderButton（主 C
 ## 规则
 
 - BackgroundBeams 必须带遮罩，光束避开文字区。
-- 一次海拔：hairline 边或柔和阴影（`0 20px 60px rgb(12 18 34 / 0.10)`）二选一，不叠加。卡片圆角 12–16px，pill 只用于小控件。
-- 玻璃芯片用 `.glass-chip`（白底 0.72 + blur 12px，`@supports` 实底兜底）。
+- 一次海拔：hairline 边或柔和阴影（`0 24px 70px rgb(9 13 22 / 0.08)`）二选一，不叠加。卡片圆角 12–16px，pill 只用于小控件。
+- 玻璃芯片用 `.glass-chip`（白底 0.82 + blur 16px，`@supports` 实底兜底）。
 - 数字用 `.tnum`。不用文字渐变、不用 emoji 当图标（`src/editorial/icons.tsx` 1.5 stroke SVG）。
 - 深色元素只出现在开源区的 ink 命令条。
-- 区块容器统一 `mx-auto max-w-7xl px-6`，纵向节奏由 Home 的 sectionPad 单点控制。
+- 区块容器统一 `mx-auto max-w-7xl px-6`，纵向节奏由 Home 的 `sectionPad`（`py-28 md:py-40`）单点控制。
 - 文案唯一来源 `src/editorial/copy.ts`；AGENTS.md 文案与渲染密度规范适用全站。

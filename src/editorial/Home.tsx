@@ -16,7 +16,7 @@ import { SectionHead } from "./SectionHead";
 
 const PLATFORM_ICONS = ["laptop", "monitor"] as const;
 
-const sectionPad = "pt-24 pb-16 md:pt-32 md:pb-20";
+const sectionPad = "py-28 md:py-40";
 
 export function Home({
   copy,
@@ -42,13 +42,13 @@ export function Home({
           className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-[radial-gradient(58%_58%_at_50%_36%,rgb(255_255_255/0.6),transparent_75%)]"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-[24vh] text-center md:pt-[26vh]">
-          <div className="glass-chip inline-flex items-center gap-2.5 rounded-full border border-hairline px-4 py-2">
+        <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-[22vh] text-center md:pt-[24vh]">
+          <div className="glass-chip inline-flex items-center gap-2 rounded-full border border-hairline px-3.5 py-1.5">
             <span
               className="h-1.5 w-1.5 rounded-full bg-accent"
               aria-hidden="true"
             />
-            <span className="text-sm font-medium text-ink">
+            <span className="text-caption font-medium text-ink/90">
               {releaseStatus === "ready" && release
                 ? `v${release.version} ${copy.releaseStable}`
                 : copy.releaseFallback}
@@ -56,7 +56,7 @@ export function Home({
           </div>
           <h1
             id="hero-title"
-            className="mt-8 text-ink"
+            className="mt-7 text-ink"
           >
             <TextGenerateEffect
               words={copy.headlineTop}
@@ -77,15 +77,15 @@ export function Home({
               }`}
             />
           </h1>
-          <p className="mt-6 max-w-[62ch] text-base leading-8 text-muted md:text-lg">
+          <p className="mt-6 max-w-[48ch] text-pretty text-base leading-[1.75] text-muted md:text-[18px] md:leading-[1.7]">
             {copy.heroLead}
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <MovingBorderButton
               as="a"
               href="#download"
               borderRadius="9999px"
-              className="border-transparent bg-ink px-7 py-3 text-[15px] font-semibold text-white shadow-[0_1px_3px_rgb(9_13_22/0.25),0_10px_24px_rgb(9_13_22/0.14)] transition-colors hover:bg-black"
+              className="border-transparent bg-ink px-7 py-3 text-[15px] font-semibold text-white shadow-[0_1px_3px_rgb(9_13_22/0.22),0_10px_24px_rgb(9_13_22/0.12)] transition-colors hover:bg-black"
             >
               <span className="inline-flex items-center gap-2">
                 <Icon name="download" size={16} />
@@ -94,25 +94,30 @@ export function Home({
             </MovingBorderButton>
             <a
               href="#workbench"
-              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-7 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink/25"
+              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ground/90 px-6 py-3 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/25 hover:bg-ground"
             >
-              <Icon name="play" size={16} />
+              <Icon name="play" size={15} />
               {copy.heroCtaSecondary}
             </a>
           </div>
         </div>
-        <div className="relative z-10 flex justify-center px-6 pt-16 pb-8">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="glass-chip tnum rounded-full border border-hairline px-3 py-1.5 font-mono text-micro font-medium uppercase tracking-[0.12em] text-muted">
+        <div className="relative z-10 flex justify-center px-6 pt-14 pb-9">
+          <div className="tnum flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-micro text-muted">
+            <span className="font-mono font-medium uppercase tracking-[0.12em]">
               {copy.agplChip}
             </span>
             {copy.platforms.map((platform, index) => (
               <span
                 key={platform}
-                className="glass-chip tnum inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-micro font-medium text-muted"
+                className="inline-flex items-center gap-x-3.5"
               >
-                <Icon name={PLATFORM_ICONS[index]} size={14} />
-                {platform}
+                <span aria-hidden="true" className="select-none text-ink/25">
+                  ·
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Icon name={PLATFORM_ICONS[index]} size={13} />
+                  {platform}
+                </span>
               </span>
             ))}
           </div>
@@ -195,8 +200,8 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
       aria-labelledby="oss-title"
       className="relative overflow-hidden bg-ground"
     >
-      <BackgroundBeams className="[mask-image:radial-gradient(55%_60%_at_50%_45%,transparent_35%,black_100%)]" />
-      <div className="relative mx-auto max-w-3xl px-6 pt-28 pb-20 text-center md:pt-36 md:pb-24">
+      <BackgroundBeams className="opacity-60 [mask-image:radial-gradient(62%_64%_at_50%_46%,transparent_42%,black_100%)]" />
+      <div className="relative mx-auto max-w-3xl px-6 py-28 text-center md:py-40">
         <SectionHead
           id="oss-title"
           align="center"
@@ -204,7 +209,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
           title={copy.ossTitle}
           lead={copy.ossBody}
         />
-        <div className="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-2xl bg-ink p-2 pl-5">
+        <div className="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-2xl bg-ink p-1.5 pl-5 shadow-[0_16px_44px_rgb(9_13_22/0.12)]">
           <code
             ref={command}
             tabIndex={-1}
@@ -217,7 +222,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
             onClick={onCopy}
             disabled={copyStatus === "copying"}
             aria-busy={copyStatus === "copying"}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-caption font-medium text-white transition-colors hover:bg-white/20"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-caption font-medium text-white transition-colors duration-200 hover:bg-white/20"
           >
             <Icon name={copied ? "check" : "copy"} size={14} />
             {copied ? copy.copiedCommand : copy.copyCommand}
@@ -225,7 +230,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
         </div>
         <p
           role="status"
-          className="mx-auto mt-3 min-h-5 max-w-xl text-sm text-muted"
+          className="mx-auto mt-2.5 min-h-5 max-w-lg text-caption text-muted"
         >
           {copyStatus === "error"
             ? copy.copyFailedCommand
@@ -237,7 +242,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
           href={GITHUB}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-mist"
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-ground px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink/25 hover:bg-mist"
         >
           <Icon name="star" size={15} />
           {copy.ossStar}

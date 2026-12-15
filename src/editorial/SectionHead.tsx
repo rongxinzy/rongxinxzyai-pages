@@ -31,28 +31,33 @@ export function SectionHead({
       {overline ? (
         <p
           className={cn(
-            "flex items-start gap-3 font-mono text-micro font-medium uppercase tracking-[0.14em] text-accent",
+            "flex items-start gap-2.5 font-mono text-micro font-medium uppercase tracking-[0.16em] text-accent/90",
             centered && "justify-center",
           )}
         >
-          <span className="mt-[0.75em] h-px w-6 shrink-0 bg-current" aria-hidden="true" />
+          <span className="mt-[0.75em] h-px w-4 shrink-0 bg-current/55" aria-hidden="true" />
           {overline}
           {centered ? (
-            <span className="mt-[0.75em] h-px w-6 shrink-0 bg-current" aria-hidden="true" />
+            <span className="mt-[0.75em] h-px w-4 shrink-0 bg-current/55" aria-hidden="true" />
           ) : null}
         </p>
       ) : null}
       <h2
         id={id}
         className={cn(
-          "text-balance text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.18] tracking-[-0.025em] text-ink",
-          overline ? "mt-5" : "",
+          "text-balance text-[clamp(30px,3.8vw,46px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink",
+          overline ? "mt-4" : "",
         )}
       >
         {title}
       </h2>
       {lead ? (
-        <p className="mt-4 text-pretty text-base leading-7 text-muted md:text-[17px] md:leading-8">
+        <p
+          className={cn(
+            "mt-5 max-w-[46ch] text-pretty text-base leading-7 text-muted md:text-[17px] md:leading-[1.75]",
+            centered && "mx-auto",
+          )}
+        >
           {lead}
         </p>
       ) : null}
