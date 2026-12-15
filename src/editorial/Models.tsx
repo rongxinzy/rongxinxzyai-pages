@@ -79,7 +79,7 @@ export function Models({ copy }: { copy: EditorialCopy }) {
               >
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
-                  style={{ width: "26%" }}
+                  style={{ width: "57%" }}
                 />
               </div>
               <span className="mt-3 inline-flex items-center gap-1.5 text-micro font-medium text-positive">
@@ -103,7 +103,7 @@ export function Models({ copy }: { copy: EditorialCopy }) {
               >
                 <div
                   className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent to-accent-2"
-                  style={{ width: "12.5%" }}
+                  style={{ width: "25%" }}
                 />
               </div>
               <span className="tnum mt-3 block font-mono text-micro text-muted">
