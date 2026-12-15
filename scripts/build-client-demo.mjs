@@ -99,40 +99,6 @@ if (process.argv.includes('--check')) {
   }
   process.exit(0);
 }
-// Derive sample content from the gallery, rather than inventing a second catalog.
-const { JSDOM } = clientRequire('jsdom');
-const catalog = {};
-for (const [locale, suffix] of [
-  ['zh', ''],
-  ['en', '-en'],
-]) {
-  const modelDoc = new JSDOM(
-    readFileSync(path.join(site, `public/product/zhiyuan-model-market${suffix}.html`), 'utf8'),
-  ).window.document;
-  const skillDoc = new JSDOM(
-    readFileSync(path.join(site, `public/product/zhiyuan-skills${suffix}.html`), 'utf8'),
-  ).window.document;
-  catalog[locale] = {
-    models: Array.from(modelDoc.querySelectorAll('.theme-market-card')).map(node => ({
-      name: node.querySelector('[data-slot="card-title"],h3')?.textContent.trim() ?? '',
-      description: node.querySelector('p')?.textContent.trim() ?? '',
-      publisher:
-        node.querySelector('[data-slot="card-description"] [title]')?.getAttribute('title') ||
-        'Qwen',
-      format: node.querySelectorAll('p')[1]?.textContent.trim() ?? '',
-      variant: node.querySelector('[data-slot="select-value"]')?.textContent.trim() ?? '',
-      file: node.querySelector('input')?.getAttribute('value') ?? undefined,
-    })),
-    skills: Array.from(skillDoc.querySelectorAll('[data-slot="card"]')).map(node => ({
-      name: node.querySelector('p')?.textContent.trim() ?? '',
-      description: node.querySelectorAll('p')[1]?.textContent.trim() ?? '',
-    })),
-  };
-}
-writeFileSync(
-  path.join(site, 'src/client-demo/gallery.json'),
-  JSON.stringify(catalog, null, 2) + '\n',
-);
 if (process.argv.includes('--samples-only')) process.exit(0);
 const config = {
   configFile: false,

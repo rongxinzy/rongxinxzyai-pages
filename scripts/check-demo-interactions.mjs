@@ -101,6 +101,13 @@ try {
         clientCapabilityPatches,
         'Preview renderer patches are stale',
       );
+      await frame.locator('.theme-home-greeting').waitFor({ timeout: 25000 });
+      await click(
+        frame
+          .locator('aside')
+          .getByRole('treeitem', { name: /撰写第三季度销售分析报告/ })
+          .first(),
+      );
       const thinking = frame.getByRole('button', { name: /思考了 7 秒/ });
       await thinking.waitFor({ timeout: 25000 });
       assert.equal(await frame.getByRole('button', { name: /已完成.*思考/ }).count(), 0);
@@ -220,7 +227,7 @@ try {
       }, DemoMessage.Error);
       await page.getByText('演示加载失败，请重试。', { exact: true }).waitFor();
       await page.getByRole('button', { name: '重新加载', exact: true }).click();
-      await frame.getByRole('button', { name: /思考了 7 秒/ }).waitFor({ timeout: 25000 });
+      await frame.locator('.theme-home-greeting').waitFor({ timeout: 25000 });
       await page.waitForTimeout(250);
       await healthy();
       results.push({ ...variant, diagnostics, passed: true });

@@ -57,9 +57,7 @@ try {
       assert.equal(await page.getByText(/演示加载失败|The demo could not load/).count(), 0);
       assert.equal(await page.locator('#workbench iframe').count(), 1);
       release();
-      await frame
-        .getByRole('button', { name: /思考了 7 秒|Thought for 7s/ })
-        .waitFor({ timeout: 30000 });
+      await frame.locator('.theme-home-greeting').waitFor({ timeout: 30000 });
       await page
         .getByRole('button', { name: english ? 'Reset demo' : '重置演示', exact: true })
         .and(page.locator(':enabled'))
@@ -130,9 +128,7 @@ try {
       );
       await page.getByText(/演示加载失败|The demo could not load/).waitFor();
       await page.getByRole('button', { name: english ? 'Retry' : '重新加载', exact: true }).click();
-      await frame
-        .getByRole('button', { name: /思考了 7 秒|Thought for 7s/ })
-        .waitFor({ timeout: 30000 });
+      await frame.locator('.theme-home-greeting').waitFor({ timeout: 30000 });
       results.push({ locale, checkedImages, errors, missing, passed: true });
       console.log(
         `PASS ${locale}: delayed boot recovery, nonfatal events, fatal retry, ${checkedImages} native case images and dialogs`,

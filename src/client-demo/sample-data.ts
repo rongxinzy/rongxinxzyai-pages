@@ -217,7 +217,7 @@ export const models: MarketplaceModel[] = gallery[english ? 'en' : 'zh'].models.
   (sample, index) => {
     const capability = /Embedding/i.test(sample.name)
       ? MarketplaceCapability.Embedding
-      : /VL|gemma-3/i.test(sample.name)
+      : /VL|Gemma 4|Qwen4|Qwen3\.6|Qwen3\.5/i.test(sample.name)
         ? MarketplaceCapability.Vision
         : /Coder/i.test(sample.name)
           ? MarketplaceCapability.Code
@@ -232,7 +232,7 @@ export const models: MarketplaceModel[] = gallery[english ? 'en' : 'zh'].models.
     return {
       source: 'modelscope-gguf',
       id: `model-${index}`,
-      repoId: `${sample.publisher}/${sample.name}`,
+      repoId: `${sample.publisher}/${sample.name.replaceAll(' ', '-')}`,
       name: sample.name,
       description: sample.description,
       tags: ['Q4_K_M'],
@@ -241,10 +241,13 @@ export const models: MarketplaceModel[] = gallery[english ? 'en' : 'zh'].models.
       capability,
       capabilities: [capability],
       filePath,
-      installed: false,
+      installed: index === 0,
       isFeatured: true,
+      featuredRank: index + 1,
       parameterCount: Number(sample.name.match(/([\d.]+)B/i)?.[1] ?? 8) * 1_000_000_000,
-      downloads: 28460 - index * 1050,
+      downloads: [3126654, 86083, 10776, 500927, 90063, 28460, 1126449, 744529, 41200, 19800][
+        index
+      ] ?? 28460 - index * 1050,
       files: [
         {
           path: filePath,

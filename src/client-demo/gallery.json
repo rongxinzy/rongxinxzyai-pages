@@ -2,20 +2,68 @@
   "zh": {
     "models": [
       {
-        "name": "Qwen3-8B",
-        "description": "通用对话与写作，中英双语表现均衡。",
+        "name": "Qwen4 35B-A3B",
+        "description": "稀疏 MoE 多模态模型，激活参数 3B，兼顾图文理解与推理速度。",
+        "publisher": "Qwen",
+        "format": "GGUF · 对话 · 视觉 · 推理",
+        "variant": "Q4_K_M · 20.5 GB",
+        "file": "Qwen4-35B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Gemma 4 26B-A4B",
+        "description": "多模态稀疏模型，激活参数 4B，适合文档、图表与跨语言对话。",
+        "publisher": "google",
+        "format": "GGUF · 对话 · 视觉",
+        "variant": "Q4_K_M · 15.6 GB",
+        "file": "gemma-4-26B-A4B-it-Q4_K_M.gguf"
+      },
+      {
+        "name": "MiniCPM5 15B-A2.5B",
+        "description": "端侧稀疏架构，激活参数 2.5B，支持长上下文与工具调用。",
+        "publisher": "OpenBMB",
+        "format": "GGUF · 对话 · 推理",
+        "variant": "Q4_K_M · 8.5 GB",
+        "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3.6 35B-A3B",
+        "description": "通用多模态 MoE 模型，适合长文档整理、分析与代码辅助。",
+        "publisher": "Qwen",
+        "format": "GGUF · 对话 · 视觉",
+        "variant": "Q4_K_M · 20.2 GB",
+        "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3.5 27B",
+        "description": "稠密多模态模型，适合深度分析与长文写作。",
+        "publisher": "Qwen",
+        "format": "GGUF · 对话 · 视觉",
+        "variant": "Q4_K_M · 15.6 GB",
+        "file": "Qwen3.5-27B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3 8B",
+        "description": "轻量通用模型，中英双语对话与写作均衡，适合常规内存设备。",
         "publisher": "Qwen",
         "format": "GGUF · 对话 · 推理",
         "variant": "Q4_K_M · 5.0 GB",
-        "file": "qwen3-8b-q4_k_m.gguf"
+        "file": "Qwen3-8B-Q4_K_M.gguf"
       },
       {
-        "name": "Qwen3-14B",
-        "description": "更强的推理与长文写作能力。",
+        "name": "Qwen3 30B-A3B",
+        "description": "30B 稀疏混合专家模型，激活 3B 参数，兼顾响应速度与推理能力。",
         "publisher": "Qwen",
         "format": "GGUF · 对话 · 推理",
-        "variant": "Q4_K_M · 9.0 GB",
-        "file": "qwen3-14b-q4_k_m.gguf"
+        "variant": "Q4_K_M · 17.3 GB",
+        "file": "Qwen3-30B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-7B",
+        "description": "蒸馏推理模型，适合数学、逻辑与分步推导。",
+        "publisher": "deepseek-ai",
+        "format": "GGUF · 推理",
+        "variant": "Q4_K_M · 4.4 GB",
+        "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf"
       },
       {
         "name": "Qwen2.5-Coder-7B-Instruct",
@@ -26,60 +74,12 @@
         "file": "qwen2.5-coder-7b-q4_k_m.gguf"
       },
       {
-        "name": "DeepSeek-R1-Distill-Qwen-7B",
-        "description": "蒸馏推理模型，适合数学与逻辑问题。",
-        "publisher": "deepseek-ai",
-        "format": "GGUF · 推理",
-        "variant": "Q4_K_M · 4.7 GB",
-        "file": "deepseek-r1-distill-7b-q4_k_m.gguf"
-      },
-      {
-        "name": "gemma-3-12b-it",
-        "description": "支持图像输入的多模态模型。",
-        "publisher": "google",
-        "format": "GGUF · 对话 · 视觉",
-        "variant": "Q4_K_M · 7.3 GB",
-        "file": "gemma-3-12b-q4_k_m.gguf"
-      },
-      {
-        "name": "GLM-4-9B-0414",
-        "description": "中文对话与写作。",
-        "publisher": "THUDM",
-        "format": "GGUF · 对话",
-        "variant": "Q4_K_M · 5.7 GB",
-        "file": "glm-4-9b-q4_k_m.gguf"
-      },
-      {
-        "name": "Qwen2.5-VL-7B-Instruct",
-        "description": "图表、截图与文档理解。",
-        "publisher": "Qwen",
-        "format": "GGUF · 视觉",
-        "variant": "Q4_K_M · 4.7 GB",
-        "file": "qwen2.5-vl-7b-q4_k_m.gguf"
-      },
-      {
-        "name": "Phi-4-mini-instruct",
-        "description": "小参数量下的指令遵循与推理。",
-        "publisher": "microsoft",
-        "format": "GGUF · 对话 · 推理",
-        "variant": "Q4_K_M · 2.5 GB",
-        "file": "phi-4-mini-q4_k_m.gguf"
-      },
-      {
         "name": "Qwen3-Embedding-0.6B",
         "description": "文本向量化，用于本地知识检索。",
         "publisher": "Qwen",
         "format": "GGUF · 嵌入",
         "variant": "Q4_K_M · 614.4 MB",
         "file": "qwen3-embedding-0.6b-q4_k_m.gguf"
-      },
-      {
-        "name": "Mistral-Small-3.1-24B-Instruct",
-        "description": "长上下文与工具调用。",
-        "publisher": "mistralai",
-        "format": "GGUF · 对话",
-        "variant": "Q4_K_M · 14.3 GB",
-        "file": "mistral-small-3.1-24b-q4_k_m.gguf"
       }
     ],
     "skills": [
@@ -128,20 +128,68 @@
   "en": {
     "models": [
       {
-        "name": "Qwen3-8B",
-        "description": "General chat and writing, strong in Chinese and English.",
+        "name": "Qwen4 35B-A3B",
+        "description": "Sparse MoE multimodal model with 3B active parameters for vision, chat, and reasoning.",
+        "publisher": "Qwen",
+        "format": "GGUF · Chat · Vision · Reasoning",
+        "variant": "Q4_K_M · 20.5 GB",
+        "file": "Qwen4-35B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Gemma 4 26B-A4B",
+        "description": "Multimodal sparse model with 4B active parameters for documents, charts, and chat.",
+        "publisher": "google",
+        "format": "GGUF · Chat · Vision",
+        "variant": "Q4_K_M · 15.6 GB",
+        "file": "gemma-4-26B-A4B-it-Q4_K_M.gguf"
+      },
+      {
+        "name": "MiniCPM5 15B-A2.5B",
+        "description": "Edge MoE model with 2.5B active parameters, long context, and tool calling.",
+        "publisher": "OpenBMB",
+        "format": "GGUF · Chat · Reasoning",
+        "variant": "Q4_K_M · 8.5 GB",
+        "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3.6 35B-A3B",
+        "description": "General multimodal MoE model for long-document analysis and coding support.",
+        "publisher": "Qwen",
+        "format": "GGUF · Chat · Vision",
+        "variant": "Q4_K_M · 20.2 GB",
+        "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3.5 27B",
+        "description": "Dense multimodal model for deeper analysis and long-form writing.",
+        "publisher": "Qwen",
+        "format": "GGUF · Chat · Vision",
+        "variant": "Q4_K_M · 15.6 GB",
+        "file": "Qwen3.5-27B-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen3 8B",
+        "description": "Compact general model with balanced Chinese and English performance.",
         "publisher": "Qwen",
         "format": "GGUF · Chat · Reasoning",
         "variant": "Q4_K_M · 5.0 GB",
-        "file": "qwen3-8b-q4_k_m.gguf"
+        "file": "Qwen3-8B-Q4_K_M.gguf"
       },
       {
-        "name": "Qwen3-14B",
-        "description": "Stronger reasoning and long-form writing.",
+        "name": "Qwen3 30B-A3B",
+        "description": "30B sparse MoE model with 3B active parameters for fast local reasoning.",
         "publisher": "Qwen",
         "format": "GGUF · Chat · Reasoning",
-        "variant": "Q4_K_M · 9.0 GB",
-        "file": "qwen3-14b-q4_k_m.gguf"
+        "variant": "Q4_K_M · 17.3 GB",
+        "file": "Qwen3-30B-A3B-Q4_K_M.gguf"
+      },
+      {
+        "name": "DeepSeek-R1-Distill-Qwen-7B",
+        "description": "Distilled reasoning model for math and logic.",
+        "publisher": "deepseek-ai",
+        "format": "GGUF · Reasoning",
+        "variant": "Q4_K_M · 4.4 GB",
+        "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf"
       },
       {
         "name": "Qwen2.5-Coder-7B-Instruct",
@@ -152,60 +200,12 @@
         "file": "qwen2.5-coder-7b-q4_k_m.gguf"
       },
       {
-        "name": "DeepSeek-R1-Distill-Qwen-7B",
-        "description": "Distilled reasoning model for math and logic.",
-        "publisher": "deepseek-ai",
-        "format": "GGUF · Reasoning",
-        "variant": "Q4_K_M · 4.7 GB",
-        "file": "deepseek-r1-distill-7b-q4_k_m.gguf"
-      },
-      {
-        "name": "gemma-3-12b-it",
-        "description": "Multimodal model with image input.",
-        "publisher": "google",
-        "format": "GGUF · Chat · Vision",
-        "variant": "Q4_K_M · 7.3 GB",
-        "file": "gemma-3-12b-q4_k_m.gguf"
-      },
-      {
-        "name": "GLM-4-9B-0414",
-        "description": "Chinese chat and writing.",
-        "publisher": "THUDM",
-        "format": "GGUF · Chat",
-        "variant": "Q4_K_M · 5.7 GB",
-        "file": "glm-4-9b-q4_k_m.gguf"
-      },
-      {
-        "name": "Qwen2.5-VL-7B-Instruct",
-        "description": "Understands charts, screenshots and documents.",
-        "publisher": "Qwen",
-        "format": "GGUF · Vision",
-        "variant": "Q4_K_M · 4.7 GB",
-        "file": "qwen2.5-vl-7b-q4_k_m.gguf"
-      },
-      {
-        "name": "Phi-4-mini-instruct",
-        "description": "Instruction following and reasoning at a small size.",
-        "publisher": "microsoft",
-        "format": "GGUF · Chat · Reasoning",
-        "variant": "Q4_K_M · 2.5 GB",
-        "file": "phi-4-mini-q4_k_m.gguf"
-      },
-      {
         "name": "Qwen3-Embedding-0.6B",
         "description": "Text embeddings for local retrieval.",
         "publisher": "Qwen",
         "format": "GGUF · Embedding",
         "variant": "Q4_K_M · 614.4 MB",
         "file": "qwen3-embedding-0.6b-q4_k_m.gguf"
-      },
-      {
-        "name": "Mistral-Small-3.1-24B-Instruct",
-        "description": "Long context and tool calling.",
-        "publisher": "mistralai",
-        "format": "GGUF · Chat",
-        "variant": "Q4_K_M · 14.3 GB",
-        "file": "mistral-small-3.1-24b-q4_k_m.gguf"
       }
     ],
     "skills": [

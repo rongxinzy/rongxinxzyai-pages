@@ -11,12 +11,12 @@ export function chatSamples(english: boolean) {
           prompt:
             'I want to chat locally and occasionally write Python. How should I choose a model?',
           reply:
-            'Start with Qwen3 8B for everyday conversation, rewriting, and summaries. Choose a coding model from the model library when code is the main task.\n\nCheck the model’s weight size against available memory and leave room for the context cache. A smaller quantized model is a useful starting point; compare it on the same short prompts before trying a larger one.',
+            'Start with Qwen4 35B-A3B or MiniCPM5 15B-A2.5B for everyday conversation, rewriting, and summaries. Choose a coding model from the model library when code is the main task.\n\nCheck the model’s weight size against available memory and leave room for the context cache. A smaller quantized model is a useful starting point; compare it on the same short prompts before trying a larger one.',
           followup: 'What should I compare first?',
           followupReply:
             'Try three prompts: summarize a short paragraph, rewrite a weekly update, and explain a Python function. Compare accuracy, instruction following, and response speed. For code, also check whether the proposed solution actually fits the problem.',
           brief:
-            'Start with Qwen3 8B. Compare summaries, writing, and Python explanations on the same prompts; then try a coding model if you need more code support.',
+            'Start with Qwen4 35B-A3B. Compare summaries, writing, and Python explanations on the same prompts; then try a coding model if you need more code support.',
         },
         {
           title: 'Polish a weekly update',
@@ -36,12 +36,12 @@ export function chatSamples(english: boolean) {
           title: '选择本地模型',
           prompt: '我想在本机聊天，偶尔写一点 Python，应该怎么选模型？',
           reply:
-            '可以先用 Qwen3 8B 处理日常问答、文字改写和摘要。编程需求较多时，再从模型库选择偏代码的模型。\n\n先对照可用内存检查模型权重大小，并为上下文缓存留出空间。可以从较小的量化版本开始，用相同的问题比较效果和速度，再决定是否尝试更大的模型。',
+            '可以先用 Qwen4 35B-A3B 或 MiniCPM5 15B-A2.5B 处理日常问答、文字改写和摘要。编程需求较多时，再从模型库选择偏代码的模型。\n\n先对照可用内存检查模型权重大小，并为上下文缓存留出空间。可以从较小的量化版本开始，用相同的问题比较效果和速度，再决定是否尝试更大的模型。',
           followup: '先比较哪些能力比较合适？',
           followupReply:
             '可以准备三个小问题：总结一段文字、改写一份周报、解释一个 Python 函数。重点比较事实是否准确、是否遵循要求，以及响应速度。代码回答还要检查方案是否符合实际问题。',
           brief:
-            '先试 Qwen3 8B，用同样的问题比较摘要、写作和 Python 解释。代码需求增加后，再尝试偏编程的模型。',
+            '先试 Qwen4 35B-A3B，用同样的问题比较摘要、写作和 Python 解释。代码需求增加后，再尝试偏编程的模型。',
         },
         {
           title: '整理一段工作周报',

@@ -22,15 +22,15 @@ type MockOptions = {
 export function createLocalInferenceMocks({ catalog, emit, unavailable }: MockOptions) {
   const localModels: LlamaCppModel[] = [
     {
-      name: 'Qwen3-8B',
-      path: '/models/Qwen3-8B.gguf',
-      size: 4_900_000_000,
+      name: 'Qwen4 35B-A3B',
+      path: '/models/Qwen4-35B-A3B-Q4_K_M.gguf',
+      size: 21_990_000_000,
       status: DemoModelState.Loaded,
       details: {
         format: 'gguf',
-        parameter_size: '8B',
+        parameter_size: '35B-A3B',
         quantization_level: 'Q4_K_M',
-        context_length: 32768,
+        context_length: 131072,
       },
     },
   ];

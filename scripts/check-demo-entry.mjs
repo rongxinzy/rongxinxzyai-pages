@@ -92,14 +92,13 @@ try {
         .locator('.demo-stage')
         .screenshot({ path: path.join(evidence, `${variant.name}-boot.png`) });
       await frame.locator('aside').waitFor({ timeout: 25000 });
-      await frame.getByRole('button', { name: /思考了 7 秒|Thought for 7s/ }).waitFor();
+      await frame.locator('.theme-home-greeting').waitFor();
       const embedded = page.frames().find(item => item.url().includes('/client-demo/'));
       assert.ok(embedded);
       const phases = await embedded.evaluate(() => window.startupPhases);
       assert.ok(phases.includes('welcome'), 'Companion welcome screen never appeared');
-      assert.ok(phases.includes('skeleton'), 'Native session skeleton never appeared');
       assert.equal(phases.includes('logo'), false, 'A second logo loader appeared');
-      assert.equal(phases.includes('home'), false, 'The empty home flashed before the session');
+      assert.ok(phases.includes('home'), 'The v6.0 Home screen never appeared');
       if (variant.width >= 1280) {
         const description = await page.locator('.demo-description').evaluate(node => ({
           height: node.getBoundingClientRect().height,
@@ -131,7 +130,9 @@ try {
         await frame.getByRole('button', { name: 'Submit', exact: true }).click();
         await frame
           .getByText(
-            english ? /Start with Qwen3 8B\. Compare summaries/ : /先试 Qwen3 8B，用同样的问题比较/,
+            english
+              ? /Start with Qwen4 35B-A3B\. Compare summaries/
+              : /先试 Qwen4 35B-A3B，用同样的问题比较/,
           )
           .waitFor();
         await sidebar

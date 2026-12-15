@@ -61,10 +61,17 @@ const saved = new Map<string, unknown>([
           apiKey: 'browser-local',
           baseUrl: 'https://demo.invalid',
           apiFormat: 'openai',
-          models: [{ id: 'Qwen3-8B', name: 'Qwen3 8B' }],
+          models: [
+            { id: 'Qwen4-35B-A3B', name: 'Qwen4 35B-A3B' },
+            { id: 'MiniCPM5-15B-A2.5B', name: 'MiniCPM5 15B-A2.5B' },
+          ],
         },
       },
-      model: { ...defaultConfig.model, defaultModel: 'Qwen3-8B', defaultModelProvider: 'custom_0' },
+      model: {
+        ...defaultConfig.model,
+        defaultModel: 'Qwen4-35B-A3B',
+        defaultModelProvider: 'custom_0',
+      },
     },
   ],
 ]);
@@ -172,7 +179,7 @@ register('agents', {
 const apiConfig = {
   apiKey: 'browser-local',
   baseURL: 'https://demo.invalid',
-  model: 'Qwen3-8B',
+  model: 'Qwen4-35B-A3B',
   apiType: 'openai',
 };
 handlers.checkApiConfig = () => ({ hasConfig: true, config: apiConfig });
@@ -224,7 +231,13 @@ register('api', {
           headers: {},
           data: { error: desktopOnly() },
         },
-  fetchModels: () => ({ success: true, models: [{ id: 'Qwen3-8B', name: 'Qwen3 8B' }] }),
+  fetchModels: () => ({
+    success: true,
+    models: [
+      { id: 'Qwen4-35B-A3B', name: 'Qwen4 35B-A3B' },
+      { id: 'MiniCPM5-15B-A2.5B', name: 'MiniCPM5 15B-A2.5B' },
+    ],
+  }),
   stream: input => {
     const options = object(input);
     const requestId = String(options.requestId);
@@ -341,7 +354,7 @@ register('cowork', {
     config: {
       apiKey: 'browser-local',
       baseUrl: 'https://demo.invalid',
-      model: 'Qwen3-8B',
+      model: 'Qwen4-35B-A3B',
       apiFormat: 'openai',
     },
   }),
@@ -421,15 +434,15 @@ register('cowork', {
 });
 const modelCatalog = {
   status: { state: 'running', version: '1.0.0', enabled: true },
-  defaultModelId: 'Qwen3-8B',
+  defaultModelId: 'Qwen4-35B-A3B',
   models: [
     {
-      id: 'Qwen3-8B',
+      id: 'Qwen4-35B-A3B',
       owned_by: 'Qwen',
-      display_name: 'Qwen3 8B',
-      context_window: 32768,
+      display_name: 'Qwen4 35B-A3B',
+      context_window: 131072,
       reasoning: true,
-      modalities: { input: ['text'], output: ['text'] },
+      modalities: { input: ['text', 'image'], output: ['text'] },
     },
   ],
 };

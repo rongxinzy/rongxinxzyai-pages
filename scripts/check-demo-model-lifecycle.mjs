@@ -31,9 +31,7 @@ try {
     try {
       await page.goto(`http://127.0.0.1:5187/${english ? 'en/' : ''}#workbench`);
       await page.locator('.demo-stage').scrollIntoViewIfNeeded();
-      await frame
-        .getByRole('button', { name: /思考了 7 秒|Thought for 7s/ })
-        .waitFor({ timeout: 30000 });
+      await frame.locator('.theme-home-greeting').waitFor({ timeout: 30000 });
       await frame
         .locator('aside')
         .getByRole('button', { name: /^(本地推理|Edge Inference|Local Inference)$/ })
@@ -100,8 +98,9 @@ try {
       await frame.getByRole('option', { name: /^(5 分钟|5 minutes)$/i }).click();
       await inspector.getByRole('button', { name: /^(保存|Save)$/ }).click();
       assert.equal(
-        (await embedded.evaluate(() => window.electron.llamacpp.getModelPreferences()))['Qwen3-8B']
-          .residency.idleMinutes,
+        (await embedded.evaluate(() => window.electron.llamacpp.getModelPreferences()))[
+          'Qwen4 35B-A3B'
+        ].residency.idleMinutes,
         5,
       );
       const logs = inspector.getByRole('tab', { name: /执行日志|Execution Logs/ });

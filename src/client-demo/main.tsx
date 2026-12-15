@@ -24,8 +24,6 @@ const bootObserver = new MutationObserver(() => {
 });
 bootObserver.observe(document.getElementById('root')!, { childList: true, subtree: true });
 
-// The first post-boot view is the native session skeleton, never the empty home.
-store.dispatch(setLoadingSessionId(sessions[0].id));
 createRoot(document.getElementById('root')!, {
   // Only an uncaught React render failure means the App itself is unusable.
   // Native lazy-view boundaries retain their own localized retry controls.
@@ -93,15 +91,15 @@ window.addEventListener('message', event => {
   else if (message?.type === DemoMessage.Navigate && message.scene) void navigate(message.scene);
 });
 const ready = window.setInterval(() => {
-  if (!document.querySelector('aside') || !store.getState().cowork.sessions.length) return;
+  if (
+    !document.querySelector('aside') ||
+    !document.querySelector('.theme-home-greeting') ||
+    !store.getState().cowork.sessions.length
+  )
+    return;
   window.clearInterval(ready);
   bootObserver.disconnect();
-  void navigate(DemoScene.Conversation)
-    .then(() => notify(DemoMessage.Ready))
-    .catch(error => {
-      console.error('[ClientDemo] Initial session failed to load:', error);
-      notify(DemoMessage.Error);
-    });
+  notify(DemoMessage.Ready);
 }, 100);
 
 window.addEventListener('error', event => {
