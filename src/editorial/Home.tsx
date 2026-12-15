@@ -12,6 +12,7 @@ import { CloudShader } from "../effects/CloudShader";
 import { TextGenerateEffect } from "../effects/TextGenerateEffect";
 import { MovingBorderButton } from "../effects/MovingBorder";
 import { BackgroundBeams } from "../effects/BackgroundBeams";
+import { SmoothScroll } from "../effects/SmoothScroll";
 import { SectionHead } from "./SectionHead";
 
 const PLATFORM_ICONS = ["laptop", "monitor"] as const;
@@ -25,46 +26,54 @@ export function Home({
   releaseStatus,
   preferredPlatform,
 }: SiteSiteProps & { copy: EditorialCopy }) {
+  const en = locale === "en";
+
   return (
     <main id="main" className="site-main" tabIndex={-1}>
+      <SmoothScroll />
+
+      {/* Act I — Monumental Winter Gallery Hero (#FAF9F6) */}
       <section
         aria-labelledby="hero-title"
-        className="relative flex min-h-svh flex-col overflow-hidden bg-ground"
+        className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-ground"
       >
         <div className="absolute inset-0" aria-hidden="true">
           <CloudShader
-            speed={0.6}
-            count={6}
+            speed={0.45}
+            count={5}
+            skyTopColor="#dce8f5"
+            skyBottomColor="#faf9f6"
+            cloudColor="#ffffff"
             className="mask-fade-b h-full w-full"
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-[radial-gradient(58%_58%_at_50%_36%,rgb(255_255_255/0.6),transparent_75%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-[radial-gradient(62%_56%_at_50%_40%,rgb(250_249_246/0.54),transparent_78%)]"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-[22vh] text-center md:pt-[24vh]">
-          <div className="glass-chip inline-flex items-center gap-2 rounded-full border border-hairline px-3.5 py-1.5">
+
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pt-28 pb-14 text-center md:pt-32 md:pb-20">
+          {/* Whisper-quiet typographic edition mark */}
+          <div className="inline-flex items-center gap-2.5 font-mono text-micro font-medium tracking-[0.14em] text-muted">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-accent"
+              className="size-1.5 rounded-full bg-accent"
               aria-hidden="true"
             />
-            <span className="text-caption font-medium text-ink/90">
+            <span className="tnum">
               {releaseStatus === "ready" && release
                 ? `v${release.version} ${copy.releaseStable}`
                 : copy.releaseFallback}
             </span>
           </div>
-          <h1
-            id="hero-title"
-            className="mt-7 text-ink"
-          >
+
+          <h1 id="hero-title" className="mt-8 text-ink md:mt-10">
             <TextGenerateEffect
               words={copy.headlineTop}
               staggerDelay={0.055}
               className={`hero-editorial-lead block ${
-                locale === "en"
-                  ? "text-[clamp(28px,4.4vw,50px)] leading-[1.16] italic tracking-[0.01em]"
-                  : "pl-[0.42em] text-[clamp(28px,4.2vw,48px)] leading-[1.22]"
+                en
+                  ? "text-[clamp(28px,4vw,52px)] leading-[1.15] italic tracking-[0.005em]"
+                  : "pl-[0.42em] text-[clamp(28px,4.2vw,52px)] leading-[1.24]"
               }`}
             />
             <TextGenerateEffect
@@ -72,20 +81,25 @@ export function Home({
               staggerDelay={0.06}
               initialDelay={0.22}
               tokenClassName="hero-obsidian-glint"
-              className={`hero-accent-line mt-2 block text-[clamp(42px,7.2vw,80px)] leading-[1.06] md:mt-2.5 ${
-                locale === "en" ? "" : "pl-[0.36em]"
+              className={`hero-accent-line mt-3 block leading-[1.03] md:mt-4 ${
+                en
+                  ? "text-[clamp(40px,6.4vw,86px)]"
+                  : "pl-[0.34em] text-[clamp(44px,7.8vw,98px)]"
               }`}
             />
           </h1>
-          <p className="mt-6 max-w-[48ch] text-pretty text-base leading-[1.75] text-muted md:text-[18px] md:leading-[1.7]">
+
+          <p className="mt-7 max-w-[46ch] text-pretty text-base leading-[1.8] text-muted md:mt-9 md:text-[18px] md:leading-[1.75]">
             {copy.heroLead}
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 md:mt-11">
             <MovingBorderButton
               as="a"
               href="#download"
               borderRadius="9999px"
-              className="border-transparent bg-ink px-7 py-3 text-[15px] font-semibold text-white shadow-[0_1px_3px_rgb(9_13_22/0.22),0_10px_24px_rgb(9_13_22/0.12)] transition-colors hover:bg-black"
+              borderClassName="h-24 w-24 bg-[radial-gradient(rgb(138_180_248/0.75)_28%,rgb(250_249_246/0.55)_56%,transparent_76%)] opacity-85"
+              className="border-transparent bg-ink px-8 py-3.5 text-[15px] font-medium text-ground shadow-[0_1px_2px_rgb(11_13_18/0.24),0_14px_32px_rgb(11_13_18/0.14)] transition-opacity duration-200 hover:opacity-92"
             >
               <span className="inline-flex items-center gap-2">
                 <Icon name="download" size={16} />
@@ -94,56 +108,68 @@ export function Home({
             </MovingBorderButton>
             <a
               href="#workbench"
-              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ground/90 px-6 py-3 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/25 hover:bg-ground"
+              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ground/75 px-7 py-3.5 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/30 hover:bg-surface"
             >
               <Icon name="play" size={15} />
               {copy.heroCtaSecondary}
             </a>
           </div>
         </div>
-        <div className="relative z-10 flex justify-center px-6 pt-14 pb-9">
-          <div className="tnum flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-micro text-muted">
-            <span className="font-mono font-medium uppercase tracking-[0.12em]">
-              {copy.agplChip}
-            </span>
-            {copy.platforms.map((platform, index) => (
-              <span
-                key={platform}
-                className="inline-flex items-center gap-x-3.5"
-              >
-                <span aria-hidden="true" className="select-none text-ink/25">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Icon name={PLATFORM_ICONS[index]} size={13} />
-                  {platform}
-                </span>
+
+        {/* Architectural full-width bottom rule */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-hairline pt-5 sm:flex-row">
+            <div className="tnum flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-micro text-muted sm:justify-start">
+              <span className="font-mono font-medium uppercase tracking-[0.14em] text-ink/80">
+                {copy.agplChip}
               </span>
-            ))}
+              {copy.platforms.map((platform, index) => (
+                <span
+                  key={platform}
+                  className="inline-flex items-center gap-x-3.5"
+                >
+                  <span aria-hidden="true" className="select-none text-ink/25">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <Icon name={PLATFORM_ICONS[index]} size={13} />
+                    {platform}
+                  </span>
+                </span>
+              ))}
+            </div>
+            <a
+              href="#workbench"
+              className="group inline-flex items-center gap-2 font-mono text-micro uppercase tracking-[0.14em] text-muted transition-colors duration-200 hover:text-ink"
+            >
+              <span>{copy.showcaseOverline}</span>
+              <Icon
+                name="arrow-upward"
+                size={13}
+                className="rotate-180 transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none"
+              />
+            </a>
           </div>
         </div>
       </section>
 
+      {/* Act II — Cinema Perspective Showcase (#FAF9F6) */}
       <Showcase copy={copy} locale={locale} />
 
-      <div className="bg-mist">
-        <div className={sectionPad}>
-          <DesktopPetGallery copy={copy} locale={locale} />
-        </div>
-      </div>
+      {/* Act III — Obsidian Compute Chamber (.chamber-dark #08090C owned by Models.tsx) */}
+      <Models copy={copy} />
 
-      <div className="bg-ground">
-        <div className={sectionPad}>
-          <Models copy={copy} />
-        </div>
-      </div>
+      {/* Act IV — Warm Paper Gallery Return (#FAF9F6 owned by DesktopPetGallery.tsx) */}
+      <DesktopPetGallery copy={copy} locale={locale} />
 
+      {/* Act V — Warm Vellum Principles (#F2F0EB) */}
       <div className="bg-mist">
         <div className={sectionPad}>
           <Pillars copy={copy} />
         </div>
       </div>
 
+      {/* Act VI — Paper Daylight Downloads (#FAF9F6) */}
       <div className="bg-ground">
         <div className={sectionPad}>
           <Downloads
@@ -156,9 +182,8 @@ export function Home({
         </div>
       </div>
 
-      <div className="border-t border-hairline">
-        <OssSection copy={copy} />
-      </div>
+      {/* Act VII — Obsidian Finale (.chamber-dark #08090C) */}
+      <OssSection copy={copy} />
     </main>
   );
 }
@@ -198,22 +223,35 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
   return (
     <section
       aria-labelledby="oss-title"
-      className="relative overflow-hidden bg-ground"
+      className="chamber-dark relative overflow-hidden bg-ground text-ink"
     >
-      <BackgroundBeams className="opacity-60 [mask-image:radial-gradient(62%_64%_at_50%_46%,transparent_42%,black_100%)]" />
-      <div className="relative mx-auto max-w-3xl px-6 py-28 text-center md:py-40">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[55%] bg-[radial-gradient(60%_52%_at_50%_0%,rgb(138_180_248/0.11),transparent_72%)]"
+      />
+      <BackgroundBeams className="opacity-75 [mask-image:radial-gradient(60%_62%_at_50%_46%,transparent_36%,black_100%)]" />
+      <div className="relative mx-auto max-w-4xl px-6 py-32 text-center md:py-48">
         <SectionHead
           id="oss-title"
           align="center"
+          serif
           overline={copy.ossOverline}
           title={copy.ossTitle}
           lead={copy.ossBody}
         />
-        <div className="mx-auto mt-10 flex max-w-xl items-center gap-2 rounded-2xl bg-ink p-1.5 pl-5 shadow-[0_16px_44px_rgb(9_13_22/0.12)]">
+
+        {/* Luminous terminal command bar */}
+        <div className="mx-auto mt-12 flex max-w-2xl items-center gap-3 rounded-2xl border border-hairline bg-mist/90 p-2 pl-5 shadow-[0_24px_70px_rgb(0_0_0/0.45)]">
+          <span
+            aria-hidden="true"
+            className="select-none font-mono text-sm text-accent/80"
+          >
+            $
+          </span>
           <code
             ref={command}
             tabIndex={-1}
-            className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2 text-left font-mono text-sm text-white/90 selection:bg-white selection:text-ink focus-visible:outline-white"
+            className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2 text-left font-mono text-sm text-ink/95 selection:bg-accent/30 selection:text-ink focus-visible:outline-accent"
           >
             {copy.cloneCommand}
           </code>
@@ -222,15 +260,16 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
             onClick={onCopy}
             disabled={copyStatus === "copying"}
             aria-busy={copyStatus === "copying"}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-caption font-medium text-white transition-colors duration-200 hover:bg-white/20"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2 text-caption font-medium text-ink transition-colors duration-200 hover:border-accent/45 hover:bg-ink/10"
           >
             <Icon name={copied ? "check" : "copy"} size={14} />
             {copied ? copy.copiedCommand : copy.copyCommand}
           </button>
         </div>
+
         <p
           role="status"
-          className="mx-auto mt-2.5 min-h-5 max-w-lg text-caption text-muted"
+          className="mx-auto mt-3 min-h-5 max-w-lg text-caption text-muted"
         >
           {copyStatus === "error"
             ? copy.copyFailedCommand
@@ -238,15 +277,18 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
               ? copy.copiedCommand
               : ""}
         </p>
-        <a
-          href={GITHUB}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-hairline bg-ground px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink/25 hover:bg-mist"
-        >
-          <Icon name="star" size={15} />
-          {copy.ossStar}
-        </a>
+
+        <div className="mt-5 flex justify-center">
+          <a
+            href={GITHUB}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-medium text-ground transition-opacity duration-200 hover:opacity-90"
+          >
+            <Icon name="star" size={15} />
+            {copy.ossStar}
+          </a>
+        </div>
       </div>
     </section>
   );

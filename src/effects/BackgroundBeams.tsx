@@ -68,7 +68,7 @@ export function BackgroundBeams({ className }: { className?: string }) {
           <path
             key={`base-${index}`}
             d={d}
-            stroke="rgb(15 23 42 / 0.07)"
+            stroke="var(--color-hairline)"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
           />

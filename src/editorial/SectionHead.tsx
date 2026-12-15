@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 
-/* 全站区块标题的唯一写法：小标签 + 标题 + 导语。
-   小标签是导航用的定位标记，字号走 text-micro，颜色是唯一品牌色。 */
+/* 全站区块标题的唯一写法：冰川蓝索引标 + 建筑级主标题 + 导语。
+   所有颜色均走语义 token，在 .chamber-dark 暗厅内自动切换为雪白墨色与冰霜蓝。 */
 export function SectionHead({
   id,
   overline,
   title,
   lead,
   align = "start",
+  tone = "default",
+  serif = false,
   className,
   children,
 }: {
@@ -17,6 +19,8 @@ export function SectionHead({
   title: ReactNode;
   lead?: ReactNode;
   align?: "start" | "center";
+  tone?: "default" | "chamber";
+  serif?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -24,29 +28,39 @@ export function SectionHead({
   return (
     <header
       className={cn(
-        centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl",
+        centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl",
+        tone === "chamber" && "chamber-dark",
         className,
       )}
     >
       {overline ? (
         <p
           className={cn(
-            "flex items-start gap-2.5 font-mono text-micro font-medium uppercase tracking-[0.16em] text-accent/90",
+            "flex items-center gap-3 font-mono text-micro font-medium uppercase tracking-[0.18em] text-accent",
             centered && "justify-center",
           )}
         >
-          <span className="mt-[0.75em] h-px w-4 shrink-0 bg-current/55" aria-hidden="true" />
-          {overline}
+          <span
+            className="h-px w-5 shrink-0 bg-accent/50"
+            aria-hidden="true"
+          />
+          <span>{overline}</span>
           {centered ? (
-            <span className="mt-[0.75em] h-px w-4 shrink-0 bg-current/55" aria-hidden="true" />
+            <span
+              className="h-px w-5 shrink-0 bg-accent/50"
+              aria-hidden="true"
+            />
           ) : null}
         </p>
       ) : null}
       <h2
         id={id}
         className={cn(
-          "text-balance text-[clamp(30px,3.8vw,46px)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink",
-          overline ? "mt-4" : "",
+          "text-balance text-[clamp(32px,4vw,52px)] text-ink",
+          serif
+            ? "font-serif font-medium leading-[1.15] tracking-[-0.012em]"
+            : "font-semibold leading-[1.1] tracking-[-0.032em]",
+          overline ? "mt-5" : "",
         )}
       >
         {title}
@@ -54,7 +68,7 @@ export function SectionHead({
       {lead ? (
         <p
           className={cn(
-            "mt-5 max-w-[46ch] text-pretty text-base leading-7 text-muted md:text-[17px] md:leading-[1.75]",
+            "mt-5 max-w-[46ch] text-pretty text-base leading-[1.75] text-muted md:text-[17px] md:leading-[1.8]",
             centered && "mx-auto",
           )}
         >

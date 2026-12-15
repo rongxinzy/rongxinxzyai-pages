@@ -25,19 +25,20 @@
 }
 
 @theme {
-  --color-ground: #ffffff;
-  --color-mist: #f8fafc;
-  --color-ink: #090d16;
-  --color-muted: #525c71;
-  /* 唯一品牌色：天顶蓝，呼应首屏云层。白底对比 5.2:1，可作正文链接色。
-     主行动按钮仍用 ink；accent 只承担强调、链接、焦点与进度。 */
-  --color-accent: #2563eb;
-  /* 仅用于渐变末端与装饰，不作白底文字色。 */
-  --color-accent-2: #38bdf8;
+  /* Quiet Winter Monolith · 冬日美术馆 — Warm Gallery Paper */
+  --color-ground: #faf9f6;
+  --color-mist: #f2f0eb;
+  --color-surface: #ffffff;
+  --color-ink: #0b0d12;
+  --color-muted: #595d66;
+  /* 唯一品牌色：建筑冰川蓝，暖纸底对比 7.4:1，承担强调、链接、焦点与进度。 */
+  --color-accent: #1f4b99;
+  /* 仅用于渐变末端与光束，不作浅底文字色。 */
+  --color-accent-2: #60a5fa;
   /* 语义色：只表示状态，不作装饰。 */
-  --color-positive: #047857;
-  --color-caution: #b45309;
-  --color-hairline: rgb(15 23 42 / var(--hairline-alpha));
+  --color-positive: #166534;
+  --color-caution: #9a3412;
+  --color-hairline: rgb(11 13 18 / var(--hairline-alpha));
 
   /* 字号阶梯。小于 13px 一律 text-micro（随 1x 屏抬升）。 */
   --text-micro: var(--fs-micro);
@@ -59,6 +60,19 @@
     scroll-padding-top: 6rem;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
   body {
     background-color: var(--color-ground);
     color: var(--color-ink);
@@ -68,7 +82,7 @@
   }
 
   ::selection {
-    background-color: rgb(37 99 235 / 0.16);
+    background-color: rgb(31 75 153 / 0.14);
     color: var(--color-ink);
   }
 
@@ -87,12 +101,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: rgb(12 18 34 / 0.18);
+    background-color: rgb(11 13 18 / 0.18);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(12 18 34 / 0.32);
+    background-color: rgb(11 13 18 / 0.34);
   }
 
   a {
@@ -103,7 +117,8 @@
 /* 任何小于 13px 的文字必须使用 var(--fs-micro)，不得直接写字面值。 */
 :root {
   --fs-micro: 11px;
-  --hairline-alpha: 0.08;
+  --hairline-alpha: 0.09;
+  --chamber-hairline-alpha: 0.12;
   --icon-stroke: 1.5;
   --hero-serif-weight: 600;
 }
@@ -111,7 +126,8 @@
 @media (max-resolution: 1.2dppx) {
   :root {
     --fs-micro: 12px;
-    --hairline-alpha: 0.14;
+    --hairline-alpha: 0.15;
+    --chamber-hairline-alpha: 0.20;
     --icon-stroke: 2;
     --hero-serif-weight: 600;
   }
@@ -121,24 +137,44 @@
   }
 }
 
+/* Obsidian Chamber — 暗厅作用域（本地算力暗室、企业云原生架构暗室、开源终幕） */
+.chamber-dark {
+  --color-ground: #08090c;
+  --color-mist: #111319;
+  --color-surface: #151821;
+  --color-ink: #f4f3ef;
+  --color-muted: #9ba1ae;
+  --color-accent: #8ab4f8;
+  --color-accent-2: #60a5fa;
+  --color-positive: #6ee7b7;
+  --color-caution: #fdba74;
+  --color-hairline: rgb(244 243 239 / var(--chamber-hairline-alpha));
+  color-scheme: dark;
+}
+
+.chamber-dark ::selection {
+  background-color: rgb(138 180 248 / 0.24);
+  color: #f4f3ef;
+}
+
 @layer utilities {
   .tnum {
     font-variant-numeric: tabular-nums;
   }
 
   .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 52%, transparent 100%);
   }
 
   .glass-chip {
-    background: rgb(255 255 255 / 0.82);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgb(250 249 246 / 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
     .glass-chip {
-      background: #ffffff;
+      background: #faf9f6;
     }
   }
 }
@@ -147,8 +183,7 @@
   scroll-margin-top: 6rem;
 }
 
-/* 首屏主 Slogan：方案 2（宋黑对排）+ 方案 3（天顶黑曜石 + 单次天光掠影）
-   第一行以人文宋刻/衬线斜体舒展引出，第二行以紧排重黑体承载黑曜石天顶受光面与入场一次掠光。 */
+/* 首屏主 Slogan：宋黑对排 + 黑曜石天顶受光面与入场一次掠光。 */
 @keyframes hero-obsidian-sweep {
   0% {
     background-position: 118% 0, 0 0;
@@ -161,17 +196,17 @@
 .hero-editorial-lead {
   font-family: var(--font-serif);
   font-weight: var(--hero-serif-weight);
-  letter-spacing: 0.04em;
-  color: #172133;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.75);
+  letter-spacing: 0.05em;
+  color: #1c2433;
+  text-shadow: 0 1px 0 rgb(250 249 246 / 0.85);
 }
 
 .hero-accent-line {
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.78))
-    drop-shadow(0 16px 34px rgb(9 13 22 / 0.08));
+  letter-spacing: -0.036em;
+  filter: drop-shadow(0 1px 0 rgb(250 249 246 / 0.85))
+    drop-shadow(0 18px 36px rgb(11 13 18 / 0.08));
 }
 
 .hero-obsidian-glint {
@@ -180,18 +215,18 @@
       112deg,
       transparent 0%,
       transparent 40%,
-      rgb(148 197 255 / 0.5) 46.5%,
-      rgb(255 255 255 / 0.96) 50%,
-      rgb(186 218 255 / 0.45) 53.5%,
+      rgb(138 180 248 / 0.48) 46.5%,
+      rgb(250 249 246 / 0.96) 50%,
+      rgb(186 218 255 / 0.42) 53.5%,
       transparent 60%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      #364d6d 0%,
-      #1c283b 32%,
-      #090d16 70%,
-      #05070d 100%
+      #2d3b52 0%,
+      #161d2b 32%,
+      #0b0d12 72%,
+      #06070a 100%
     );
   background-size: 340% 100%, 100% 100%;
   background-position: 118% 0, 0 0;
@@ -201,10 +236,10 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: hero-obsidian-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  animation-delay: calc(0.75s + var(--token-i, 0) * 0.12s);
+  animation-delay: calc(0.72s + var(--token-i, 0) * 0.11s);
 }
 
-/* 开源区光束：光斑沿路径由合成器移动，无逐帧重绘。
+/* 开源区与联系区光束：光斑沿路径由合成器移动，无逐帧重绘。
    光斑在放大 --beam-scale 倍的坐标系里，尺寸除以该系数保持视觉大小。 */
 @keyframes oss-beam-travel {
   from {
@@ -219,21 +254,32 @@
   position: absolute;
   top: 0;
   left: 0;
-  /* 光斑贴着 0.6px 路径走：细、短、只用品牌色，读作沿线流动的光，不读作污渍。 */
   width: calc(56px / var(--beam-scale, 1));
   height: calc(1.75px / var(--beam-scale, 1));
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(56 189 248 / 0.34) 40%,
-    rgb(37 99 235 / 0.58) 80%,
+    rgb(96 165 250 / 0.34) 40%,
+    rgb(31 75 153 / 0.56) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 calc(6px / var(--beam-scale, 1)) rgb(37 99 235 / 0.16);
+  box-shadow: 0 0 calc(6px / var(--beam-scale, 1)) rgb(31 75 153 / 0.16);
   offset-rotate: auto;
   offset-anchor: center;
   animation: oss-beam-travel linear infinite;
+}
+
+.chamber-dark .oss-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(138 180 248 / 0.28) 32%,
+    rgb(138 180 248 / 0.75) 76%,
+    rgb(244 243 239 / 0.88) 92%,
+    transparent 100%
+  );
+  box-shadow: 0 0 calc(9px / var(--beam-scale, 1)) rgb(138 180 248 / 0.36);
 }
 
 .roadmap-progress-fill {
@@ -245,18 +291,18 @@
 }
 
 .roadmap-star {
-  background: #090d16;
-  color: #ffffff;
+  background: #0b0d12;
+  color: #faf9f6;
 }
 
 .roadmap-star-count {
-  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.4);
-  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 1px 0 0 rgb(250 249 246 / 0.38);
+  background: rgb(250 249 246 / 0.08);
 }
 
 @media (max-resolution: 1.2dppx) {
   .roadmap-star-count {
-    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.62);
+    box-shadow: inset 1px 0 0 rgb(250 249 246 / 0.62);
   }
 }
 
@@ -269,6 +315,7 @@
   .roadmap-root {
     --color-ground: #10141c;
     --color-mist: #181e2a;
+    --color-surface: #1e2533;
     --color-ink: #f3f5f8;
     --color-muted: #c5cedb;
     --color-accent: #9cc0ff;
@@ -352,7 +399,7 @@
   position: relative;
   aspect-ratio: 8 / 5;
   overflow: hidden;
-  background: #f4f5f7;
+  background: var(--color-mist);
 }
 
 .app-snapshot > img {
@@ -392,7 +439,8 @@
   max-width: none !important;
   margin: 0 !important;
   border-radius: 0 !important;
-  background: var(--color-ground);
+  box-shadow: none !important;
+  background: var(--color-surface);
   display: flex;
   flex-direction: column;
 }
@@ -440,14 +488,49 @@
   pointer-events: none;
 }
 .demo-control {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 32px; padding: 5px 10px; border-radius: 8px;
-  color: var(--color-muted); font-size: 13px; font-weight: 500; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  color: var(--color-muted);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
   transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
 }
-.demo-control:hover { background: var(--color-mist); color: var(--color-ink); }
-.demo-control:active { transform: translateY(0.5px); }
-.demo-control:disabled { opacity: 0.45; cursor: not-allowed; }
-.demo-loading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center; align-items: center; background: var(--color-ground); color: var(--color-muted); }
-.demo-boot-logo { width: 42%; max-width: 440px; height: auto; }
-@media (prefers-reduced-motion: reduce) { .demo-control { transition: none; } }
+.demo-control:hover {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+.demo-control:active {
+  transform: translateY(0.5px);
+}
+.demo-control:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.demo-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+.demo-boot-logo {
+  width: 42%;
+  max-width: 440px;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-control {
+    transition: none;
+  }
+}

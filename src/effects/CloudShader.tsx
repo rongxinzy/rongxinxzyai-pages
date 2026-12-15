@@ -145,13 +145,13 @@ void main() {
   vec3 sky = mix(u_skyBottom, u_skyTop, v_uv.y);
   vec3 color = sky;
 
-  // faint haze band near the horizon
-  color = mix(color, u_skyBottom * 1.06, smoothstep(0.35, 0.0, v_uv.y) * 0.5);
+  // faint winter haze band near the horizon, blending seamlessly into warm gallery paper
+  color = mix(color, u_skyBottom, smoothstep(0.38, 0.0, v_uv.y) * 0.65);
 
-  // soft sun glow, upper area
+  // quiet winter daylight glow, upper area
   vec2 sunPos = vec2(aspect * 0.78, 0.92);
   float sunDist = length(p - sunPos);
-  color += vec3(1.0, 0.95, 0.82) * exp(-sunDist * sunDist * 5.0) * 0.28;
+  color += vec3(1.0, 0.98, 0.94) * exp(-sunDist * sunDist * 5.2) * 0.16;
 
   // thin cirrus streaks, stretched horizontally, high in the sky
   float cirrusBand = smoothstep(0.55, 0.8, v_uv.y) * (1.0 - smoothstep(0.9, 1.0, v_uv.y));
@@ -182,6 +182,9 @@ void main() {
     color = cloudPass(color, sky, p, aspect, t, 0.016, 0.05, 0.35, vec2(0.46, 0.20), 91.1, 0.15);
   }
   color = cloudPass(color, sky, p, aspect, t, 0.020, 0.48, 0.20, vec2(0.56, 0.24), 57.2, 0.0);
+
+  // melt lower edge invisibly into warm gallery paper ground
+  color = mix(color, u_skyBottom, smoothstep(0.18, 0.0, v_uv.y));
 
   gl_FragColor = vec4(color, 1.0);
 }
@@ -240,8 +243,8 @@ export const CloudShader = ({
   speed = 1,
   count = 6,
   cloudColor = "#ffffff",
-  skyTopColor = "#cfe4fa",
-  skyBottomColor = "#ffffff",
+  skyTopColor = "#dce8f5",
+  skyBottomColor = "#faf9f6",
 }: CloudShaderProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paramsRef = useRef({

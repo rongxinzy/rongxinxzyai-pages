@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { SiteLocale } from '../shared/site-types';
 import type { EditorialCopy } from './copy';
 import { demoCopy } from './copy';
@@ -6,8 +8,12 @@ import { DemoMessage, readDemoMessage } from '../live-demo/constants';
 import { Icon } from './icons';
 import { SectionHead } from './SectionHead';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLocale }) {
   const text = demoCopy(locale);
+  const sectionRef = useRef<HTMLElement>(null);
+  const frameMotionRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -40,6 +46,43 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
       setIsFullscreen(false);
     }
   }
+
+  useEffect(() => {
+    const motionEl = frameMotionRef.current;
+    const sectionEl = sectionRef.current;
+    if (!motionEl || !sectionEl || isFullscreen) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        motionEl,
+        { scale: 0.94, y: 32 },
+        {
+          scale: 1,
+          y: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: motionEl,
+            start: 'top 95%',
+            end: 'top 46%',
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
+    }, sectionEl);
+
+    const onMotionChange = () => {
+      if (reducedMotion.matches) ctx.revert();
+    };
+    reducedMotion.addEventListener('change', onMotionChange);
+
+    return () => {
+      reducedMotion.removeEventListener('change', onMotionChange);
+      ctx.revert();
+    };
+  }, [isFullscreen]);
 
   useEffect(() => {
     function handleFullscreenChange() {
@@ -170,107 +213,129 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
   }
 
   return (
-    <section id="workbench" aria-labelledby="workbench-title" className="bg-ground py-28 md:py-36">
-      <div className="mx-auto max-w-7xl xl:max-w-[1328px] px-4 sm:px-6">
+    <section
+      ref={sectionRef}
+      id="workbench"
+      aria-labelledby="workbench-title"
+      className="bg-ground py-28 md:py-40"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 xl:max-w-[1344px]">
         <SectionHead
           id="workbench-title"
           align="center"
           overline={copy.showcaseOverline}
           title={copy.showcaseTitle}
           lead={copy.showcaseLead}
-          className="max-w-3xl"
         />
+
+        {/* Cinema perspective unfold container + architectural gallery mat */}
         <div
-          ref={windowRef}
-          className={`demo-window mt-10 overflow-hidden rounded-2xl bg-ground shadow-[0_24px_70px_rgb(9_13_22/0.08)] md:mt-12 ${
-            isFullscreen ? 'is-fullscreen' : ''
-          }`}
+          ref={frameMotionRef}
+          className="mt-12 rounded-[22px] border border-hairline bg-mist/75 p-1.5 will-change-transform sm:p-2 md:mt-16"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-ground/95 px-4 py-2.5 md:px-5">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <h3 className="text-caption font-medium text-ink">{text.title}</h3>
-              <span aria-hidden="true" className="select-none text-ink/25">·</span>
-              <span className="text-micro text-muted">{text.sample}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              {!failed && (slow || warning) && (
-                <span role="status" className="text-micro text-muted">
-                  {slow ? text.slowLoading : text.runtimeIssue}
-                </span>
-              )}
-              {slow && !failed && (
-                <button type="button" className="demo-control" onClick={retry}>
-                  {text.retry}
-                </button>
-              )}
-              {started && (
-                <button
-                  type="button"
-                  className="demo-control"
-                  onClick={toggleFullscreen}
-                  title={isFullscreen ? text.collapse : text.expand}
-                  aria-label={isFullscreen ? text.collapse : text.expand}
-                >
-                  <Icon name={isFullscreen ? 'minimize' : 'maximize'} size={15} />
-                  <span className="hidden sm:inline">
-                    {isFullscreen ? text.collapse : text.expand}
+          <div
+            ref={windowRef}
+            className={`demo-window overflow-hidden rounded-[16px] bg-surface shadow-[0_28px_72px_-16px_rgb(11_13_18/0.11),0_4px_16px_rgb(11_13_18/0.04)] ${
+              isFullscreen ? 'is-fullscreen' : ''
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface px-4 py-2.5 md:px-5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 shrink-0 rounded-full ${
+                    ready
+                      ? 'bg-positive'
+                      : booting
+                        ? 'bg-accent'
+                        : 'bg-muted/40'
+                  }`}
+                />
+                <h3 className="text-caption font-medium text-ink">{text.title}</h3>
+                <span aria-hidden="true" className="select-none text-ink/25">·</span>
+                <span className="text-micro text-muted">{text.sample}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                {!failed && (slow || warning) && (
+                  <span role="status" className="text-micro text-muted">
+                    {slow ? text.slowLoading : text.runtimeIssue}
                   </span>
-                </button>
-              )}
+                )}
+                {slow && !failed && (
+                  <button type="button" className="demo-control" onClick={retry}>
+                    {text.retry}
+                  </button>
+                )}
+                {started && (
+                  <button
+                    type="button"
+                    className="demo-control"
+                    onClick={toggleFullscreen}
+                    title={isFullscreen ? text.collapse : text.expand}
+                    aria-label={isFullscreen ? text.collapse : text.expand}
+                  >
+                    <Icon name={isFullscreen ? 'minimize' : 'maximize'} size={14} />
+                    <span className="hidden sm:inline">
+                      {isFullscreen ? text.collapse : text.expand}
+                    </span>
+                  </button>
+                )}
+                {started && (
+                  <button
+                    type="button"
+                    className="demo-control"
+                    onClick={() => send(DemoMessage.Reset)}
+                    disabled={!ready}
+                  >
+                    {text.reset}
+                  </button>
+                )}
+              </div>
+            </div>
+            <div ref={stage} className="demo-stage" data-lenis-prevent>
               {started && (
-                <button
-                  type="button"
-                  className="demo-control"
-                  onClick={() => send(DemoMessage.Reset)}
-                  disabled={!ready}
-                >
-                  {text.reset}
-                </button>
+                <>
+                  <div className="demo-canvas">
+                    <iframe
+                      key={`${locale}-${revision}`}
+                      ref={frame}
+                      src={`/client-demo/index.html?locale=${locale}`}
+                      title={text.title}
+                      sandbox="allow-scripts allow-same-origin allow-forms"
+                      referrerPolicy="no-referrer"
+                      className="demo-frame"
+                      aria-busy={!ready}
+                      onError={() => setFailed(true)}
+                    />
+                  </div>
+                  {((!ready && !booting) || failed) && (
+                    <div className="demo-loading" role="status">
+                      {failed ? (
+                        <p>{text.error}</p>
+                      ) : (
+                        <>
+                          <img
+                            className="demo-boot-logo"
+                            src="/client-demo/zhiyuan-logo-light-1600.png"
+                            alt=""
+                          />
+                          <p className="sr-only">{text.loading}</p>
+                        </>
+                      )}
+                      {failed && (
+                        <button type="button" className="demo-control" onClick={retry}>
+                          {text.retry}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </div>
-          </div>
-          <div ref={stage} className="demo-stage" data-lenis-prevent>
-            {started && (
-              <>
-                <div className="demo-canvas">
-                  <iframe
-                    key={`${locale}-${revision}`}
-                    ref={frame}
-                    src={`/client-demo/index.html?locale=${locale}`}
-                    title={text.title}
-                    sandbox="allow-scripts allow-same-origin allow-forms"
-                    referrerPolicy="no-referrer"
-                    className="demo-frame"
-                    aria-busy={!ready}
-                    onError={() => setFailed(true)}
-                  />
-                </div>
-                {((!ready && !booting) || failed) && (
-                  <div className="demo-loading" role="status">
-                    {failed ? (
-                      <p>{text.error}</p>
-                    ) : (
-                      <>
-                        <img
-                          className="demo-boot-logo"
-                          src="/client-demo/zhiyuan-logo-light-1600.png"
-                          alt=""
-                        />
-                        <p className="sr-only">{text.loading}</p>
-                      </>
-                    )}
-                    {failed && (
-                      <button type="button" className="demo-control" onClick={retry}>
-                        {text.retry}
-                      </button>
-                    )}
-                  </div>
-                )}
-              </>
-            )}
           </div>
         </div>
-        <div className="mx-auto mt-6 w-full max-w-4xl text-center" aria-live="polite">
+
+        <div className="mx-auto mt-7 w-full max-w-4xl text-center" aria-live="polite">
           <p className="demo-description text-caption leading-6 text-muted">
             {copy.showcaseCards[0].desc}
           </p>

@@ -182,7 +182,7 @@ export function Header({
   ];
 
   const downloadClass =
-    "header-download inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[13.5px] font-medium text-white shadow-[0_1px_2px_rgb(9_13_22/0.16),0_4px_12px_rgb(9_13_22/0.08)] transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_8px_20px_rgb(9_13_22/0.16)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+    "header-download inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-[13px] font-medium text-ground transition-[transform,opacity,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
   return (
     <header
@@ -199,14 +199,13 @@ export function Header({
           setOpen(false);
       }}
     >
-      {/* 栏体布局在两个滚动状态下保持恒定；滚动态的悬浮玻璃 pill 作为背景层
-          只做 opacity/transform 合成器动画，避免布局属性过渡带来的横向滑动与边框闪现。 */}
+      {/* 栏体布局在两个滚动状态下保持恒定；滚动态暖纸玻璃背板只做 opacity/transform 合成器过渡。 */}
       <div className="mx-auto max-w-7xl px-4 pt-3.5 sm:px-6">
-        <div className="relative flex items-center justify-between gap-4 rounded-full px-3 py-2 sm:px-4">
+        <div className="relative flex items-center justify-between gap-4 rounded-full px-3.5 py-2 sm:px-5">
           <span
             aria-hidden="true"
             className={cn(
-              "glass-chip absolute inset-0 -z-10 rounded-full border border-hairline shadow-[0_8px_28px_rgb(9_13_22/0.05)]",
+              "glass-chip absolute inset-0 -z-10 rounded-full border border-hairline shadow-[0_12px_36px_rgb(11_13_18/0.06)]",
               "motion-safe:transition-[opacity,transform] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
               scrolled
                 ? "translate-y-0 opacity-100"
@@ -215,7 +214,11 @@ export function Header({
           />
           <div className="flex items-center gap-3">
             <Brand home={home} small />
-            <span className="hidden text-caption text-muted lg:block">
+            <span
+              aria-hidden="true"
+              className="hidden h-3.5 w-px bg-hairline lg:block"
+            />
+            <span className="hidden text-micro tracking-[0.04em] text-muted lg:block">
               {copy.brandSub}
             </span>
           </div>
@@ -233,8 +236,8 @@ export function Header({
                 href={item.href}
                 aria-current={item.current ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-200 ease-out hover:bg-mist/80 hover:text-ink lg:px-3.5",
-                  item.current && "bg-mist text-ink",
+                  "whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-200 ease-out hover:bg-ink/[0.045] hover:text-ink lg:px-3.5",
+                  item.current && "bg-ink/[0.06] text-ink",
                 )}
               >
                 {item.label}
@@ -243,15 +246,15 @@ export function Header({
           </nav>
           <div className="flex items-center gap-2">
             <a
-              className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-200 ease-out hover:bg-mist/80 hover:text-ink sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium text-muted transition-colors duration-200 ease-out hover:bg-ink/[0.045] hover:text-ink sm:inline-flex"
               href={GITHUB}
               aria-label={copy.star}
             >
-              <GitHubIcon />
+              <GitHubIcon size={14} />
               <span>{copy.star}</span>
             </a>
             <a
-              className="hidden whitespace-nowrap px-2 py-1 text-caption font-medium text-muted transition-colors duration-200 ease-out hover:text-ink sm:block"
+              className="hidden whitespace-nowrap px-2 py-1 font-mono text-micro font-medium tracking-[0.06em] text-muted transition-colors duration-200 ease-out hover:text-ink sm:block"
               href={alternate}
               lang={en ? "zh-CN" : "en"}
             >
@@ -262,13 +265,13 @@ export function Header({
               href={`${home}#download`}
               onClick={() => setOpen(false)}
             >
-              <Icon name="download" size={15} />
+              <Icon name="download" size={14} />
               <span>{copy.headerDownload}</span>
             </a>
             <button
               ref={toggle}
               className={cn(
-                "inline-flex items-center justify-center size-11 rounded-full p-2 text-ink transition-[color,background-color,transform] duration-200 ease-out hover:bg-mist active:scale-95 motion-reduce:transition-none",
+                "inline-flex size-11 items-center justify-center rounded-full p-2 text-ink transition-[color,background-color,transform] duration-200 ease-out hover:bg-mist active:scale-95 motion-reduce:transition-none",
                 en ? "xl:hidden" : "md:hidden",
               )}
               aria-expanded={open}
@@ -358,15 +361,15 @@ export function Footer({
     copy.footerBoundary,
   ];
   return (
-    <footer className="border-t border-hairline bg-mist">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+    <footer className="border-t border-hairline bg-ground text-ink">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <Brand home={home} small />
-            <p className="mt-4 max-w-[30ch] text-sm leading-7 text-muted">
+            <p className="mt-5 max-w-[32ch] text-sm leading-7 text-muted">
               {copy.footerBrand}
             </p>
-            <p className="tnum mt-5 inline-flex max-w-full items-center gap-2 text-caption text-muted">
+            <p className="tnum mt-6 inline-flex max-w-full items-center gap-2.5 font-mono text-micro tracking-[0.04em] text-muted">
               <span
                 className="size-1.5 shrink-0 rounded-full bg-accent"
                 aria-hidden="true"
@@ -380,15 +383,15 @@ export function Footer({
           </div>
           {copy.footerColumns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h3 className="mb-4 text-caption font-medium text-ink">
+              <h3 className="mb-4 font-mono text-micro font-medium uppercase tracking-[0.14em] text-muted">
                 {column.title}
               </h3>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1.5">
                 {column.links.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
-                    className="py-1 text-sm text-muted transition-colors duration-200 hover:text-ink"
+                    className="py-1 text-sm text-ink/80 transition-colors duration-200 hover:text-ink"
                   >
                     {link.label}
                   </a>
@@ -398,10 +401,14 @@ export function Footer({
           ))}
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-hairline pt-8 text-caption text-muted md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-2">
+          <div className="flex flex-wrap items-center gap-x-2.5">
             {copy.footerLegal.map((label, index) => (
-              <span key={label} className="inline-flex items-center gap-2">
-                {index > 0 ? <span aria-hidden="true">·</span> : null}
+              <span key={label} className="inline-flex items-center gap-2.5">
+                {index > 0 ? (
+                  <span aria-hidden="true" className="text-ink/25">
+                    ·
+                  </span>
+                ) : null}
                 <a
                   href={legalLinks[index]}
                   className="transition-colors duration-200 hover:text-ink"
@@ -411,7 +418,7 @@ export function Footer({
               </span>
             ))}
           </div>
-          <p>{copy.copyright}</p>
+          <p className="tnum">{copy.copyright}</p>
         </div>
       </div>
     </footer>

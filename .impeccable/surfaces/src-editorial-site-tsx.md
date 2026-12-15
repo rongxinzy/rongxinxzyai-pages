@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 slug: "src-editorial-site-tsx"
 primary_target: "src/editorial/Site.tsx"
 related_targets: ["src/editorial/Home.tsx","src/editorial/Enterprise.tsx"]
@@ -7,32 +7,37 @@ related_targets: ["src/editorial/Home.tsx","src/editorial/Enterprise.tsx"]
 
 # Surface brief — marketing site (src/editorial/Site.tsx, routes / /en/ /enterprise/ /en/enterprise/)
 
-Mode: Persuade. Visitor: AI 工程师 / 研究者 / 开发者，白天在办公室评估一个本地 AI 工作站。Success: 首屏内明白这是什么、为什么重要，并点击下载。
+Mode: Persuade. Visitor: AI 工程师 / 研究者 / 开发者，在桌面端评估本地 AI 工作台或企业私有化方案。Success: 首屏内理解产品定位与边界，并在真实交互演示与明暗展厅叙事后完成下载或试点联系。
 
 ## Direction contract
 
-THESIS: 云海之上的工作台。首屏是一片实时渲染的天空：WebGL 云层 shader（Aceternity cloud-shader，零依赖原生 WebGL）铺满首屏，白云缓缓漂移，产品主张压在天空之上。用户明确喜欢这片白云并要求复用。滚动离开首屏后落入干净白场，Aceternity 组件语法以浅色翻译呈现；云朵背景在企业页首屏与结尾 CTA 带复现。拒绝的分类默认：深色 glow 落地页（AI 生成站重灾区），也拒绝只有 headline + 卡片行的模板页。
+THESIS: **Quiet Winter Monolith · 冬日美术馆**（Apple Pro × 原研哉 × 当代建筑美术馆）。跳出常规居中 SaaS 卡片模板，以暖展纸日照画廊（`#faf9f6` / `#f2f0eb`）与黑曜石暗室（`#08090c`）的建筑级明暗交替建立记忆点。首屏保留零依赖 WebGL 云层 shader，调校为浅冬雾（`#dce8f5` → `#faf9f6`）无缝融于暖展纸；进入第二屏以 GSAP ScrollTrigger + Lenis 平滑展开真实客户端工作台，再在本地算力与开源终幕落入深邃黑曜石暗室。
 
-OWN-WORLD: 白色天空世界。首屏天空：云顶 #cfe4fa → 底部纯白 #ffffff，云 #ffffff，墨色文字直接压在天上。首屏以下：纯白 #ffffff 与 #f8fafc 分区交替。发丝线 rgba(15,23,42,0.08)，正文墨色 #090d16，次级 #525c71。唯一品牌色天顶蓝 #2563eb（小标签、链接、编号、图标、焦点、进度），主按钮用墨色；#38bdf8 只作渐变末端与光束。token 以 DESIGN.md 为准。玻璃芯片用白底实色兜底（AGENTS.md 渲染密度规范不变）。Geist Variable 承担显示与正文，JetBrains Mono Variable 只用于代码、日志、数据。组件语法：CloudShader（签名元素）、TextGenerateEffect、MovingBorder 按钮、BackgroundBeams（带遮罩的品牌色细光束）、Showcase（真实客户端交互演示）。
+OWN-WORLD: 暖展纸与黑曜石双厅体系。浅厅：主地面 `#faf9f6`、柔石 `#f2f0eb`、纯白画框 `#ffffff`、墨黑 `#0b0d12`、暖石墨 `#595d66`、建筑冰川蓝 `#1f4b99`、发丝线 `rgb(11 13 18 / 0.09)`（1x 屏 `0.15`）。暗厅（`.chamber-dark`）：地面 `#08090c`、底座 `#111319`、表面 `#151821`、暖雪 `#f4f3ef`、银灰 `#9ba1ae`、冰霜蓝 `#8ab4f8`、发丝线 `rgb(244 243 239 / 0.12)`（1x 屏 `0.20`）。完整 token 以 `DESIGN.md` 为准。玻璃芯片使用暖纸半透明并配 `#faf9f6` 实底兜底。字体为 Geist Variable + 宋刻/Baskerville 衬线 + JetBrains Mono Variable。
 
-STORY: 访客在第一屏看到版本号、一句主张、下载动作；滚动后第二屏进入 Helio 式交互演示窗口，直接操作真实客户端界面的对话、模型市场、专家与技能、任务工作台四个场景，并保留原图集示例数据；模型、原则、下载、开源依次展开，页脚收束。变更范围仅限 Showcase，官网其他区块与视觉世界沿用既有设计。
+STORY:
+1. 首屏冬日画廊：无框版本索引标、海报级宋黑主标题、墨黑主 CTA、底栏发丝线平台信息与下行索引。
+2. 第二屏交互工作台：GSAP ScrollTrigger（`scrub: 0.25`，无钉住死区）展开真实客户端工作台。
+3. 第三屏本地算力暗室（`.chamber-dark`）：全出血黑曜石展厅呈现开源本地模型规格与显存占用。
+4. 第四屏桌面伙伴展厅：回到暖展纸 `#faf9f6`，无框展示七款官方形象与只读状态投影。
+5. 第五屏隐私与边界原则（`#f2f0eb`）、第六屏下载展台（`#faf9f6`）。
+6. 第七屏黑曜石开源终幕（`.chamber-dark`）：冰霜银蓝光束、宋刻陈述、终端克隆命令条与 GitHub Star 按钮，其后回到暖展纸页脚收束。
 
-FIRST VIEWPORT: 整屏天空。CloudShader 全屏铺满（skyTop #cfe4fa → skyBottom #ffffff，白云 6 朵慢速漂移），底部渐隐入纯白；顶部导航悬浮在天上（白玻璃芯片，实底兜底）。版本徽标芯片；居中大标题逐词浮现（TextGenerateEffect），墨色 #0c1222 压天空，云后文字区保证对比度 ≥4.5:1；副题一行事实；主 CTA 为 MovingBorder 光束按钮「免费下载客户端」，次 CTA 幽灵按钮指向产品界面；底部一排平台芯片（macOS / Windows / Linux）。
+FIRST VIEWPORT: 整屏冬日天空。`CloudShader` 全屏铺满（`#dce8f5` → `#faf9f6`，5 朵白云慢速漂移），底边无接缝融于暖展纸；顶栏滚动后浮现暖纸玻璃背板；居中无框版本标、宋刻引句与 `clamp(44px, 7.8vw, 98px)` 黑曜石掠光主标题；主 CTA 为墨黑 `MovingBorderButton`，次 CTA 为发丝线按钮；底栏发丝线左侧列 `AGPL-3.0 · macOS · Windows`，右侧给出指向 `#workbench` 的静默下行索引。
 
-FORM: 用户钉死的方向（Aceternity cloud-shader 白云首屏 + 白色主题），无 seed。风险：浅色 Aceternity 若只做淡渐变贴纸会退回模板页，差异靠真实产品演示、真实数据与排版纪律挣回来。
+MOTION: 遵循 `AGENTS.md` 滚动动效规范。`SmoothScroll.tsx` 以 `gsap.ticker` 驱动 `lenis.raf`，`lenis.on("scroll", ScrollTrigger.update)`，`lagSmoothing(0)`；`prefers-reduced-motion: reduce` 或触屏（`pointer: coarse`）自动停用 Lenis 与 ScrollTrigger 展开。
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+FINISH: unreviewed and undocumented is unfinished; this build ends with DPR 2 / DPR 1 / mobile / EN verification, `DESIGN.md`, and clean builds.
 
 ## Showcase implementation
 
-- `src/editorial/Showcase.tsx` 在窗口进入视口时挂载同源 `/client-demo/index.html?locale=zh-CN|en` iframe，自动播放客户端粒子动画，随后显示原生会话骨架与示例会话；窗口外壳沿用官网 token，仅提供重置与加载失败重试，不显示开始、全屏按钮或外层场景标签页。桌面端下方说明排为一行，移动端自然换行。
-- `src/client-demo/main.tsx` 挂载 `client-source.json` 锁定提交的干净客户端 React App 与 store，并加载客户端主题 CSS、共享组件和动效。更新来源前先 fetch 远端；构建拒绝提交不匹配或源码有本地改动的目录。`mock-bridge.ts` 与 `feature-mocks.ts` 替换 `window.electron`，不挂载静态导出 DOM，也不使用官网组件重画客户端。
-- 客户端侧栏可进入工作与对话、本地推理、编程、待办、自动化、活动、专家、技能及设置。模型搜索与模拟安装、示例任务回复、技能、待办、自动化和编程等操作由内存数据与模拟事件支持；未实现的读取返回类型化空数据，桌面写操作明确返回未成功或已取消，并通过客户端 Toast 提示。不能据此宣称全部桌面能力已在浏览器实现。示例标记放在 iframe 外，操作结果不追加“（演示）”；不连接模型、账户或本地文件系统。
-- `scripts/build-client-demo.mjs` 从原 `public/product` HTML 提取模型和技能事实到 `src/client-demo/gallery.json`，其余示例由 `sample-data.ts` 组织。产物位于 `public/client-demo/`，`source.json` 记录客户端 revision 与相关源码是否含本地改动。普通 `npm run build` 使用已生成产物；`npm run demo:build` 重新生成，`demo:check` 与 `lint` 同样需要已安装依赖的客户端仓库，可用 `ZHIYUAN_CLIENT_SOURCE` 指定来源。
-- `src/editorial/copy.ts` 管理官网中英文演示文案；客户端内部沿用自身 i18n。`src/live-demo/constants.ts` 定义场景与通信协议，收发双方校验来源窗口和 origin。单一 iframe 保留内存状态，重置重新加载；手机保留可读的 1280×800 客户端画布并在窗口内横向滚动。CSP 限制外部连接，演示页面设为 noindex。官网其余区块与设计 token 保持既有体系。
+- `src/editorial/Showcase.tsx` 在窗口进入视口时挂载同源 `/client-demo/index.html?locale=zh-CN|en` iframe，自动播放客户端粒子动画，随后显示原生会话骨架与示例会话；外层使用 GSAP ScrollTrigger（`scrub: 0.25`）从 `scale(0.94) y(32)` 展开到 `scale(1) y(0)`，进入全屏时自动撤销外层变换以避免阻断 `position: fixed`。窗口外壳提供全屏切换、重置与加载失败重试。
+- `src/client-demo/main.tsx` 挂载 `client-source.json` 锁定提交的干净客户端 React App 与 store，并加载客户端主题 CSS、共享组件和动效。`mock-bridge.ts` 与 `feature-mocks.ts` 替换 `window.electron`，不挂载静态导出 DOM，也不使用官网组件重画客户端。
+- 客户端侧栏可进入工作与对话、本地推理、编程、待办、自动化、活动、专家、技能及设置。模型搜索与模拟安装、示例任务回复、技能、待办、自动化和编程等操作由内存数据与模拟事件支持；系统写操作受控拒绝并通过客户端 Toast 提示。示例标记放在 iframe 外。
+- `src/editorial/copy.ts` 管理官网中英文演示文案；`src/live-demo/constants.ts` 定义通信协议，收发双方校验来源窗口和 origin。手机保留可读的 1280×800 客户端画布并在窗口内横向滚动（`data-lenis-prevent`）。
 
 ## Constraints
 
-- copy.ts 文案事实一字不改；release 拉取、平台检测、哈希路由逻辑保留。
-- AGENTS.md 文案规范与渲染密度规范继续有效：1x 与 2x 屏都要验收，backdrop-filter 必须有实底兜底，密度取值走 token。
-- 文档站（VitePress）主题对齐到同一白色世界。
+- `copy.ts` 文案事实一字不改；release 拉取、平台检测、哈希路由逻辑保留。
+- `AGENTS.md` 文案规范、渲染密度规范与滚动动效规范继续有效：1x 与 2x 屏都要验收，`backdrop-filter` 必须有实底兜底，密度取值走 token。
+- `.roadmap-root` 暗色模式与文档站主题保持完整可用。
