@@ -1,10 +1,7 @@
 import type { CoworkSession, CoworkMessage } from '@client/types/cowork';
 import { CoworkSessionStatusValue } from '@client/types/cowork';
 import { CoworkSessionMode, CoworkSessionSource } from '@shared/cowork/constants';
-import { ActivitySource, ActivityStatus } from '@shared/activity/constants';
-import type { ActivityRun } from '@shared/activity/types';
 import { AgentId } from '@shared/agent';
-import { TodoSourceType, TodoStatus, type Todo } from '@shared/todo';
 import { MarketplaceCapability, type MarketplaceModel } from '@shared/marketplace';
 import type { Skill } from '@client/types/skill';
 import type { Agent } from '@client/types/agent';
@@ -279,50 +276,3 @@ export const agents: Agent[] = [
     updatedAt: now,
   },
 ];
-export const activityRuns: ActivityRun[] = [
-  {
-    id: 'q3-run',
-    source: ActivitySource.ScheduledTask,
-    status: ActivityStatus.Completed,
-    startedAt: now - 3600000,
-    updatedAt: now - 3540000,
-    taskName: phrase('每周销售简报', 'Weekly sales brief'),
-    inputPreview: words.draft,
-    replyPreview: words.report,
-    sessionId: sessions[0].id,
-  },
-  {
-    id: 'q3-channel',
-    source: ActivitySource.Channel,
-    status: ActivityStatus.Completed,
-    startedAt: now - 7200000,
-    updatedAt: now - 7140000,
-    platform: 'feishu',
-    taskName: phrase('区域预算核对', 'Regional budget review'),
-    inputPreview: sessionSamples[1].draft,
-    replyPreview: sessionSamples[1].report,
-    sessionId: sessions[1].id,
-  },
-];
-export const todos: Todo[] = [
-  phrase('跟进华北渠道库存', 'Follow up on North China inventory'),
-  phrase('调整九月促销方案', 'Review September promotions'),
-  phrase('检查新客转化数据', 'Review new customer conversions'),
-].map((title, index) => ({
-  id: `todo-${index}`,
-  title,
-  note: words.reasoning,
-  status: TodoStatus.Active,
-  important: index === 0,
-  dueAt: now + 86400000,
-  remindAt: null,
-  listId: null,
-  listName: null,
-  myDayDate: new Date().toLocaleDateString('en-CA'),
-  createdAt: now,
-  updatedAt: now,
-  completedAt: null,
-  sourceType: TodoSourceType.Manual,
-  sourceId: null,
-  steps: [],
-}));

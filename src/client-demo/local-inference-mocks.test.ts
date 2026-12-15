@@ -87,13 +87,10 @@ test('cancelling an install prevents delayed completion from restoring a deleted
   expect(await install).toEqual({ success: false, cancelled: true });
   expect(await api.listLocalModels()).toEqual([]);
   expect(catalog[0].installed).toBe(false);
-  expect(emit).toHaveBeenLastCalledWith('llamacpp.onPullProgress', {
-    name: catalog[0].repoId,
-    chunk: {
-      phase: DemoInstallPhase.Cancelled,
-      modelId: catalog[0].repoId,
-      percent: 0,
-      targetPath: undefined,
-    },
+  expect(emit).toHaveBeenLastCalledWith('llamacpp.onInstallProgress', {
+    phase: DemoInstallPhase.Cancelled,
+    modelId: catalog[0].repoId,
+    modelName: catalog[0].name,
+    percent: 0,
   });
 });

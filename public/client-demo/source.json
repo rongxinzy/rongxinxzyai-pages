@@ -1,28 +1,22 @@
 {
   "repository": "https://github.com/rongxinzy/RongxinAI",
-  "revision": "177900454c4426626daec888c335a957e1dd04d8",
+  "revision": "52039a7b9df54d17ae0cf0d7109e96648d760362",
   "sourceTreeHasLocalChanges": false,
   "version": "2026.7.16",
   "generatedBy": "scripts/build-client-demo.mjs",
   "interface": "Client React components with recorded renderer patches; browser-only mock bridge",
   "patches": [
     {
-      "id": "preview-account-menu-v1",
+      "id": "preview-account-menu-v2",
       "file": "src/renderer/components/LoginButton.tsx",
-      "description": "Omit account logout from the fixed browser sample identity",
-      "sha256": "651a9f7de32955f78e8c0d4e2dcb1993844a8965bc853dd9453ae24b7fab365e"
+      "description": "Omit account login and logout from the fixed browser sample identity",
+      "sha256": "59ba992686026367f0236c851b6190fedf0c815b1b11b35294f493d97a2a9d02"
     },
     {
-      "id": "preview-wecom-cancellation-v1",
-      "file": "src/renderer/components/im/IMSettings.tsx",
+      "id": "preview-wecom-cancellation-v2",
+      "file": "src/renderer/components/settings/channels/ChannelsPage.tsx",
       "description": "Treat browser-only authorization refusal as cancellation without credentials or a rejection",
-      "sha256": "098609aff64e0ac3006207efcb1e0242655f68267eb8334dafa19ec637cff366"
-    },
-    {
-      "id": "preview-schedule-actions-translation-v1",
-      "file": "src/renderer/services/i18n/translations.ts",
-      "description": "Supply the missing automation actions label in both native locales",
-      "sha256": "c78e721f45cd28eff4115c195166444e1b3ffa4abaa31e00287f68cf5d89457c"
+      "sha256": "c478fc2758e3e06a3f135bc90e286efd5461d18a3210198d3074770aac3d2c46"
     },
     {
       "id": "preview-window-controls-v1",
@@ -31,16 +25,22 @@
       "sha256": "3ef21b3407497012d6c9e99d13c5a7760fbbee97063e94c04b8428a376ab9358"
     },
     {
-      "id": "preview-general-settings-v1",
+      "id": "preview-general-settings-v2",
       "file": "src/renderer/components/settings/general/GeneralSettingsPanel.tsx",
-      "description": "Omit OS startup, sleep, proxy, database backup and desktop-pet controls",
-      "sha256": "beb1abf4bf824d07ad78746fc112252a60c159133bc0dffde4ebbfae9d4347c2"
+      "description": "Omit OS startup, sleep and system proxy controls",
+      "sha256": "a33ec97b7d4efe4da1a69a1e9f12245a1ac3bb9a6bc9632609105ef9e13ae682"
     },
     {
-      "id": "preview-inference-settings-v1",
-      "file": "src/renderer/components/localInference/components/LocalInferenceSettingsMenu.tsx",
-      "description": "Retain memory settings; omit native runtime, network and filesystem menus",
-      "sha256": "f15a3fe503335fc180527df678684999b94aee6ca79dce6a3f3e584b69376629"
+      "id": "preview-settings-companion-tab-v1",
+      "file": "src/renderer/components/settings/constants.ts",
+      "description": "Omit desktop-pet companion settings tab in browser preview",
+      "sha256": "e9e43b0bb3dbf62b3ca6f96ff8d556138417c6cc8d6899aad1c85dac11689439"
+    },
+    {
+      "id": "preview-inference-settings-v2",
+      "file": "src/renderer/components/localInference/components/LocalInferenceSettingsSheet.tsx",
+      "description": "Retain memory settings; omit native storage, runtime and network access sections",
+      "sha256": "bb61367783e2e997080fcfdcf640fe06ebcde6bbb72a38ec287ce748d3e92de9"
     }
   ]
 }

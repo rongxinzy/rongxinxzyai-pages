@@ -8,11 +8,10 @@ import { DemoMessage } from '../src/live-demo/constants.ts';
 
 const requireClient = createRequire(path.join(client, 'package.json'));
 const { chromium } = requireClient('playwright');
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 const browser = await chromium.launch({
   headless: true,
-  executablePath:
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ||
-    'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe',
+  ...(executablePath ? { executablePath } : {}),
 });
 const evidence = mkdtempSync(path.join(tmpdir(), 'zhiyuan-demo-resilience-'));
 const catalog = JSON.parse(readFileSync(path.join(client, 'public/quick-actions.json'), 'utf8'));
@@ -94,7 +93,7 @@ try {
         .locator('aside')
         .getByRole('button', { name: /^(自动化|Automation)$/ })
         .click();
-      await frame.getByRole('button', { name: /任务操作|Task actions/ }).waitFor();
+      await frame.getByRole('button', { name: /的操作|Actions for / }).waitFor();
       await frame.getByTestId('sidebar-new-conversation').click();
       let checkedImages = 0;
       for (const action of catalog.actions) {

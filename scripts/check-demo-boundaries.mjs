@@ -7,11 +7,10 @@ import { client } from './client-demo-source.mjs';
 
 const requireClient = createRequire(path.join(client, 'package.json'));
 const { chromium } = requireClient('playwright');
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 const browser = await chromium.launch({
   headless: true,
-  executablePath:
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ||
-    'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe',
+  ...(executablePath ? { executablePath } : {}),
 });
 const direct = process.env.DEMO_CLIENT_URL;
 const origin = direct ? new URL(direct).origin : 'http://127.0.0.1:5187';
@@ -258,25 +257,15 @@ try {
         const created = await api.cowork.startSession({
           prompt: 'A fresh task after deleting all sessions',
         });
-        const workspaces = await api.codingAgent.listWorkspaces();
-        for (const workspace of workspaces.workspaces)
-          await api.codingAgent.deleteWorkspace(workspace.id);
-        const empty = await api.codingAgent.createSession({ prompt: 'No project' });
-        const recreated = await api.codingAgent.createWorkspace({
-          name: 'Fresh',
-          primaryRoot: '/workspace/fresh',
-        });
         const scheduled = await api.scheduledTasks.list();
         for (const task of scheduled.tasks) await api.scheduledTasks.delete(task.id);
         const newTask = await api.scheduledTasks.create({ name: 'Fresh schedule' });
         const mcp = await api.mcp.list();
         for (const server of mcp.servers) await api.mcp.delete(server.id);
         const newServer = await api.mcp.create({ name: 'Fresh server' });
-        return { session: created.session, empty, recreated, newTask, newServer };
+        return { session: created.session, newTask, newServer };
       });
       assert.ok(emptyState.session.id);
-      assert.equal(emptyState.empty.success, false);
-      assert.ok(emptyState.recreated.workspaces[0].sources.length);
       assert.ok(emptyState.newTask.task.schedule);
       assert.equal(emptyState.newServer.servers[0].transportType, 'stdio');
       assert.deepEqual(emptyState.newServer.servers[0].args, ['/workspace/q3-sales']);

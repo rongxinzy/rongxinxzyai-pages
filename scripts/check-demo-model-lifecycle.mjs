@@ -7,11 +7,10 @@ import { client } from './client-demo-source.mjs';
 
 const requireClient = createRequire(path.join(client, 'package.json'));
 const { chromium } = requireClient('playwright');
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 const browser = await chromium.launch({
   headless: true,
-  executablePath:
-    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ||
-    'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe',
+  ...(executablePath ? { executablePath } : {}),
 });
 const evidence = mkdtempSync(path.join(tmpdir(), 'zhiyuan-demo-model-lifecycle-'));
 const results = [];

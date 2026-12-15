@@ -2,16 +2,14 @@ import { defaultConfig, CONFIG_KEYS } from '@client/config';
 import { CoworkPermissionMode, CoworkSessionMode } from '@shared/cowork/constants';
 import { CoworkSessionStatusValue } from '@client/types/cowork';
 import type { CoworkSession } from '@client/types/cowork';
-import { TodoStatus, TodoView } from '@shared/todo';
-import type { Todo, TodoList, TodoStep } from '@shared/todo';
 import { createGeneratedSurface } from '@client/browserMock/generated/surface';
 import { createBrowserMockRuntime } from '@client/browserMock/runtime';
 import { PiUiEventSequencer, PiUiEventType } from '@shared/cowork/piUiEvent';
 import { CoworkRunPhase } from '@shared/cowork/runState';
 import { AISphereStatus } from '@shared/aisphere';
 import { AppUpdateChannelPreference } from '@shared/appUpdate/constants';
+import { InferenceEdition } from '@shared/inferenceEdition';
 import {
-  activityRuns,
   agents,
   english,
   messages,
@@ -20,7 +18,6 @@ import {
   phrase,
   sessions,
   skills,
-  todos,
   words,
   workspace,
 } from './sample-data';
@@ -46,7 +43,6 @@ const ok = { success: true };
 const workspaces = [workspace];
 const sessionTemplate = structuredClone(sessions[0]);
 const agentTemplate = structuredClone(agents[0]);
-const todoTemplate = structuredClone(todos[0]);
 const object = (value: unknown): Data =>
   value && typeof value === 'object' ? (value as Data) : {};
 const saved = new Map<string, unknown>([
@@ -82,11 +78,7 @@ let coworkConfig = {
 const register = (prefix: string, methods: Record<string, Handler>) =>
   Object.entries(methods).forEach(([name, handler]) => {
     const path = `${prefix}.${name}`;
-    handlers[path] = async (...args) => {
-      const result = await handler(...args);
-      if (/^todo\.(create|update|delete)/.test(path)) emit('todo.onChanged', {});
-      return result;
-    };
+    handlers[path] = async (...args) => handler(...args);
   });
 
 register('store', {
@@ -120,9 +112,10 @@ register('system', {
   getTimezone: () => 'Asia/Shanghai',
 });
 register('appInfo', {
-  getVersion: () => '2026.10.23',
+  getVersion: () => '2026.7.16',
   isDev: () => false,
   getSystemLocale: () => (english ? 'en-US' : 'zh-CN'),
+  getInferenceEdition: () => InferenceEdition.Cuda,
   consumePendingLocalInferenceInstall: () => null,
 });
 register('appUpdate', {
@@ -539,7 +532,6 @@ register('skills', {
   read: () => ({ ...ok, content: words.draft }),
   getContent: () => ({ ...ok, content: words.draft }),
 });
-register('activity', { list: () => ({ ...ok, runs: activityRuns }) });
 const inferenceMocks = createLocalInferenceMocks({
   catalog: models,
   emit,
@@ -571,8 +563,18 @@ register('marketplace', {
 register('hardware', {
   nvidiaSmi: () => ({
     source: 'nvidia-smi',
-    available: false,
-    gpus: [],
+    available: true,
+    driverVersion: '566.14',
+    gpus: [
+      {
+        index: 0,
+        name: 'NVIDIA GeForce RTX 4090',
+        memoryTotalMiB: 24576,
+        memoryFreeMiB: 18432,
+        driverVersion: '566.14',
+        computeCapability: '8.9',
+      },
+    ],
     checkedAt: new Date().toISOString(),
   }),
   systemMemory: () => ({
@@ -582,92 +584,6 @@ register('hardware', {
     freeMemoryMiB: 24576,
     checkedAt: new Date().toISOString(),
   }),
-});
-const lists: TodoList[] = [];
-register('todo', {
-  list: input => {
-    const query = object(input);
-    return {
-      ...ok,
-      todos: todos.filter(
-        todo =>
-          (!query.query || todo.title.includes(String(query.query))) &&
-          (!query.listId || todo.listId === query.listId) &&
-          (query.view === TodoView.Completed
-            ? todo.status === TodoStatus.Completed
-            : todo.status !== TodoStatus.Completed) &&
-          (query.view !== TodoView.Important || todo.important),
-      ),
-    };
-  },
-  listLists: () => ({ ...ok, lists }),
-  create: input => {
-    const todo: Todo = {
-      ...todoTemplate,
-      ...object(input),
-      id: crypto.randomUUID(),
-      status: TodoStatus.Active,
-      steps: [],
-      createdAt: Date.now(),
-    };
-    todos.push(todo);
-    return { ...ok, todo };
-  },
-  update: input => {
-    const todo = todos.find(item => item.id === object(input).todoId);
-    if (todo) Object.assign(todo, input);
-    return { ...ok, todo };
-  },
-  delete: id => {
-    const index = todos.findIndex(item => item.id === id);
-    if (index >= 0) todos.splice(index, 1);
-    return ok;
-  },
-  createList: input => {
-    const list = {
-      id: crypto.randomUUID(),
-      name: String(object(input).name),
-      createdAt: now,
-      updatedAt: now,
-    };
-    lists.push(list);
-    return { ...ok, list };
-  },
-  updateList: input => {
-    const list = lists.find(item => item.id === object(input).listId);
-    if (list) Object.assign(list, input);
-    return { ...ok, list };
-  },
-  deleteList: id => {
-    const index = lists.findIndex(item => item.id === id);
-    if (index >= 0) lists.splice(index, 1);
-    return ok;
-  },
-  createStep: input => {
-    const todo = todos.find(item => item.id === object(input).todoId);
-    const step: TodoStep = {
-      id: crypto.randomUUID(),
-      todoId: String(object(input).todoId),
-      title: String(object(input).title),
-      completed: false,
-      order: 0,
-      createdAt: now,
-      updatedAt: now,
-    };
-    todo?.steps.push(step);
-    return { ...ok, step };
-  },
-  updateStep: input => {
-    const step = todos.flatMap(todo => todo.steps).find(item => item.id === object(input).id);
-    if (step) Object.assign(step, input);
-    return { ...ok, step };
-  },
-  deleteStep: id => {
-    todos.forEach(todo => {
-      todo.steps = todo.steps.filter(step => step.id !== id);
-    });
-    return ok;
-  },
 });
 
 // Only this browser-local object stands in for the preload bridge. No IPC,

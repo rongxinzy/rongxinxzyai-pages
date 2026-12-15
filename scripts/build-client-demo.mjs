@@ -83,6 +83,7 @@ if (process.argv.includes('--check')) {
       'src/client-demo/**/*.tsx',
       sourcePath('src/renderer/types/electron.d.ts'),
       sourcePath('src/renderer/types/window.d.ts'),
+      sourcePath('src/renderer/vite-env.d.ts'),
       sourcePath('node_modules/vite/client.d.ts'),
     ],
   };
@@ -147,6 +148,7 @@ const config = {
   define: {
     'process.env.NODE_ENV': '"production"',
     __VERSION__: JSON.stringify(clientRequire('katex/package.json').version),
+    __ZHIYUAN_DEFAULT_LOCALE__: JSON.stringify(''),
   },
   resolve: {
     alias: {
@@ -160,6 +162,7 @@ const config = {
     },
     dedupe: ['react', 'react-dom', 'react-redux', 'motion'],
   },
+  worker: { format: 'es' },
   build: {
     outDir: path.join(site, 'public/client-demo'),
     emptyOutDir: true,

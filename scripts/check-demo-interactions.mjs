@@ -195,33 +195,7 @@ try {
           .waitFor();
         await healthy();
 
-        await click(frame.locator('aside').getByRole('button', { name: '编程', exact: true }));
-        await frame
-          .getByText('已编写 analyze_q3.py，使用 pandas 汇总区域营收并计算同比变化。', {
-            exact: true,
-          })
-          .waitFor();
-        await click(frame.getByRole('button', { name: /思考完成/ }));
-        await click(frame.getByRole('button', { name: /Bash.*analyze_q3.py.*已完成/ }));
-        await page.screenshot({ path: path.join(evidence, 'coding-sales.png') });
-        await click(
-          frame
-            .locator('aside')
-            .getByRole('treeitem', { name: /reconcile_budget.py/ })
-            .first(),
-        );
-        await frame
-          .getByText('已编写 reconcile_budget.py，按区域和费用科目核对预算执行。', { exact: true })
-          .waitFor();
-        await click(frame.getByRole('button', { name: /思考完成/ }));
-        await click(frame.getByRole('button', { name: /Bash.*reconcile_budget.py.*已完成/ }));
-        await frame
-          .getByText('核对完成：已按区域汇总差异，将缺少费用说明和待补充凭证的条目列入跟进清单。', {
-            exact: true,
-          })
-          .waitFor();
-        await page.screenshot({ path: path.join(evidence, 'coding-budget.png') });
-        for (const name of ['本地推理', '待办', '自动化', '活动', '专家']) {
+        for (const name of ['本地推理', '自动化', '专家']) {
           await click(frame.locator('aside').getByRole('button', { name, exact: true }).first());
         }
         await click(frame.getByRole('tab', { name: '技能', exact: true }));

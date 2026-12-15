@@ -4,10 +4,9 @@ import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import App from '@client/App';
 import { store } from '@client/store';
-import { hydrateRuns } from '@client/store/slices/activitySlice';
 import { clearLoadingSessionId, setLoadingSessionId } from '@client/store/slices/coworkSlice';
 import { coworkService } from '@client/services/cowork';
-import { activityRuns, sessions } from './sample-data';
+import { sessions } from './sample-data';
 import { DemoMessage, DemoScene, readDemoMessage } from '../live-demo/constants';
 import { installDemoNavigationBoundary } from './navigation-boundary';
 
@@ -39,7 +38,6 @@ createRoot(document.getElementById('root')!, {
     <App />
   </Provider>,
 );
-store.dispatch(hydrateRuns(activityRuns));
 
 function clickNamed(pattern: RegExp, selector = 'aside button') {
   const button = Array.from(document.querySelectorAll<HTMLButtonElement>(selector)).find(node =>

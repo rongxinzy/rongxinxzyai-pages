@@ -1,7 +1,9 @@
 import type { LlamaCppApi } from '@client/types/electron/localInferenceApi';
 import type { MarketplaceModel } from '@shared/marketplace';
 import type {
+  LlamaCppInstallProgress,
   LlamaCppModel,
+  LlamaCppModelInstallSnapshot,
   LlamaCppModelPreferences,
   LlamaCppServiceConfig,
 } from '@shared/llamacpp';
@@ -34,6 +36,7 @@ export function createLocalInferenceMocks({ catalog, emit, unavailable }: MockOp
   ];
   const preferences: LlamaCppModelPreferences = {};
   let serviceConfig: LlamaCppServiceConfig = {};
+  let installSnapshot: LlamaCppModelInstallSnapshot = { active: false };
   const installs = new Map<string, { cancelled: boolean }>();
   const snapshot = () => structuredClone(localModels);
   const running = () => snapshot().filter(model => model.status === DemoModelState.Loaded);
@@ -46,6 +49,8 @@ export function createLocalInferenceMocks({ catalog, emit, unavailable }: MockOp
   return {
     status: async () => ({
       status: DemoServiceState.Running,
+      version: 'b12977',
+      runtimeVersion: 'b12977',
       checkedAt: new Date().toISOString(),
       managedByApp: true,
     }),
@@ -109,15 +114,6 @@ export function createLocalInferenceMocks({ catalog, emit, unavailable }: MockOp
       return structuredClone(serviceConfig);
     },
     listBackends: async () => ({ success: true, backends: [] }),
-    getRuntimeCapabilities: async () => ({
-      success: true,
-      flags: [],
-      supports: {},
-      devices: [],
-      deviceProbeSucceeded: false,
-      backendKinds: [],
-      gpuDeviceCount: 0,
-    }),
     loadModel: async input => {
       const model = requireModel(input.model);
       model.status = DemoModelState.Loaded;
@@ -140,21 +136,40 @@ export function createLocalInferenceMocks({ catalog, emit, unavailable }: MockOp
       changed();
       return { success: true, deleted: true, removedModelName: name };
     },
-    showModel: async name => structuredClone(requireModel(name)),
     getLatestModelLaunchLogSession: async () => null,
     readModelLaunchLogFile: async () => ({ success: true, content: '' }),
     getRuntimeInstallSnapshot: async () => ({ active: false }),
+    getModelInstallSnapshot: async () => structuredClone(installSnapshot),
     installModel: async input => {
       const entry = catalog.find(model => model.repoId === input.modelId);
       if (!entry) throw new DemoOperationUnavailable(unavailable);
       if (installs.has(entry.repoId)) throw new DemoOperationUnavailable(unavailable);
       const pending = { cancelled: false };
       installs.set(entry.repoId, pending);
-      const progress = (phase: string, percent: number, targetPath?: string) =>
-        emit('llamacpp.onPullProgress', {
-          name: entry.repoId,
-          chunk: { phase, modelId: entry.repoId, percent, targetPath },
-        });
+      const progress = (
+        phase: LlamaCppInstallProgress['phase'],
+        percent: number,
+        targetPath?: string,
+      ) => {
+        const event: LlamaCppInstallProgress = {
+          phase,
+          modelId: entry.repoId,
+          modelName: entry.name,
+          percent,
+          ...(targetPath ? { targetPath } : {}),
+        };
+        installSnapshot = {
+          active: phase === DemoInstallPhase.Downloading,
+          repoId: entry.repoId,
+          modelName: entry.name,
+          displayName: entry.name,
+          ...(entry.filePath ? { filePath: entry.filePath } : {}),
+          phase,
+          progress: event,
+          updatedAt: Date.now(),
+        };
+        emit('llamacpp.onInstallProgress', event);
+      };
       progress(DemoInstallPhase.Downloading, 35);
       await new Promise(resolve => setTimeout(resolve, 800));
       installs.delete(entry.repoId);
