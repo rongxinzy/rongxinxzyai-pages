@@ -6,7 +6,7 @@ When troubleshooting, first confirm: whether the model is available, whether the
 
 ## Common Situations
 
-- **Free model quota used up**: the free model has a daily quota, which resets the next day. You can also [add a cloud model](../guide/model/cloud.md) or [use a local model](../guide/model/local.md).
+- **No model configured or tasks cannot start**: under **Settings → Model**, bring your own API key to [add a cloud model](../guide/model/cloud.md) (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API), or [load a local GGUF model](../guide/model/local.md) on Windows x64 CUDA.
 - **Local model cannot be used for tasks**: local models used for agent tasks need at least 32K of context. Increase the context length in **Local Inference** and reload.
 - **No Local Inference in the sidebar**: the installed edition is the macOS `.pkg` or Windows Lite `.exe` installer. For shipped local inference, use the Windows x64 CUDA edition (NVIDIA GPU required, no CPU fallback); see [Installation and Updates](./install.md#which-edition-to-choose).
 - **The IM bot receives no messages**: run the connectivity diagnostics under **Settings → IM Bot**. In group chats, the bot usually needs to be @-mentioned.

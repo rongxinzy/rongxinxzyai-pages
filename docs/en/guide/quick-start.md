@@ -31,7 +31,7 @@ After installation, launch Seriya and you will see the Work Page. At the top of 
 
 It is recommended to complete the setup in the following order:
 
-1. Confirm the model. Seriya ships with a free model from the "Seriya" provider (**Seriya Free**) that works online without an API Key. The free model has a daily quota; when it is used up, the app asks you to try again the next day. You can also connect a cloud model such as [DeepSeek](./model/cloud.md) in Settings, or [use a local model](./model/local.md).
+1. Configure a model. Under **Settings → Model**, bring your own API key to connect [DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API](./model/cloud.md); on the Windows x64 CUDA edition, you can also [download and load a local GGUF model](./model/local.md).
 2. Create a [Work Page](./first-work-page.md).
 3. Confirm the model responds normally with a simple task.
 
