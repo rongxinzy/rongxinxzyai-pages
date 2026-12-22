@@ -498,7 +498,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     ossTitle: "核心代码开源，可检视、可构建。",
     ossBody:
       "工作流编排、界面与本地模型管理代码托管于 GitHub，以 AGPL-3.0 发布，支持自行构建或提交 PR 参与。",
-    cloneCommand: "git clone https://github.com/rongxinzy/RongxinAI.git",
+    cloneCommand: "git clone --depth 1 https://github.com/rongxinzy/RongxinAI.git",
     copyCommand: "复制命令",
     copiedCommand: "已复制",
     copyFailedCommand: "复制失败，请手动复制命令。",
@@ -942,7 +942,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     ossTitle: "Core source code open for inspection and builds.",
     ossBody:
       "Workflow orchestration, task UI, and local model management live on GitHub under AGPL-3.0. Clone to build from source or contribute via PRs.",
-    cloneCommand: "git clone https://github.com/rongxinzy/RongxinAI.git",
+    cloneCommand: "git clone --depth 1 https://github.com/rongxinzy/RongxinAI.git",
     copyCommand: "Copy",
     copiedCommand: "Copied",
     copyFailedCommand: "Copy failed. Select and copy the command manually.",

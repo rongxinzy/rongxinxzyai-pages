@@ -1,6 +1,11 @@
 # 知远智能体官网
 
-知远智能体（ZhiYuan Agent）的官方产品与下载站点。
+[![GitHub Repo stars](https://img.shields.io/github/stars/rongxinzy/RongxinAI?style=social)](https://github.com/rongxinzy/RongxinAI)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
+
+知远（Seriya）的官方产品与下载站点，基于开源项目 [rongxinzy/RongxinAI](https://github.com/rongxinzy/RongxinAI) 构建。
+
+> 桌面端主仓库与源码托管于 [github.com/rongxinzy/RongxinAI](https://github.com/rongxinzy/RongxinAI)，官网线上地址为 [www.rongxzyai.com](https://www.rongxzyai.com)。
 
 ## 本地开发
 
