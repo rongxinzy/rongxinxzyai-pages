@@ -246,7 +246,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
         />
 
         {/* Luminous terminal command bar */}
-        <div className="mx-auto mt-12 flex max-w-2xl items-center gap-3 rounded-2xl border border-hairline bg-mist/90 p-2 pl-5 shadow-[0_24px_70px_rgb(0_0_0/0.45)]">
+        <div className="mx-auto mt-12 flex max-w-3xl items-center gap-3 rounded-2xl border border-hairline bg-mist/90 p-2 pl-5 shadow-[0_24px_70px_rgb(0_0_0/0.45)]">
           <span
             aria-hidden="true"
             className="select-none font-mono text-sm text-accent/80"
