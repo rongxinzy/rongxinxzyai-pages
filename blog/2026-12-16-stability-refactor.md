@@ -1,9 +1,13 @@
 ---
 title: 长任务、安装与发版稳定性重构记录
+titleEn: "Stability Refactor Notes: Long Tasks, Layered Installers, and Release Gates"
 date: 2026-12-16
 description: 复盘 2026 年 11 月至 12 月的三条底层重构线：长任务状态机与上下文压缩、Velopack 与 L1/L2/L3 分层安装、两步晋升与真机生命周期发版门禁，以及过程中犯过的错误。
+descriptionEn: "A retrospective on three core refactors from November–December 2026: long-task state machines and context compaction, Velopack with L1/L2/L3 layered installation, two-step release promotion with real-machine lifecycle gates, and the mistakes made along the way."
 tags:
   - 技术笔记
+tagsEn:
+  - Engineering
 ---
 
 过去两个月，我们在桌面端连续做了三块底层重构：长任务执行、安装与升级底座、发版流水线。这三块原本都靠补丁维持，改动一处业务或依赖，很容易在另一处冒出故障。本文按模块记录旧实现的问题、重构做法和对应 PR。

@@ -41,10 +41,13 @@ async function main() {
     const tags = Array.isArray(data.tags)
       ? data.tags.filter((tag) => typeof tag === "string")
       : [];
+    const tagsEn = Array.isArray(data.tagsEn)
+      ? data.tagsEn.filter((tag) => typeof tag === "string")
+      : undefined;
 
     const { html, headings } = await renderMarkdown(body);
 
-    content[slug] = {
+    const post = {
       title: data.title,
       date,
       description: typeof data.description === "string" ? data.description : "",
@@ -52,6 +55,17 @@ async function main() {
       html,
       headings,
     };
+    if (typeof data.titleEn === "string" && data.titleEn.trim()) {
+      post.titleEn = data.titleEn.trim();
+    }
+    if (typeof data.descriptionEn === "string" && data.descriptionEn.trim()) {
+      post.descriptionEn = data.descriptionEn.trim();
+    }
+    if (tagsEn && tagsEn.length > 0) {
+      post.tagsEn = tagsEn;
+    }
+
+    content[slug] = post;
   }
 
   await mkdir(dirname(outFile), { recursive: true });

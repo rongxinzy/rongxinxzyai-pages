@@ -1,9 +1,13 @@
 ---
 title: 聊天页流式输出修复：只用 delta，不读快照
+titleEn: "Fixing Chat Streaming: Consume Deltas Only, Ignore Snapshots"
 date: 2026-10-18
 description: Pi SDK 的 message_update 快照会跑在自身 delta 前面，旧管线从快照反推增量，结果是全文反复重发、自动重试多出气泡。记录原因、改法，以及用真实对话录制回放和变异测试做的验证。
+descriptionEn: Pi SDK message_update snapshots can run ahead of their own deltas; deriving increments from snapshots caused repeated full-text resends and duplicate retry bubbles. Covers the root cause, the delta-only fix, and verification via recorded replays and mutation tests.
 tags:
   - 技术笔记
+tagsEn:
+  - Engineering
 ---
 
 知远的对话由 Pi SDK 驱动。主进程接收 Pi 的事件，翻译成界面事件，经 IPC 发给渲染进程，渲染进程再写进 Redux 画成气泡。[PR #1127](https://github.com/rongxinzy/RongxinAI/pull/1127) 修了这条链路上的几个问题。这篇记录现象、原因、改法和验证方式。文中的数字都能用仓库里的回放夹具复现，方法见文末。

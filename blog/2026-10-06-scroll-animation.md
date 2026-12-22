@@ -1,9 +1,13 @@
 ---
 title: 官网滚动动画的三次重写：从「看起来对」到「测过才对」
+titleEn: "Three Rewrites of Our Scroll Animation: From Looking Right to Verified Smoothness"
 date: 2026-10-06
 description: 第二屏手牌翻页从 CSS scroll-timeline 迁到 GSAP ScrollTrigger，再接入 Lenis。记录基准测试方法、涩感的三个来源，以及可复用的验证清单。
+descriptionEn: Migrating the card-stack scroll section from CSS scroll-timeline to GSAP ScrollTrigger and Lenis. Covers the benchmark setup, three sources of scroll roughness, and a reusable verification checklist.
 tags:
   - 技术笔记
+tagsEn:
+  - Engineering
 ---
 
 官网第二屏是四张产品截图的手牌翻页：页面钉住，滚动依次把每张牌从扇形叠放转正。这屏重写了三次。第一次用 CSS scroll-timeline，第二次迁到 GSAP ScrollTrigger，第三次接 Lenis。每次重写都由一个具体的失败驱动，记下来备查。

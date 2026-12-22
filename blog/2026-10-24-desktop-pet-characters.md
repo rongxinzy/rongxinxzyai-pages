@@ -1,9 +1,13 @@
 ---
 title: 桌面伙伴增至七种官方形象
+titleEn: Seven Official Desktop Pet Characters
 date: 2026-10-24
 description: 保留小远，新增游栗、团团、绵绵、竹栗、云墨、麦小六款原创伙伴；通用设置可选官方形象，空闲时播放更长的观察、点头、伸展、庆祝、小憩序列。默认仍关闭，只读展示 Cowork 任务状态。
+descriptionEn: Joining Xiaoyuan are six new original companions — Youli, Tuantuan, Mianmian, Zhuli, Yunmo, and Maixiao. Pick any character in General settings with extended idle animations; stays off by default and reflects Cowork task status read-only.
 tags:
   - 产品
+tagsEn:
+  - Product
 ---
 
 桌面伙伴在 [PR #1327](https://github.com/rongxinzy/RongxinAI/pull/1327) 中扩展为**七种官方形象**。原有「小远」（白色雪鸮）保留；另增六款原创角色，每款含 12 个姿态。功能仍为可选：默认关闭，开启后只在桌面只读投影 Cowork 任务状态，不发起模型调用，也不是第二个 Agent。

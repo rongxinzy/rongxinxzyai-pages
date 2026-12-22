@@ -9,4 +9,5 @@ export type DocsPage = {
   description: string;
   html: string;
   headings: DocsHeading[];
+  alternateRoute?: string;
 };

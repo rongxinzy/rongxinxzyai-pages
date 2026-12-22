@@ -77,7 +77,7 @@ export async function collectSitemapUrls(distDir) {
     /** @type {SitemapUrl} */
     const entry = { loc };
 
-    const blogMatch = pathname.match(/^\/blog\/([^/]+)\/$/);
+    const blogMatch = pathname.match(/^\/(?:en\/)?blog\/([^/]+)\/$/);
     if (blogMatch) {
       const date = blogBySlug[blogMatch[1]]?.date;
       if (date) entry.lastmod = date;

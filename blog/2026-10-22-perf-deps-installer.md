@@ -1,9 +1,13 @@
 ---
 title: 更快、更新、更轻：知远智能体这一周的三项升级
+titleEn: "Faster, Newer, Lighter: Three Weekly Desktop Upgrades"
 date: 2026-10-22
 description: 安装包从 472.5 MB 降到 350.7 MB，升级安装从约 115 秒缩短到 50 秒，主线程卡顿从 1 秒压到 1 毫秒以内，Electron 也跨了 4 个大版本。
+descriptionEn: Installer size dropped from 472.5 MB to 350.7 MB, upgrade time fell from ~115s to 50s, main-thread stalls fell from 1s to under 1ms, and Electron moved forward by four major versions.
 tags:
   - 版本动态
+tagsEn:
+  - Release
 ---
 
 > 安装包从 472.5 MB 降到 350.7 MB，升级安装从约 115 秒缩短到 50 秒，主线程卡顿从 1 秒压到 1 毫秒以内，Electron 也跨了 4 个大版本。

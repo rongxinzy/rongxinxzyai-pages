@@ -57,42 +57,49 @@
         {
           "date": "2026-10-17",
           "text": "随包的模型网关二进制改为按锁定版本本地编译：Windows 上纳入代码签名，macOS 发布校验增加对网关签名与加固运行时的检查。",
+          "textEn": "The bundled model gateway binary is now compiled locally from a pinned revision: Windows builds sign it, and macOS release checks verify its code signature and hardened runtime.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1074",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "打 tag 发布前先编译并校验模型网关，再进入各平台打包，发布任务不再因缺少网关失败。",
+          "textEn": "Tag releases now compile and verify the model gateway before per-platform packaging starts, preventing release jobs from failing due to a missing binary.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1122",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "发版流程连续修补：beta 发布的冒烟检查改查本渠道的更新源；macOS 打包时 llama.cpp 的符号链接保持相对路径，签名不再失败；晋升稳定版时带上全部推理版本的更新元数据；Windows 上模型网关的签名顺序和签名环境也已修正。",
+          "textEn": "Release pipeline fixes: beta smoke checks now query the beta update channel; macOS packaging preserves relative symlinks for llama.cpp so signing succeeds; stable promotion carries update metadata for all inference variants; Windows model gateway signing order and environment are fixed.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1162",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "发布改为按平台分阶段：Windows、macOS、Linux 各自构建和发布，一个平台失败不会取消其他平台。Windows 三个版本共用一次编译和签名，再分别组装安装包。",
+          "textEn": "Releases now run in per-platform stages for Windows, macOS, and Linux so a failure on one platform does not cancel the others. The three Windows variants share one build and signing pass before assembling separate installers.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1167",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "发布流程连续修补：Windows 三个版本一次编译后分别签名、各自校验；发布附件按版本独立命名，不再互相覆盖；更新元数据校验只查本次发布的平台；签名更稳定，缓存命中减少构建时间。",
+          "textEn": "Release pipeline fixes: the three Windows variants build once, then sign and verify separately; release assets use distinct per-variant filenames so they do not overwrite each other; update metadata checks scope to the current platform; signing is more stable and cache hits cut build time.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1225",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "应用内更新改为下载完成、校验通过后才提示可升级，进度不再回跳，点击升级后的卡顿减少；静默安装与卸载更可靠，失败时给出可读原因。",
+          "textEn": "In-app updates now prompt to upgrade only after download and verification finish. Progress no longer jumps backward, UI stalls after clicking upgrade are reduced, and silent install/uninstall reports readable failure reasons.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1293",
           "done": true
         },
         {
           "date": "2026-10-23",
           "text": "Windows 上点击「重启更新」后改为无窗口静默安装，不再弹出原生安装向导，装完自动重启到新版本。",
+          "textEn": "Clicking \"Restart to update\" on Windows now runs a silent installation without opening the native setup wizard, then relaunches into the new version automatically.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1308",
           "done": true
         },
@@ -372,54 +379,63 @@
         {
           "date": "2026-10-17",
           "text": "安装包分成 lite、CPU、CUDA 三个版本：lite 不带 llama.cpp，CPU 版内置 CPU 与 Vulkan 运行时（macOS 为 Metal），CUDA 版面向 Windows 和 Linux x64。三个版本与打 tag 的 beta 发布共用同一套构建。",
+          "textEn": "Installers split into lite, CPU, and CUDA variants: lite omits llama.cpp, CPU bundles CPU and Vulkan runtimes (Metal on macOS), and CUDA targets Windows and Linux x64. All three share the same tagged beta build pipeline.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1117",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "llama.cpp 的管理、后端和 IPC 大文件按职责拆成小模块，行为不变。至此超过一千行的源文件已全部拆完，CI 也不再允许新增。",
+          "textEn": "Large llama.cpp management, backend, and IPC files were split into smaller single-purpose modules with no behavior change. All source files over 1,000 lines are now split, and CI blocks adding new ones.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1116",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "llama.cpp 着手从每模型独立进程收敛到统一路由模式：先落地按模型配置 GPU、按模型拆分日志与查询加载状态，现有运行方式暂不改变。",
+          "textEn": "Started converging llama.cpp from one process per model to a unified router mode: added per-model GPU settings, per-model log separation, and load-status queries while keeping existing runtime behavior unchanged.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1141",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "llama.cpp 默认改用统一路由模式加载模型：超过同时加载上限时按最久未用卸载空闲模型，正在使用的不动；应用退出时卸载全部模型并结束进程，不留后台进程占用显存。旧方式暂时保留作回退。",
+          "textEn": "llama.cpp now defaults to unified router mode: when concurrent models exceed the limit, idle models unload least-recently-used while active ones stay loaded. Exiting the app unloads all models and terminates the process so no background process holds VRAM. Legacy mode remains as a fallback.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1148",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "局域网访问改由内置模型网关提供：打开局域网开关会自动启动网关，不要求先开启统一模型管理；原有局域网令牌自动导入为网关密钥，老的局域网客户端不用改配置。",
+          "textEn": "LAN access is now served by the built-in model gateway: toggling LAN access starts the gateway automatically without requiring unified model management first. Existing LAN tokens import as gateway keys so older LAN clients need no config changes.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1151",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "修复本地推理上下文提示的中文乱码，本地模型不可用时的原因说明恢复可读。",
+          "textEn": "Fixed garbled Chinese text in local inference context notices so unavailable local model reasons render legibly.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1173",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "MoE 模型在自动模式下交给 llama.cpp 按显存自动安排专家层的放置；也可以按模型手动指定放到 CPU 的专家层数。",
+          "textEn": "In auto mode, MoE models now let llama.cpp place expert layers automatically based on available VRAM; users can also set the number of CPU-offloaded expert layers per model.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1221",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "模型选择器的「使用本地模型」能正确列出正在运行的本地模型，不再一直显示暂无可用；本地模型上下文不足的校验也随之生效。",
+          "textEn": "\"Use local model\" in the model selector now lists running local models instead of always showing none available, and local model context-length validation now applies.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1306",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "Windows GPU 版安装包内置双引擎本地推理运行时，本地推理页可浏览对应的模型目录（仅该版本提供）。",
+          "textEn": "The Windows GPU installer now bundles a dual-engine local inference runtime, and the Local Inference page lists its matching model catalog (available in that variant only).",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1319",
           "done": true
         },
@@ -545,42 +561,49 @@
         {
           "date": "2026-10-16",
           "text": "安装包不再携带本地令牌文件，打包后扫描包体，发现令牌、source map 或多余语言文件即失败。渲染器只保留一份代码高亮与图表库，包体更小。",
+          "textEn": "Installers no longer bundle local token files; post-packaging scans fail the build if tokens, source maps, or unused locale files are found. The renderer keeps a single syntax-highlighting and diagram library, trimming package size.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1051",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "删掉 28 个没有任何代码引用的依赖，shiki、esbuild 和 mermaid 各只保留一个版本。",
+          "textEn": "Removed 28 unreferenced dependencies and deduplicated shiki, esbuild, and mermaid to a single version each.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1052",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "CPU 和 CUDA 版的 Windows 安装包补齐完整的本地推理运行时，修复 CUDA 版全新安装失败、自动更新后可能丢失推理运行时的问题。安装包体积改为只记录、不设上限，组件完整性和签名校验仍会拦住有问题的发布。",
+          "textEn": "Restored the complete local inference runtime in Windows CPU and CUDA installers, fixing fresh CUDA install failures and missing runtimes after auto-updates. Installer size is now logged without a hard cap while component integrity and signature checks continue gating releases.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1189",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "安装或更新中途被打断后不再丢失自定义安装位置，下次安装仍会装回原目录（之前会悄悄装回 C 盘默认目录）。",
+          "textEn": "An interrupted install or update no longer loses a custom install directory; the next run installs back to the chosen folder instead of falling back to the default C: path.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1230",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "安装器窗口按屏幕可用空间自适应，小分辨率的笔记本上不再被裁掉内容、页面内出现滚动条。",
+          "textEn": "The installer window now adapts to available screen space so smaller laptop displays no longer clip content or show inner scrollbars.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1302",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "安装进度条只增不减，不再出现 100% 又回到 0%；安装路径完整换行显示；卸载和升级时旧版本缓存清理更可靠，不再残留半删的目录。",
+          "textEn": "Install progress now increases monotonically without resetting from 100% back to 0%, long install paths wrap cleanly, and uninstall/upgrade cleans old caches without leaving partial directories behind.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1301",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "技能自带的运行环境只内置常用办公与文档核心，安装包明显变小；不常用的大依赖改为首次使用时按需安装，较大的会先向用户确认。",
+          "textEn": "Bundled skill runtimes now include only core office and document tools, cutting installer size. Infrequently used heavy dependencies install on first use, prompting for confirmation when large.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1300",
           "done": true
         },
@@ -615,72 +638,84 @@
         {
           "date": "2026-10-16",
           "text": "界面文案不再出现内部运行时名称，模型设置与本机管理入口统一改称「模型服务」。",
+          "textEn": "Removed internal runtime names from UI copy; model settings and local management entries now use \"Model Service\" consistently.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1033",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "聊天预检与实际调用改用同一个模型来源，统一服务解析失败时直接报错，不再回退旧的供应商配置。",
+          "textEn": "Chat preflight checks and actual invocations now read from the same model source; unified service resolution failures report an error directly instead of falling back to legacy provider configs.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1036",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "Chat、Work 和编程会话改为只从统一模型服务解析模型，模型探测改为向模型网关发一条 1 token 请求。服务未开启时，任务直接提示先在设置里启用并选择默认模型。",
+          "textEn": "Chat, Work, and Coding sessions now resolve models exclusively through the unified model service, and model probing sends a 1-token request to the gateway. When the service is off, tasks prompt to enable it and pick a default model in Settings.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1059",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "统一模型服务新增外部编程工具的接入与断开：接入时把工具的模型调用改走网关，断开后恢复原配置，应用启动时自动重新套用。",
+          "textEn": "Added connect and disconnect controls for external coding tools in the unified model service: connecting routes their model calls through the gateway, disconnecting restores their original config, and app startup reapplies active connections.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1118",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "删掉已没有界面入口的按提供商 API 配置通道和对应密钥文件读写，模型设置只保留统一网关。",
+          "textEn": "Removed legacy per-provider API config channels and key-file I/O that no longer had UI entry points; model settings now use the unified gateway only.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1070",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "设置页重做：模型服务与网关管理并入应用内设置，改动即时保存；模型页按服务、提供商、模型等分段重排，外部编程工具接入改为独立分段并补上确认。",
+          "textEn": "Redesigned Settings: model service and gateway management moved into in-app Settings with instant saving; the Models page is grouped into Service, Providers, and Models sections, with external coding tool connections in a separate section with confirmation.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1126",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "「添加渠道」的常用预设恢复到 15 个，中英文名称统一，各家地址与默认模型按官方文档更新；新增 MiniMax、小米 MiMo、阶跃星辰三个套餐预设，与按量计费预设分开，需要使用各自套餐专用的 Key。",
+          "textEn": "Restored 15 common provider presets under \"Add channel\" with unified Chinese/English names and updated endpoints and default models from official docs. Added dedicated plan presets for MiniMax, Xiaomi MiMo, and StepFun, separate from pay-as-you-go presets and requiring plan-specific keys.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1177",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "模型服务设置新增路由分组和用量页面，可编辑分组成员、查看调用记录、配额和预算；渠道页恢复显示模型列表与密钥状态。",
+          "textEn": "Added Routing Groups and Usage pages to Model Service settings for editing group members and inspecting request logs, quotas, and budgets; the Channels page again shows model lists and key status.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1255",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "编辑渠道时保留原有密钥和已选模型，只改名称或地址不会再把密钥清空；免密的局域网服务可以重新正常添加。",
+          "textEn": "Editing a channel now preserves its existing API key and selected models when only changing the name or URL; passwordless LAN services can be added again.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1281",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "清理模型服务界面：删掉设置里多余的「关于」页，只保留应用本身的关于页；界面和报错不再出现内部组件名称，编程页外部 Agent 标签不再显示原始文案键。",
+          "textEn": "Cleaned up the Model Service UI: removed the redundant About tab in Settings to keep only the app About page, removed internal component names from UI and error messages, and fixed raw i18n keys on external agent tabs in Coding mode.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1286",
           "done": true
         },
         {
           "date": "2026-10-21",
           "text": "添加或编辑模型服务商时，测试连通后自动填入发现的模型；已手动改过的模型列表可选择全部替换、追加或保留。模型以标签形式展示，可设为主力或回退，未填密钥时给出提示。",
+          "textEn": "Testing connectivity when adding or editing a provider now auto-fills discovered models, with options to replace, append, or keep a manually edited list. Models display as tags that can be marked primary or fallback, with a prompt when the key is missing.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1292",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "模型设置从多个标签收为 3 个：服务商与模型、路由与用量、高级；填密钥、浏览模型、切换默认模型不用来回翻页。编程页可直接管理本地智能体工具的接入与状态。",
+          "textEn": "Consolidated Model Settings into three tabs — Providers & Models, Routing & Usage, and Advanced — so entering keys, browsing models, and switching defaults take fewer clicks. The Coding page now manages local agent tool connections directly.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1298",
           "done": true
         },
@@ -757,156 +792,182 @@
         {
           "date": "2026-10-16",
           "text": "临时会话转正时保留输入草稿和附件，长会话导出不再截断；工具输入输出加行数和字数上限，大结果不再卡住界面。",
+          "textEn": "Promoting a temporary session now keeps the input draft and attachments, and long session exports no longer truncate. Tool input/output now enforces line and character caps so large results do not freeze the UI.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1017",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "活动页重排：状态筛选改为分段标签并显示各来源数量，活动行改用卡片布局、按日期分组。",
+          "textEn": "Reorganized the Activity page: status filters switched to segmented tabs with per-source counts, and activity rows moved to date-grouped cards.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1029",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "流中断自动续跑后保留会话的审批模式，「全部允许」不再退化为逐条询问；分页恢复不可用时回退旧的全量读取，历史不再丢。",
+          "textEn": "Auto-resuming after a stream interruption now preserves the session approval mode so \"Allow all\" does not fall back to per-action prompts. When paginated restore is unavailable, it falls back to full reads so history is not lost.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1031",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "用户指定工作区外的输出位置时，产物按外部交付物验收，文件与哈希校验不变；中间产物仍须留在工作区。",
+          "textEn": "When a user specifies an output path outside the workspace, outputs are verified as external deliverables with the same file and hash checks; intermediate files still stay inside the workspace.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1028",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "移除旧的两套记忆实现，升级时顺带清掉遗留数据表；现行记忆功能不变。",
+          "textEn": "Removed two legacy memory implementations and dropped their leftover tables during upgrade; current memory behavior is unchanged.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1061",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "会话运行时依赖升级到 1.3.0，跟进上游在模型供应商、重试和会话恢复方面的修复。",
+          "textEn": "Upgraded the session runtime dependency to 1.3.0, picking up upstream fixes for model providers, retries, and session recovery.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1058",
           "done": true
         },
         {
           "date": "2026-10-16",
           "text": "删掉与运行时自带重试重复的流中断看门狗和 15 秒兜底完成，会话只在运行时确认结束后才算完成。",
+          "textEn": "Removed the duplicate stream-stall watchdog and 15-second fallback completion that overlapped with runtime retries; sessions now complete only when the runtime confirms completion.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1063",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "会话的流式回复改为增量传输、增量渲染，不再随输出变长整段重发全文。",
+          "textEn": "Switched chat streaming to incremental transport and incremental rendering instead of resending full message text as responses grow.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1119",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "用户明确要求保存的记忆直接落库，不再被自动抽取的「不够持久」判定挡住。",
+          "textEn": "Memories that users explicitly ask to save now write directly to storage instead of being filtered out by automatic durability checks.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1071",
           "done": true
         },
         {
           "date": "2026-10-17",
           "text": "修正显式保存的记忆在召回时被过滤掉的问题，注入的上下文不再为空。",
+          "textEn": "Fixed explicitly saved memories being filtered out during recall so injected context is no longer empty.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1073",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "流式中被删除的回复不再残留成多余气泡，也不再触发多余的重新同步；自动重试气泡与工具调用显示的同步问题一并修正。",
+          "textEn": "Deleted streaming replies no longer leave stray bubbles or trigger redundant resyncs; fixed sync issues for auto-retry bubbles and tool-call displays.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1127",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "制品改为在事件发生时登记到统一账本，文件编辑和命令生成的文件也能被识别；任务交付与编程模式共用同一套结果，历史会话的制品保留，编程页只在声明交付物时自动打开面板。",
+          "textEn": "Artifacts are now recorded in a unified ledger at event time so files from edits and commands are tracked too. Task deliverables and Coding mode share the same ledger, historical artifacts are preserved, and the Coding page opens the panel only when deliverables are declared.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1131",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "聊天里的本地文件路径改由主进程按文件系统核实，只有真实存在的路径才可点击；正文里的裸文件名不再自动变成链接。",
+          "textEn": "Local file paths in chat are now verified against the filesystem by the main process so only existing paths are clickable; bare filenames in body text no longer auto-link.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1135",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "定时任务的下次运行时间修正：跨夏令时不再偏一小时，支持带星期、月份缩写的表达式。",
+          "textEn": "Fixed scheduled task next-run calculation: daylight saving transitions no longer shift by one hour, and expressions with weekday or month abbreviations are now supported.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1138",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "会话在重启、回收或切换模型后改为打开落盘的会话文件、只补发新消息，不再把历史压成一段文本塞进提示词，工具调用与图片在恢复后保留。",
+          "textEn": "After restart, reclamation, or model switching, sessions now reopen the saved session file and send only new messages instead of compressing history into a prompt block, preserving tool calls and images.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1140",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "聊天窗口的滚动改由一处统一控制，流式输出时页面不再来回抖动；输出过程中向上滚动会停在原地，不再被拉回底部。",
+          "textEn": "Unified chat scroll handling in one controller so streaming no longer jitters; scrolling up during output stays in place instead of snapping back to the bottom.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1142",
           "done": true
         },
         {
           "date": "2026-10-18",
           "text": "制品、技能文档、活动记录等处的只读 Markdown 统一为一套渲染和代码高亮，样式与行为一致，多余的渲染依赖一并移除。",
+          "textEn": "Unified read-only Markdown rendering and syntax highlighting across artifacts, skill docs, and activity logs for consistent styling and behavior, and removed duplicate rendering dependencies.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1143",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "聊天滚动区关闭浏览器的滚动锚定：流式输出时代码块异步高亮完成，视图不再被顶起，也不会因此停止跟随最新输出。",
+          "textEn": "Disabled browser scroll anchoring in the chat scroll container so asynchronous code-block highlighting during streaming no longer shifts the viewport upward or breaks auto-follow.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1149",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "定时任务改由应用主进程计时，界面显示的下次运行时间与实际触发一致；后台消息服务没启动或正在重启时，本地定时任务照常触发。应用退出时会话状态直接落为空闲，残留的「运行中」记录不再卡住工作区迁移。",
+          "textEn": "Moved scheduled task timers to the main process so displayed next-run times match actual triggers, and local schedules fire even when background messaging services are stopped or restarting. App exit now resets session state to idle so stale \"running\" records do not block workspace migration.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1193",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "新增桌面伙伴「小远」，默认关闭，可在通用设置开启；点击角色可直达待处理任务，支持免打扰与应用全屏时自动隐藏。",
+          "textEn": "Added the optional desktop companion \"Xiaoyuan\" (off by default, toggleable in General settings). Clicking it jumps to pending tasks, with Do Not Disturb and fullscreen auto-hide support.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1170",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "编程模式流式回复改为增量渲染，长回复不再逐字整段重解析，输出更流畅；回复中的本地文件路径可点击打开。",
+          "textEn": "Switched Coding mode streaming replies to incremental rendering so long responses no longer re-parse the full text on each token; local file paths in replies are now clickable.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1282",
           "done": true
         },
         {
           "date": "2026-10-21",
           "text": "界面外观整体重做：中性灰阶为主，字号与控件尺寸统一，明暗主题成套；品牌蓝只出现在主操作上，主界面和各功能页面同步更新。",
+          "textEn": "Refreshed the overall UI visual system: neutral grayscale palette, unified type and control scales, paired light and dark themes, and brand blue reserved for primary actions across the main window and feature views.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1291",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "通用设置文案更通俗：去掉面向用户的内部桥接开关，「防止休眠」等说法改为更直白的描述并补充说明，术语更清楚。",
+          "textEn": "Clarified General settings copy: removed user-facing internal bridge toggles and replaced terms like \"prevent sleep\" with plain descriptions and helper notes.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1297",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "桌面伙伴扩展为七种官方形象：保留小远，新增游栗、团团、绵绵、竹栗、云墨、麦小；通用设置可选形象并自动保存，空闲时播放更长的观察、点头、伸展、庆祝、小憩序列。",
+          "textEn": "Expanded desktop pets to seven official characters — keeping Xiaoyuan and adding Youli, Tuantuan, Mianmian, Zhuli, Yunmo, and Maixiao — selectable in General settings with longer idle look, nod, stretch, celebrate, and nap sequences.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1327",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "桌面伙伴待机时更鲜活：偶尔侧看、点头、慢走漫游，任务状态用头顶气泡提示；单击有开心反馈，右键可点播小动作，偶尔还会用本地短句碎碎念，漫游与碎碎念均可在设置关闭。",
+          "textEn": "Added livelier idle behavior for desktop pets: occasional glances, nods, slow roaming, and overhead task-status bubbles; single-click plays a happy reaction, right-click triggers actions, and occasional local quips appear (roaming and quips can be turned off in Settings).",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1320",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "界面交互与可读性打磨：发送键、模板卡等动效更安静，自动化弹窗改为单一滚动区、标题和操作始终可见；修正深色模式文字对比度，首页快捷动作按窗口宽度自适应排列，不再孤立换行。",
+          "textEn": "Polished UI interactions and readability: calmer motion on send buttons and template cards, single-scroll automation dialogs with pinned headers and actions, improved dark-mode text contrast, and responsive home quick-action wrapping.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1324",
           "done": true
         },
@@ -1130,30 +1191,35 @@
         {
           "date": "2026-10-17",
           "text": "专家页拆成专家、技能、连接器三部分，支持创建自定义专家并绑定系统提示词、技能与连接器，连接器可粘贴或上传 JSON 导入。会话启动时自动装载专家绑定的技能，只启用其绑定的连接器。",
+          "textEn": "Split the Experts page into Experts, Skills, and Connectors. Users can create custom experts bound to system prompts, skills, and connectors, and import connectors via pasted or uploaded JSON. Sessions auto-load bound skills and enable only bound connectors.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1038",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "办公技能新增本地 OCR，可直接识别图片和扫描版 PDF 里的文字；Word 文档处理自带离线运行时，干净电脑上也能直接使用。",
+          "textEn": "Added local OCR to office skills for reading text from images and scanned PDFs, and bundled an offline runtime for Word document processing so it works on clean machines.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1300",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "内置专家头像和自定义专家的图标、配色整体换新风格，并清理掉过时的内置技能引用。",
+          "textEn": "Updated built-in expert avatars and custom expert icons/palettes to a unified style and removed obsolete built-in skill references.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1299",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "内置技能清单清理：移除没有对应文件的幽灵配置，补齐专家引用的技能，并保证正式安装包里专家绑定的技能也能装进会话。本地连接器目录同步整理：GitLab 改用官方接口，Excel 与文件访问须先指定授权目录。",
+          "textEn": "Cleaned up the built-in skill manifest: removed phantom entries without backing files, restored missing expert-referenced skills, and ensured release installers load expert-bound skills into sessions. Updated local connectors so GitLab uses the official API and Excel/file access requires authorized directories.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1328",
           "done": true
         },
         {
           "date": "2026-10-25",
           "text": "内置与自定义专家、技能的头像统一为柔和可爱风格，连接器分类占位图也保持同一风格。",
+          "textEn": "Unified built-in and custom expert/skill avatars and connector category placeholders into a consistent soft visual style.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1330",
           "done": true
         },
@@ -1209,60 +1275,70 @@
         {
           "date": "2026-10-18",
           "text": "本地数据库改为带版本号的事务式迁移，失败的步骤会回滚并报错，不再被静默跳过；初始化失败时弹出错误提示，不再留下没有窗口的进程。",
+          "textEn": "Switched the local database to versioned transactional migrations so failed steps roll back and report errors instead of being silently skipped; startup failures now show an error dialog instead of leaving a windowless process.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1137",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "技能依赖安装和系统路径探测改为异步执行，安装依赖时主窗口不再被卡住（此前最长可达两分钟）。",
+          "textEn": "Moved skill dependency installation and system path probing to asynchronous execution so installing dependencies no longer freezes the main window (previously up to two minutes).",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1165",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "删除几层没有用户入口的旧代码，包括已停用的模型分诊；聊天渠道里的提醒改由智能体自带的定时任务工具创建，不再先做关键词匹配再额外调用一次模型。",
+          "textEn": "Removed several layers of unused legacy code, including deprecated model triage; chat-channel reminders now use the agent built-in scheduler tool instead of keyword matching plus an extra model call.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1166",
           "done": true
         },
         {
           "date": "2026-10-19",
           "text": "流式输出链路收敛：长回复期间的数据库写入减少约九成，渲染端收到内容立即应用、每帧合并刷新一次；几套重叠的断流恢复机制合并为一条，切回窗口时不再整段重载会话。",
+          "textEn": "Streamlined the streaming pipeline: cut database writes during long replies by ~90%, applied renderer updates immediately with per-frame batched flushes, and merged overlapping disconnect-recovery paths into one so switching back to the window no longer reloads the whole session.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1190",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "主线程卡顿治理：技能安全扫描、数据库备份校验与哈希、办公文件校验移到后台执行，环境探测全面异步化，安装技能或处理大文件时界面不再被卡住。",
+          "textEn": "Eliminated main-thread stalls by moving skill security scans, database backup checks and hashing, and office file validation to background threads and making environment probing fully async.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1241",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "日志导出自动附带系统与硬件诊断信息（系统版本、CPU、内存、显卡等），网络报错展开底层原因；超大工具输出改为安全截断，不再中断会话。",
+          "textEn": "Log exports now attach system and hardware diagnostics (OS version, CPU, RAM, GPU), network errors expand their underlying cause, and oversized tool outputs truncate safely instead of aborting the session.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1184",
           "done": true
         },
         {
           "date": "2026-10-20",
           "text": "工作区 Python 改用安装包自带的运行时，首次使用不再额外下载。",
+          "textEn": "Workspace Python now uses the runtime bundled in the installer instead of downloading one on first use.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1198",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "底层智能体执行引擎与桌面运行环境升级；异常消息内容和上下文溢出时更不易中断，开机自启设置同步适配。",
+          "textEn": "Upgraded the underlying agent execution engine and desktop runtime; improved resilience against malformed message payloads and context overflow, and updated launch-at-login handling.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1296",
           "done": true
         },
         {
           "date": "2026-10-22",
           "text": "修复残留的开始菜单快捷方式抢走任务栏图标和名称的问题：启动时自动清理失效快捷方式，任务栏恢复显示正确的图标与名称。",
+          "textEn": "Fixed stale Start Menu shortcuts hijacking the Windows taskbar icon and app name by cleaning up invalid shortcuts on startup.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1307",
           "done": true
         },
         {
           "date": "2026-10-24",
           "text": "流式回复渲染继续减负：只处理新增文本、稳定段落批量提交，超长回复时的渲染开销明显下降；输入和切换页面时的重复刷新减少，界面交互更跟手。",
+          "textEn": "Reduced streaming render overhead further by processing only newly appended text and committing stable paragraphs in batches, and cut redundant re-renders during typing and tab switching.",
           "url": "https://github.com/rongxinzy/RongxinAI/pull/1331",
           "done": true
         },

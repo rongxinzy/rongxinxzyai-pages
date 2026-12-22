@@ -164,7 +164,11 @@ export function Header({
       href: en ? "/en/docs/" : "/docs/",
       current: currentSection === "docs",
     },
-    { label: copy.navBlog, href: "/blog/", current: currentSection === "blog" },
+    {
+      label: copy.navBlog,
+      href: en ? "/en/blog/" : "/blog/",
+      current: currentSection === "blog",
+    },
   ];
 
   const downloadClass =

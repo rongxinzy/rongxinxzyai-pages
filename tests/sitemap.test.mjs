@@ -39,6 +39,8 @@ test("build output includes a valid sitemap and robots.txt", async () => {
     "/en/docs/",
     "/blog/",
     "/blog/2026-10-05-blog-launch/",
+    "/en/blog/",
+    "/en/blog/2026-10-05-blog-launch/",
   ]) {
     assert.ok(locs.has(pathnameToLoc(path)), `missing ${path}`);
   }
