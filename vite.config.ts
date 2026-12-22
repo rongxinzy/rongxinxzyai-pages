@@ -20,7 +20,9 @@ function spaDevRewrite(): Plugin {
           req.url = "/docs.html";
         } else if (
           path === "/blog" ||
-          (path.startsWith("/blog/") && path !== "/blog.html")
+          (path.startsWith("/blog/") && path !== "/blog.html") ||
+          path === "/en/blog" ||
+          path.startsWith("/en/blog/")
         ) {
           req.url = "/blog.html";
         }

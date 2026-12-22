@@ -1,9 +1,13 @@
 ---
 title: 对话里的制品识别：从事后解析消息到事件发生时记账
+titleEn: "Artifact Tracking in Conversations: From Message Parsing to Event-Time Ledgering"
 date: 2026-10-18
 description: 知远过去靠反复解析消息日志来猜 Agent 产出了哪些文件，规则散在五处，补丁越打越多。记录旧架构的问题、来回修改的经过、主流产品的做法，以及改成主进程事件时记账之后的真实改动量。
+descriptionEn: Seriya previously parsed message logs after the fact to infer generated files across five separate code paths. Covers the old architecture's failure modes, how comparable tools handle artifacts, and moving to a unified main-process ledger recorded at event time.
 tags:
   - 技术笔记
+tagsEn:
+  - Engineering
 ---
 
 知远的 Agent 在对话里会产出文件：网页、文档、表格、图片。我们把这些文件叫制品，界面上显示为回答下方的卡片和右侧的预览面板。判断"这一轮产出了哪些文件"这件事，旧架构是在事后把消息日志拿出来反复解析，从里面猜。规则散在五处，持久化索引的版本号升到 8，相关的修复做了好几轮。这次改成在事件发生时记账：工具事件一到，主进程就把文件登记进一张 SQLite 表，界面只负责展示这张表。改动分三个 PR 合入：[#1131](https://github.com/rongxinzy/RongxinAI/pull/1131)、[#1132](https://github.com/rongxinzy/RongxinAI/pull/1132)、[#1134](https://github.com/rongxinzy/RongxinAI/pull/1134)。文中的行数都来自这三个 PR 的 diff 统计。

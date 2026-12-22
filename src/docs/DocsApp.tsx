@@ -429,7 +429,10 @@ export function DocsApp() {
           page="home"
           copy={copy}
           currentSection="docs"
-          alternateHref={docsHref(page ? route : "", locale === "en" ? "zh" : "en")}
+          alternateHref={docsHref(
+            page ? (page.alternateRoute ?? route) : "",
+            locale === "en" ? "zh" : "en",
+          )}
         />
         <div className="mx-auto w-full max-w-7xl flex-1 px-5 pb-20 pt-24">
           <div className="mb-6 lg:hidden">

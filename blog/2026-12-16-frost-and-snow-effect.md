@@ -1,9 +1,13 @@
 ---
 title: 霜雪效果的实现：双画布落雪、高度场积雪与羽状窗霜
+titleEn: "Building the Frost and Snow Effect: Dual-Canvas Snowfall, Height-Field Drift, and Feathered Window Frost"
 date: 2026-12-16
 description: 拆解知远桌面端霜雪氛围的实现方式：用双 Canvas 分离动态落雪与静态窗霜、一维高度场模拟输入框顶缘积雪与按键震落、固定种子绘制羽状冰晶，以及同源算法在安装启动卡片上的复用。
+descriptionEn: "How the desktop frost-and-snow theme works: dual canvases separating falling snow from static window frost, a 1D height field for snow accumulation and keypress shedding along the input edge, seeded ice-crystal growth, and reusing the algorithm on the installer splash card."
 tags:
   - 技术笔记
+tagsEn:
+  - Engineering
 ---
 
 知远桌面端的 Quiet Winter 主题在会话输入框周围加了一层霜雪氛围：细雪在输入框上方缓缓落下，顶缘逐渐积出薄雪；积雪变厚后，输入框右上角与左下角结出羽状窗霜；开始打字时，积雪被震散、窗霜随之退去。

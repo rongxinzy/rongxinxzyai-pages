@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 import { cn } from "../lib/utils";
 import "./desktop-pet-gallery.css";
 
-const BLOG_CHARACTERS = "/blog/2026-10-24-desktop-pet-characters/";
+const BLOG_CHARACTERS_SLUG = "2026-10-24-desktop-pet-characters";
 
 export function DesktopPetGallery({
   copy,
@@ -77,7 +77,11 @@ export function DesktopPetGallery({
             </p>
 
             <a
-              href={BLOG_CHARACTERS}
+              href={
+                locale === "en"
+                  ? `/en/blog/${BLOG_CHARACTERS_SLUG}/`
+                  : `/blog/${BLOG_CHARACTERS_SLUG}/`
+              }
               className="group mt-4 inline-flex items-center gap-1.5 text-caption font-medium text-accent transition-colors hover:text-ink"
             >
               <span>{copy.petsBlogLink}</span>
