@@ -27,6 +27,30 @@ export function pathnameToLoc(pathname) {
   return new URL(pathname, SITE_URL).href;
 }
 
+const EXCLUDED_PATH_PREFIXES = ["/client-demo/"];
+
+/**
+ * @param {string} pathname
+ */
+function isExcludedPathname(pathname) {
+  return EXCLUDED_PATH_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(prefix),
+  );
+}
+
+/**
+ * @param {string} html
+ */
+function hasNoindexMeta(html) {
+  const metaTags = html.match(/<meta\s+[^>]*>/gi) ?? [];
+  return metaTags.some((tag) => {
+    const isRobots = /\bname\s*=\s*["']robots["']/i.test(tag);
+    if (!isRobots) return false;
+    const contentMatch = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    return Boolean(contentMatch && /\bnoindex\b/i.test(contentMatch[1]));
+  });
+}
+
 /**
  * @param {string} distDir
  * @returns {Promise<SitemapUrl[]>}
@@ -45,6 +69,10 @@ export async function collectSitemapUrls(distDir) {
   await walk(distDir, async (filePath) => {
     if (!filePath.endsWith("/index.html") && !filePath.endsWith("\\index.html")) return;
     const pathname = distIndexToPathname(filePath, distDir);
+    if (isExcludedPathname(pathname)) return;
+    const html = await readFile(filePath, "utf8");
+    if (hasNoindexMeta(html)) return;
+
     const loc = pathnameToLoc(pathname);
     /** @type {SitemapUrl} */
     const entry = { loc };

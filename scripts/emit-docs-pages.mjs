@@ -18,9 +18,12 @@ const LOCALES = [
     hrefLang: "zh-CN",
     defaultTitle: "知远智能体文档",
     defaultDescription: "知远智能体的安装、使用与开发说明。",
+    homeLead: "安装知远、配置模型、创建任务。",
     siteName: "知远",
     pathPrefix: "/docs/",
     alternatePrefix: "/en/docs/",
+    ogImage: `${SITE_URL}/product/zhiyuan-workspace.png`,
+    ogImageAlt: "知远桌面工作台界面",
   },
   {
     contentFile: "content-en.json",
@@ -30,18 +33,41 @@ const LOCALES = [
     defaultTitle: "Seriya Docs",
     defaultDescription:
       "Install, use, and develop with Seriya, powered by open-source RongxinAI (ZhiYuan Agent) — desktop AI agent with cloud APIs on macOS and Windows and local llama.cpp GGUF inference on Windows CUDA.",
+    homeLead: "Install Seriya, set up models, and create tasks.",
     siteName: "Seriya",
     pathPrefix: "/en/docs/",
     alternatePrefix: "/docs/",
+    ogImage: `${SITE_URL}/product/zhiyuan-workspace-en.png`,
+    ogImageAlt: "Seriya desktop AI workspace",
   },
 ];
 
 const escapeHtml = (value) =>
-  value
+  String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+
+const serializeJsonLd = (data) =>
+  JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+
+const DOCS_STATIC_SHELL_STYLE = `<style>
+      html, body { margin: 0; background: #ffffff; }
+      .docs-static-shell { min-height: 100vh; max-width: 820px; margin: 0 auto; padding: 80px 24px; box-sizing: border-box; color: #0c1222; font: 16px/1.7 "Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .docs-static-shell h1 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; line-height: 1.2; font-weight: 600; }
+      .docs-static-shell h2 { margin: 32px 0 12px; font-size: 22px; line-height: 1.3; font-weight: 600; }
+      .docs-static-shell h3 { margin: 24px 0 8px; font-size: 18px; line-height: 1.4; font-weight: 600; }
+      .docs-static-shell p, .docs-static-shell li { color: #374151; }
+      .docs-static-shell a { color: #0c1222; text-decoration: underline; }
+      .docs-static-shell pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; background: #f6f8fa; font: 13px/1.6 "JetBrains Mono Variable", monospace; }
+      .docs-static-shell img { max-width: 100%; height: auto; }
+      .docs-static-shell ul, .docs-static-shell ol { padding-left: 1.4em; }
+    </style>`;
 
 const ZHIYUAN_FAVICONS = `<link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -53,7 +79,7 @@ const SERIYA_FAVICONS = `<link rel="icon" type="image/png" sizes="32x32" href="/
 
 function withLocaleFavicons(html, lang) {
   const favicons = lang === "en" ? SERIYA_FAVICONS : ZHIYUAN_FAVICONS;
-  return html.replace(ZHIYUAN_FAVICONS, favicons);
+  return html.replace(ZHIYUAN_FAVICONS, () => favicons);
 }
 
 function absoluteUrl(pathname) {
@@ -79,10 +105,6 @@ function buildHeadExtras({
 }) {
   const canonical = absoluteUrl(canonicalPath);
   const alternate = absoluteUrl(alternatePath);
-  const ogImage =
-    locale.lang === "en"
-      ? `${SITE_URL}/brand/seriya-owl-scarf-logo.jpg`
-      : `${SITE_URL}/product/zhiyuan-workspace.png`;
   const lines = [
     `<link rel="canonical" href="${canonical}" />`,
     `<link rel="alternate" hreflang="${locale.hrefLang}" href="${canonical}" />`,
@@ -94,12 +116,14 @@ function buildHeadExtras({
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image" content="${locale.ogImage}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(locale.ogImageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-    `<meta name="twitter:image" content="${ogImage}" />`,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    `<meta name="twitter:image" content="${locale.ogImage}" />`,
+    `<script type="application/ld+json">${serializeJsonLd(jsonLd)}</script>`,
+    DOCS_STATIC_SHELL_STYLE,
   ];
   return lines.join("\n    ");
 }
@@ -164,20 +188,56 @@ function buildJsonLd({ title, description, canonicalPath, locale, page, route })
   };
 }
 
-function applyShell(html, { title, description, headExtras }) {
+function renderDocStaticBody(page) {
+  const bodyHtml = /<h1[\s>]/i.test(page.html)
+    ? page.html
+    : `<h1>${escapeHtml(page.title)}</h1>\n${page.html}`;
+  return `<main class="docs-static-shell" aria-label="${escapeHtml(page.title)}">
+        <article class="docs-prose">
+          ${bodyHtml}
+        </article>
+      </main>`;
+}
+
+function renderDocsIndexStaticBody(content, locale) {
+  const items = Object.entries(content)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([route, page]) => {
+      const href = docPathname(route, locale.pathPrefix);
+      const desc = page.description ? ` — ${escapeHtml(page.description)}` : "";
+      return `<li><a href="${escapeHtml(href)}">${escapeHtml(page.title)}</a>${desc}</li>`;
+    })
+    .join("\n          ");
+
+  return `<main class="docs-static-shell" aria-label="${escapeHtml(locale.defaultTitle)}">
+        <h1>${escapeHtml(locale.defaultTitle)}</h1>
+        <p>${escapeHtml(locale.homeLead)}</p>
+        <nav aria-label="${escapeHtml(locale.defaultTitle)}">
+          <ul>
+          ${items}
+          </ul>
+        </nav>
+      </main>`;
+}
+
+function applyShell(html, { title, description, headExtras, rootHtml }) {
+  if (!html.includes('<div id="root"></div>')) {
+    throw new Error('docs: shell HTML is missing <div id="root"></div>');
+  }
   return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*" \/>/,
-      `<meta name="description" content="${escapeHtml(description)}" />`,
+      () => `<meta name="description" content="${escapeHtml(description)}" />`,
     )
-    .replace("</head>", `    ${headExtras}\n  </head>`);
+    .replace("</head>", () => `    ${headExtras}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${rootHtml}</div>`);
 }
 
 async function emitLocale(shell, locale) {
   const content = JSON.parse(await readFile(join(generatedDir, locale.contentFile), "utf8"));
   const localeShell = withLocaleFavicons(
-    shell.replace(/<html lang="[^"]*">/, `<html lang="${locale.lang}">`),
+    shell.replace(/<html lang="[^"]*">/, () => `<html lang="${locale.lang}">`),
     locale.lang === "en" ? "en" : "zh",
   );
 
@@ -206,6 +266,7 @@ async function emitLocale(shell, locale) {
       title: docTitle,
       description,
       headExtras,
+      rootHtml: renderDocStaticBody(page),
     });
     const outFile = join(distDir, locale.outDir, route, "index.html");
     await mkdir(dirname(outFile), { recursive: true });
@@ -233,6 +294,7 @@ async function emitLocale(shell, locale) {
     title: locale.defaultTitle,
     description: locale.defaultDescription,
     headExtras: homeHeadExtras,
+    rootHtml: renderDocsIndexStaticBody(content, locale),
   });
   const homeFile = join(distDir, locale.outDir, "index.html");
   await mkdir(dirname(homeFile), { recursive: true });
