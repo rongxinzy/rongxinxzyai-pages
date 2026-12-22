@@ -15,6 +15,7 @@ import { BackgroundBeams } from "../effects/BackgroundBeams";
 import { SmoothScroll } from "../effects/SmoothScroll";
 import { SectionHead } from "./SectionHead";
 import { GitHubStarButton } from "../shared/GitHubStarButton";
+import { trackOutboundCta } from "../shared/analytics";
 
 const PLATFORM_ICONS = ["laptop", "monitor"] as const;
 
@@ -109,6 +110,7 @@ export function Home({
             </MovingBorderButton>
             <a
               href="#workbench"
+              onClick={() => trackOutboundCta("live_demo", locale)}
               className="inline-flex items-center gap-2 rounded-full border border-hairline bg-ground/75 px-7 py-3.5 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/30 hover:bg-surface"
             >
               <Icon name="play" size={15} />
@@ -145,6 +147,7 @@ export function Home({
             </div>
             <a
               href="#workbench"
+              onClick={() => trackOutboundCta("live_demo", locale)}
               className="group inline-flex items-center gap-2 font-mono text-micro uppercase tracking-[0.14em] text-muted transition-colors duration-200 hover:text-ink"
             >
               <span>{copy.showcaseOverline}</span>
@@ -188,12 +191,18 @@ export function Home({
       </div>
 
       {/* Act VII — Obsidian Finale (.chamber-dark #08090C) */}
-      <OssSection copy={copy} />
+      <OssSection copy={copy} locale={locale} />
     </main>
   );
 }
 
-function OssSection({ copy }: { copy: EditorialCopy }) {
+function OssSection({
+  copy,
+  locale,
+}: {
+  copy: EditorialCopy;
+  locale: SiteSiteProps["locale"];
+}) {
   const [copyStatus, setCopyStatus] = useState<
     "idle" | "copying" | "copied" | "error"
   >("idle");
@@ -288,6 +297,7 @@ function OssSection({ copy }: { copy: EditorialCopy }) {
             href={GITHUB}
             target="_blank"
             rel="noreferrer"
+            onClick={() => trackOutboundCta("github_star", locale)}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-medium text-ground transition-opacity duration-200 hover:opacity-90"
           >
             <Icon name="star" size={15} />

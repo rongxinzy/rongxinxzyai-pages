@@ -1,4 +1,4 @@
-export const STAR_ENDPOINT = "https://api.github.com/repos/rongxinzy/RongxinAI";
+export const STAR_ENDPOINT = "/api/github";
 export const STAR_CACHE_KEY = "rongxin:github-stars:v1";
 export const STAR_CACHE_TTL_MS = 10 * 60 * 1000;
 export const STAR_FETCH_TIMEOUT_MS = 6000;
@@ -109,8 +109,7 @@ export function fetchGitHubStarCount(options?: {
     try {
       const response = await fetchImpl(STAR_ENDPOINT, {
         headers: {
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
+          Accept: "application/json",
         },
         signal: controller.signal,
       });

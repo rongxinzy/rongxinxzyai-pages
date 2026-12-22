@@ -5,6 +5,7 @@ import { cn } from "../lib/utils";
 import type { SiteLocale } from "../shared/site-types";
 import { findFragmentTarget } from "../shared/site-navigation";
 import { ArticleStarCallout } from "../shared/GitHubStarButton";
+import { useSiteRelease } from "../shared/release";
 import type { BlogPost } from "./types";
 import rawContent from "./generated/content.json";
 
@@ -286,6 +287,7 @@ export function BlogApp() {
   const slug = useMemo(() => currentSlug(locale), [locale]);
   const index = POSTS.findIndex((post) => post.slug === slug);
   const post = index >= 0 ? POSTS[index] : undefined;
+  const { release, releaseStatus } = useSiteRelease();
   const alternateHref = blogHref(
     post ? post.slug : "",
     locale === "en" ? "zh" : "en",
@@ -345,8 +347,8 @@ export function BlogApp() {
       <Footer
         locale={ui.siteLocale}
         copy={copy}
-        release={null}
-        releaseStatus="unavailable"
+        release={release}
+        releaseStatus={releaseStatus}
       />
     </div>
   );
