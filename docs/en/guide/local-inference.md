@@ -2,7 +2,7 @@
 
 Local Inference means running the model directly on your computer instead of sending inference requests to a cloud model service. Seriya supports installing and running local models in GGUF format, and using local models for Chat and agent tasks.
 
-Local Inference is available only in the CPU and CUDA editions. The Windows lite edition does not include the local inference runtime, and the sidebar does not show the **Local Inference** entry. For the differences between editions, see [Installation and Updates](../faq/install.md#which-edition-to-choose).
+Among shipped installers, Local Inference is available only in the Windows x64 CUDA edition (NVIDIA GPU and compatible driver required, no CPU fallback). The macOS `.pkg` and Windows Lite `.exe` installers do not include the local inference runtime, and the sidebar does not show the **Local Inference** entry. macOS Metal local inference, Windows CPU, and Linux builds are source-build or roadmap items. For the differences between editions, see [Installation and Updates](../faq/install.md#which-edition-to-choose).
 
 ## When to Use It
 

@@ -25,13 +25,13 @@ bun run llamacpp:runtime:download
 
 ## Packaging
 
-Installers are built per edition. The environment variable `ZHIYUAN_UPDATE_VARIANT` selects the bundled local inference runtime:
+Source builds can target multiple editions via `ZHIYUAN_UPDATE_VARIANT`. Official release installers currently ship macOS Lite `.pkg`, Windows x64 Lite `.exe`, and Windows x64 CUDA `.exe` (NVIDIA GPU required, no CPU fallback); macOS Metal local inference, Windows CPU, Linux `.deb` / AppImage, and Kylin V11 `.rpm` builds are source-build or roadmap targets:
 
-| Edition | Platforms | Bundled local inference |
-| --- | --- | --- |
-| `lite` | Windows x64 | None |
-| `cpu` | Windows x64, Linux x64, macOS arm64 and x64 | llama.cpp CPU + Vulkan on Windows and Linux, Metal on macOS |
-| `cuda` | Windows x64, Linux x64 | CUDA 12.4 build targeting RTX 40-series GPUs, with CPU fallback |
+| Edition | Targets | Bundled local inference | Release status |
+| --- | --- | --- | --- |
+| `lite` | macOS (arm64, x64), Windows x64 | None | Shipped installer |
+| `cuda` | Windows x64 | NVIDIA CUDA `llama.cpp` (no CPU fallback) | Shipped installer |
+| `cpu` | Windows x64, Linux x64, macOS (arm64, x64) | llama.cpp CPU + Vulkan on Windows/Linux, Metal on macOS | Source build / roadmap |
 
 Common packaging commands:
 

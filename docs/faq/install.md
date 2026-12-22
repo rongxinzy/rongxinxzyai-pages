@@ -6,13 +6,17 @@
 
 | 版本 | 平台 | 适合 |
 | --- | --- | --- |
-| 轻量版（lite） | 仅 Windows | 只使用云端模型，不需要本地推理，安装包最小 |
-| CPU 版 | Windows、macOS（Apple Silicon 与 Intel） | 需要在本机运行 GGUF 模型。Windows 内置 CPU 与 Vulkan 推理，macOS 使用 Metal |
-| CUDA 版 | 仅 Windows | 配备 NVIDIA RTX 40 系列显卡的电脑，内置 CUDA 推理，无法使用显卡时自动回退到 CPU |
+| 标准安装包（`.pkg`，不含本地推理） | macOS（Apple Silicon 与 Intel） | 接入云端或兼容 OpenAI 接口的模型，不含本地推理 |
+| 轻量版（`.exe`） | Windows x64 | 只使用云端或兼容 OpenAI 接口的模型，不含本地推理，安装包体积较小 |
+| CUDA 版（`.exe`） | Windows x64 | 配备兼容 NVIDIA 显卡与驱动的电脑，内置 CUDA 本地推理，不提供 CPU 回退 |
 
-macOS 没有轻量版。所有版本都离线内置所需组件，安装时不需要再下载。
+当前官方安装包均内置离线组件，安装时不需要再联网下载。
 
-首页下载区提供 Windows 轻量版、CPU 版和 CUDA 版三个安装包，在 Windows 卡片上切换版本即可下载；macOS 提供 CPU 版。CUDA 版适用于配备 RTX 40 系列显卡的电脑，显卡不可用时会自动回退到 CPU。按版本分发的安装包从第一个包含多版本构建的发布开始提供，更早的版本只有单一安装包。
+首页下载区提供 macOS（Apple Silicon 与 Intel）`.pkg` 标准安装包，以及 Windows x64 轻量版与 CUDA 版 `.exe` 安装包，可在卡片上切换架构或版本。
+
+### 源码构建与路线图
+
+macOS Metal 本地推理构建、Windows CPU 构建、Linux `.deb` / AppImage 构建与银河麒麟 V11 `.rpm` 安装包当前不作为官方安装包分发，属源码构建目标或路线图项，详见[开发环境](../developer/setup.md)与[路线图](/roadmap/)。
 
 ## Windows
 

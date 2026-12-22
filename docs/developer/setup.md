@@ -25,13 +25,13 @@ bun run llamacpp:runtime:download
 
 ## 打包
 
-安装包按版本区分，由环境变量 `ZHIYUAN_UPDATE_VARIANT` 选择内置的本地推理运行时：
+源码构建可通过环境变量 `ZHIYUAN_UPDATE_VARIANT` 选择不同版本。当前官方发布仅分发 macOS `.pkg`（不含本地推理）、Windows x64 轻量版 `.exe` 与 Windows x64 CUDA 版 `.exe`（需兼容 NVIDIA 显卡，无 CPU 回退）；macOS Metal 本地推理、Windows CPU、Linux `.deb` / AppImage 与银河麒麟 V11 `.rpm` 属源码构建或路线图目标：
 
-| 版本 | 平台 | 内置本地推理 |
-| --- | --- | --- |
-| `lite` | Windows x64 | 无 |
-| `cpu` | Windows x64、Linux x64、macOS arm64 与 x64 | Windows 和 Linux 为 llama.cpp CPU + Vulkan，macOS 为 Metal |
-| `cuda` | Windows x64、Linux x64 | 面向 RTX 40 系列的 CUDA 12.4 构建，附带 CPU 回退 |
+| 版本 | 目标平台 | 内置本地推理 | 发布状态 |
+| --- | --- | --- | --- |
+| `lite` | macOS（arm64、x64）、Windows x64 | 无 | 官方安装包 |
+| `cuda` | Windows x64 | NVIDIA CUDA `llama.cpp`（无 CPU 回退） | 官方安装包 |
+| `cpu` | Windows x64、Linux x64、macOS（arm64、x64） | Windows/Linux 为 CPU + Vulkan，macOS 为 Metal | 源码构建 / 路线图 |
 
 常用打包命令：
 

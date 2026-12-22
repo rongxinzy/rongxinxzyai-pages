@@ -43,12 +43,12 @@ const pages = [
     page: "home",
     path: "/",
     alternatePath: "/en/",
-    title: "知远 — 开源桌面 AI 工作台，在本机运行大模型",
+    title: "知远 — 开源桌面 AI 工作台，支持云端接口与本地推理",
     description:
-      "知远是开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。内置 llama.cpp，在本机运行 GGUF 模型，也可接入兼容 OpenAI 接口的服务。支持 macOS、Windows。",
+      "知远是开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。",
     heroTitle: "你的电脑，就是 AI 工作台。",
     heroLead:
-      "在一个窗口中撰写报告、整理表格和修改代码。知远内置 llama.cpp，在本机运行开源模型。本地推理不向云端发送输入，联网工具按所选服务处理数据。",
+      "在一个窗口中撰写报告、整理表格和修改代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。本地推理不出本机，联网工具按所选服务处理数据。",
     staticAction: "下载知远",
     staticHref: "/#download",
     imageAlt: "知远桌面工作台界面",
@@ -61,12 +61,12 @@ const pages = [
     page: "home",
     path: "/en/",
     alternatePath: "/",
-    title: "Seriya — Local-first desktop AI agent (llama.cpp, GGUF, AGPL)",
+    title: "Seriya — Desktop AI agent, powered by open-source RongxinAI (ZhiYuan Agent)",
     description:
-      "Seriya is an open-source desktop AI agent for reports, spreadsheets and code. Run GGUF models locally with llama.cpp or connect OpenAI-compatible cloud APIs. macOS and Windows.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a desktop AI agent for reports, spreadsheets and code. Ships macOS and Windows Lite installers for cloud APIs, plus Windows x64 CUDA for local llama.cpp GGUF models.",
     heroTitle: "Your desktop, with an intelligent companion.",
     heroLead:
-      "Write reports, organize spreadsheets and edit code in one window. Seriya includes llama.cpp for running open models locally. Local inference does not send inputs to cloud models, while online tools process data through the services you configure.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Write reports, spreadsheets, and code in one window. Use cloud APIs on macOS and Windows, or local llama.cpp models on Windows CUDA.",
     staticAction: "Download Seriya",
     staticHref: "/en/#download",
     imageAlt: "Seriya snowy owl companion mark",
@@ -266,7 +266,9 @@ function renderPage(page) {
       url: canonical,
       inLanguage: page.lang,
       image: pageImage,
-      alternateName: isEnglish ? "Seriya Agent" : "ZhiYuan Agent",
+      alternateName: isEnglish
+        ? ["Seriya Agent", "RongxinAI", "ZhiYuan Agent"]
+        : ["ZhiYuan Agent", "RongxinAI"],
       codeRepository: "https://github.com/rongxinzy/RongxinAI",
       downloadUrl: `${siteUrl}${isEnglish ? "/en/#download" : "/#download"}`,
       applicationCategory: "DeveloperApplication",

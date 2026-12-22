@@ -6,13 +6,17 @@ Download the version for your operating system from the homepage of the official
 
 | Edition | Platforms | Best for |
 | --- | --- | --- |
-| Lite | Windows only | Cloud models only, no local inference; smallest installer |
-| CPU | Windows, macOS (Apple Silicon and Intel) | Running GGUF models locally. Windows bundles CPU and Vulkan inference; macOS uses Metal |
-| CUDA | Windows only | PCs with an NVIDIA RTX 40-series GPU; bundles CUDA inference and falls back to the CPU when the GPU is unavailable |
+| Lite (`.pkg`) | macOS (Apple Silicon and Intel) | Standard macOS installer; cloud or OpenAI-compatible API models only, no local inference |
+| Lite (`.exe`) | Windows x64 | Cloud or OpenAI-compatible API models only, no local inference; smallest Windows installer |
+| CUDA (`.exe`) | Windows x64 | Running GGUF models locally with built-in NVIDIA CUDA `llama.cpp` inference; requires a compatible NVIDIA GPU and driver, with no CPU fallback |
 
-macOS has no lite edition. Every edition bundles its components offline, so installation downloads nothing extra.
+Every shipped installer bundles its components offline, so installation downloads nothing extra.
 
-The homepage download section offers the Windows lite, CPU and CUDA installers; switch editions on the Windows card to download. macOS gets the CPU edition there. The CUDA edition is for PCs with an RTX 40-series GPU and falls back to the CPU when the GPU is unavailable. Per-edition installers are available starting with the first release built with edition support; earlier releases have a single installer per platform.
+The homepage download section offers the macOS Lite `.pkg` (Apple Silicon and Intel) and the Windows x64 Lite and CUDA `.exe` installers; switch editions on the Windows card to download.
+
+### Source builds and roadmap
+
+macOS Metal local inference builds, Windows CPU builds, Linux `.deb` / AppImage builds, and Kylin V11 `.rpm` packages are not shipped as official installers today. They are available as source-build targets or tracked as roadmap items; see [Development Environment](../developer/setup.md) and the [Roadmap](/en/roadmap/).
 
 ## Windows
 

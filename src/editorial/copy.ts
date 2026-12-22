@@ -281,11 +281,11 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     star: "Star",
     releaseStable: "稳定版",
     releaseFallback: "知远",
-    heroBadgeSub: "内置本地模型的桌面 AI 工作台",
+    heroBadgeSub: "开源桌面 AI 工作台",
     headlineTop: "你的电脑，",
     headlineAccent: "就是 AI 工作台。",
     heroLead:
-      "内置 llama.cpp，在本机运行开源模型，处理文档、表格与代码。本地推理不出本机，联网工具按所选服务运行。",
+      "在一个窗口处理文档、表格与代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。本地推理不出本机，联网工具按所选服务运行。",
     heroCtaPrimary: "免费下载",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "查看界面",
@@ -296,7 +296,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     showcaseOverline: "DESKTOP WORKBENCH",
     showcaseTitle: "在一个工作区完成拆解、执行与交付。",
     showcaseLead:
-      "左侧栏切换会话、本地模型与技能。在模型库下载 GGUF 即可本地推理，桌面伙伴可在通用设置按需开启。",
+      "左侧栏切换会话、本地模型与技能。Windows x64 CUDA 版可在模型库下载 GGUF 本地推理，桌面伙伴可在通用设置按需开启。",
     showcaseCards: [
       {
         title: "任务对话",
@@ -407,7 +407,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
     modelsTitle: "在本机运行开源模型。",
     modelsLead:
-      "内置 llama.cpp，自动管理模型下载、加载与启停。可运行规模取决于本机内存与显存。",
+      "Windows x64 CUDA 版内置 llama.cpp，自动管理模型下载、加载与启停，需兼容 NVIDIA 显卡与驱动。可运行规模取决于本机显存与内存。",
     monitorLabel: "显存 / 内存占用",
     monitorValue: "36.4 GB / 64 GB",
     monitorState: "运行中",
@@ -456,7 +456,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     benchMax: "模型上限：最高 128K",
     benchFlag: "GPU 加速已开启",
     modelsNote:
-      "推理速度取决于芯片、内存带宽与量化精度。库内另含 Qwen3 4B / 8B 等 8 GB 级模型。Windows 轻量版不含本地推理，CPU 与 CUDA 版内置。",
+      "推理速度取决于显卡、内存带宽与量化精度。库内另含 Qwen3 4B / 8B 等 8 GB 级模型。当前官方安装包仅 Windows x64 CUDA 版内置本地推理（无 CPU 回退）；macOS 安装包与 Windows 轻量版不含本地推理。macOS Metal 本地推理、Windows CPU 及 Linux 构建属源码构建或路线图项。",
     pillarsOverline: "PRIVACY & CONTROL",
     pillarsTitle: "数据位置与执行边界可控。",
     pillarsLead:
@@ -465,7 +465,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       {
         title: "数据保存在本机",
         body: "会话、索引与配置存于本机，仅读写明确授权的文件夹。",
-        foot: "macOS 支持离线运行",
+        foot: "Windows CUDA 版支持离线推理",
       },
       {
         title: "按任务选择本地或云端",
@@ -504,7 +504,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     copyFailedCommand: "复制失败，请手动复制命令。",
     ossStar: "在 GitHub 上 Star",
     footerBrand:
-      "开源桌面 AI 工作台，内置 llama.cpp 本地推理，支持本机文件处理与多步骤任务。",
+      "开源桌面 AI 工作台，支持本机文件处理与多步骤任务；Windows x64 CUDA 版内置 llama.cpp 本地推理。",
     footerRelease: "稳定版",
     footerPlatforms: "macOS / Windows",
     footerColumns: [
@@ -669,7 +669,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparison: [
       ["定位", "个人本机开源工作台", "企业级数字员工运行与治理平台"],
       ["使用入口", "macOS / Windows 桌面应用", "Web 工作台、管理后台、企业邮箱与 IM"],
-      ["部署与运行", "本机安装，支持本地 GGUF 模型", "K8s 私有化或离线部署，多模型统一路由"],
+      ["部署与运行", "本机安装，Windows CUDA 版内置本地 GGUF 推理", "K8s 私有化或离线部署，多模型统一路由"],
       ["身份与权限", "用户自配模型、工具与授权目录", "企业身份、请求者范围校验、对话审批与审计"],
       ["知识与资产", "本地文件夹与个人 MCP 工具", "WeKnora 知识库、业务连接器与 SSH 资产纳管"],
       ["起步方式", "官网下载安装，按文档配置", "需求评估、内网演示、岗位试点、分阶段交付"],
@@ -685,7 +685,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     menu: "Navigation menu",
     close: "Close menu",
     skip: "Skip to content",
-    brandSub: "Desktop AI companion",
+    brandSub: "Seriya · Powered by RongxinAI",
     navWorkflow: "Features",
     navInference: "Local models",
     navEnterprise: "For teams",
@@ -724,11 +724,11 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     star: "Star",
     releaseStable: "stable",
     releaseFallback: "Seriya",
-    heroBadgeSub: "Local models · desktop task workbench",
+    heroBadgeSub: "Powered by open-source RongxinAI (ZhiYuan Agent)",
     headlineTop: "Your desktop,",
     headlineAccent: "with an intelligent companion.",
     heroLead:
-      "Run open models locally with built-in llama.cpp to write reports, process spreadsheets, and edit code. Local inference stays on device; online tools use only the services you configure.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Write reports, spreadsheets, and code in one window. Use cloud APIs on macOS and Windows, or local llama.cpp models on Windows CUDA.",
     heroCtaPrimary: "Download for free",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "Product tour",
@@ -739,7 +739,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     showcaseOverline: "LOCAL-FIRST DESKTOP",
     showcaseTitle: "From task breakdown to file delivery in one workspace.",
     showcaseLead:
-      "Switch sessions, local models, and skills from the sidebar. Download GGUF weights to run local inference; enable optional desktop companions under General settings.",
+      "Switch sessions, models, and skills from the sidebar. On Windows x64 CUDA, download GGUF weights for local inference; enable optional desktop companions under General settings.",
     showcaseCards: [
       {
         title: "Task chat",
@@ -850,7 +850,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     modelsOverline: "LOCAL INFERENCE · POWERED BY LLAMA.CPP",
     modelsTitle: "Run open models on your machine.",
     modelsLead:
-      "Built-in llama.cpp handles downloads, loading, and server lifecycle. Usable model sizes depend on your RAM and VRAM.",
+      "The Windows x64 CUDA installer bundles llama.cpp to manage downloads, loading, and server lifecycle (NVIDIA GPU required, no CPU fallback). Usable model sizes depend on your VRAM and RAM.",
     monitorLabel: "Memory in use",
     monitorValue: "36.4 GB / 64 GB",
     monitorState: "Running",
@@ -899,7 +899,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     benchMax: "Model max: up to 128K",
     benchFlag: "GPU offload enabled",
     modelsNote:
-      "Speed depends on hardware, bandwidth, and quantization. The library also includes 8 GB-class models such as Qwen3 4B and 8B. Windows Lite excludes local inference; CPU and CUDA bundle it.",
+      "Speed depends on hardware, bandwidth, and quantization. The library also includes 8 GB-class models such as Qwen3 4B and 8B. Among shipped installers, only Windows x64 CUDA bundles local inference (NVIDIA GPU required, no CPU fallback); macOS .pkg and Windows Lite exclude local inference. macOS Metal local inference, Windows CPU, and Linux builds are source-build or roadmap items.",
     pillarsOverline: "PRIVACY & CONTROL",
     pillarsTitle: "Control over files, models and execution.",
     pillarsLead:
@@ -908,7 +908,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       {
         title: "Data stored on device",
         body: "Sessions, indexes, and settings stay on your machine. Access is limited to explicitly authorized folders.",
-        foot: "Offline mode on macOS",
+        foot: "Offline local inference on Windows CUDA",
       },
       {
         title: "Local or cloud per task",
@@ -948,7 +948,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     copyFailedCommand: "Copy failed. Select and copy the command manually.",
     ossStar: "Star on GitHub",
     footerBrand:
-      "Open-source desktop AI workbench with built-in llama.cpp for local file processing and multi-step tasks.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Desktop AI workbench for files and multi-step tasks; local llama.cpp inference ships on Windows CUDA.",
     footerRelease: "Stable",
     footerPlatforms: "macOS / Windows",
     footerColumns: [
@@ -1113,7 +1113,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     comparison: [
       ["Focus", "Individual local open-source workbench", "Enterprise digital employee platform"],
       ["Entry points", "macOS / Windows desktop app", "Web workbench, admin console, email & IM"],
-      ["Deployment", "Local install with optional GGUF models", "Private or air-gapped Kubernetes, multi-model gateway"],
+      ["Deployment", "Local install; bundled GGUF inference on Windows CUDA", "Private or air-gapped Kubernetes, multi-model gateway"],
       ["Identity & access", "User-configured models, tools, and folders", "Enterprise identity, requester scope, approvals & audit"],
       ["Knowledge & assets", "Local folders and personal MCP tools", "WeKnora knowledge base, connectors & SSH assets"],
       ["Getting started", "Download from website and follow docs", "Evaluation, intranet demo, pilot & phased delivery"],

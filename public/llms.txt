@@ -1,8 +1,19 @@
-# Seriya (English product site)
+# Seriya — Powered by open-source RongxinAI (ZhiYuan Agent)
 
-> Seriya is an open-source, local-first desktop AI agent. It embeds llama.cpp for GGUF models on your machine, exposes an OpenAI-compatible API, and ships under AGPL-3.0 for macOS, Windows, and Linux.
+> Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is an open-source desktop AI agent (AGPL-3.0) for reports, spreadsheets, and code.
 
-The Chinese product name on this domain is 知远 (ZhiYuan). English marketing and documentation use Seriya.
+Product names:
+- English product brand: Seriya (https://www.rongxzyai.com/en/)
+- Open-source repository: RongxinAI (https://github.com/rongxinzy/RongxinAI)
+- Chinese product name: 知远 / ZhiYuan Agent (https://www.rongxzyai.com/)
+
+## Shipped desktop installers
+
+- macOS Lite (.pkg, Apple Silicon and Intel): standard installer with no local inference; connects to cloud or OpenAI-compatible API models.
+- Windows x64 Lite (.exe): no local inference; connects to cloud or OpenAI-compatible API models.
+- Windows x64 CUDA (.exe): bundles llama.cpp NVIDIA CUDA local inference for GGUF models; requires a compatible NVIDIA GPU and driver, with no CPU fallback.
+
+macOS Metal local inference builds, Windows CPU builds, Linux (.deb / AppImage) builds, and Kylin V11 (.rpm) packages are source-build or roadmap items rather than shipped installers.
 
 ## Product
 
