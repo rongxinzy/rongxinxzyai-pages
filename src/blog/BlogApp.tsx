@@ -3,6 +3,7 @@ import { Header, Footer } from "../editorial/SiteChrome";
 import { COPY } from "../editorial/copy";
 import { cn } from "../lib/utils";
 import { findFragmentTarget } from "../shared/site-navigation";
+import { ArticleStarCallout } from "../shared/GitHubStarButton";
 import type { BlogPost } from "./types";
 import rawContent from "./generated/content.json";
 
@@ -111,6 +112,7 @@ function PostView({ post, index }: { post: BlogEntry; index: number }) {
         className="docs-prose prose mt-10 max-w-none"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
+      <ArticleStarCallout locale="zh-CN" copy={copy} />
       <nav
         aria-label="博客文章导航"
         className="mt-14 border-t border-hairline pt-8"

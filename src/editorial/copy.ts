@@ -96,6 +96,15 @@ export type EditorialCopy = {
   roadmapStar: string;
   roadmapStarAria: string;
   roadmapStarCountAria: string;
+  articleStarTitle: string;
+  articleStarLead: string;
+  downloadModalOverline: string;
+  downloadModalTitle: string;
+  downloadModalLead: string;
+  downloadModalReleases: string;
+  downloadModalDirectPrefix: string;
+  downloadModalDirectLink: string;
+  downloadModalClose: string;
   roadmapActiveSection: string;
   roadmapDeliveredSection: string;
   roadmapSwitchLabel: string;
@@ -251,6 +260,16 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     roadmapStar: "在 GitHub 上 Star",
     roadmapStarAria: "在 GitHub 上给 RongxinAI 加 Star",
     roadmapStarCountAria: "在 GitHub 上给 RongxinAI 加 Star，当前 {count} 个",
+    articleStarTitle: "知远桌面版已在 GitHub 开源",
+    articleStarLead: "给仓库加 Star，关注后续版本发布与路线图进展。",
+    downloadModalOverline: "开始下载",
+    downloadModalTitle: "安装包已开始下载",
+    downloadModalLead:
+      "安装包正通过浏览器下载。你可以在 GitHub 上给仓库加 Star，或前往 Releases 查看完整版本记录与校验信息。",
+    downloadModalReleases: "查看 GitHub Releases",
+    downloadModalDirectPrefix: "如未自动开始，可",
+    downloadModalDirectLink: "直接下载安装包",
+    downloadModalClose: "关闭弹窗",
     roadmapActiveSection: "推进中",
     roadmapDeliveredSection: "已交付基石",
     roadmapSwitchLabel: "路线图",
@@ -683,6 +702,17 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     roadmapStar: "Star on GitHub",
     roadmapStarAria: "Star RongxinAI on GitHub",
     roadmapStarCountAria: "Star RongxinAI on GitHub, {count} stars",
+    articleStarTitle: "Seriya Desktop is open source on GitHub",
+    articleStarLead:
+      "Star the repository to follow upcoming releases and roadmap updates.",
+    downloadModalOverline: "DOWNLOAD STARTED",
+    downloadModalTitle: "Your download has started",
+    downloadModalLead:
+      "The installer is downloading in your browser. Star the repository on GitHub to follow releases, or inspect release notes and checksums on GitHub Releases.",
+    downloadModalReleases: "View GitHub Releases",
+    downloadModalDirectPrefix: "If the download did not start, ",
+    downloadModalDirectLink: "download directly",
+    downloadModalClose: "Close dialog",
     roadmapActiveSection: "Active & planned",
     roadmapDeliveredSection: "Delivered foundation",
     roadmapSwitchLabel: "Roadmap",
