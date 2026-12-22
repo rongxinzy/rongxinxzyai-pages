@@ -6,7 +6,9 @@ import { loadRoadmap } from "./validate-roadmap.mjs";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://www.rongxzyai.com";
 const zhiyuanImageUrl = `${siteUrl}/product/zhiyuan-workspace.png`;
-const seriyaImageUrl = `${siteUrl}/brand/seriya-owl-scarf-logo.jpg`;
+const seriyaImageUrl = `${siteUrl}/product/zhiyuan-workspace-en.png`;
+const seriyaLogoUrl = `${siteUrl}/brand/seriya-owl-scarf-logo.jpg`;
+const zhiyuanLogoUrl = `${siteUrl}/apple-touch-icon.png`;
 
 const zhiyuanFavicons = `<link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -23,6 +25,14 @@ function escapeHtml(value) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+function serializeJsonLd(data) {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 }
 
 function roadmapItems(milestone) {
@@ -69,7 +79,7 @@ const pages = [
       "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). A local-first desktop AI agent for reports, spreadsheets, and code. Bring your own API key (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API) on macOS and Windows Lite, or run local GGUF models on Windows CUDA.",
     staticAction: "Download Seriya",
     staticHref: "/en/#download",
-    imageAlt: "Seriya snowy owl companion mark",
+    imageAlt: "Seriya desktop AI workspace",
     schemaName: "Seriya",
     imageUrl: seriyaImageUrl,
   },
@@ -106,7 +116,7 @@ const pages = [
       "Seriya Enterprise is a platform for running and governing digital employees. Role-based digital employees, personal companions and end-to-end access controls turn natural requests into auditable deliverables.",
     staticAction: "Discuss a pilot",
     staticHref: "/en/enterprise/#contact",
-    imageAlt: "Seriya snowy owl companion mark",
+    imageAlt: "Seriya desktop AI workspace",
     schemaName: "Seriya Enterprise",
     imageUrl: seriyaImageUrl,
   },
@@ -142,7 +152,7 @@ const pages = [
       "Active tracks and delivered milestones for the open-source desktop app.",
     staticAction: "Star on GitHub",
     staticHref: "https://github.com/rongxinzy/RongxinAI",
-    imageAlt: "Seriya snowy owl companion mark",
+    imageAlt: "Seriya desktop AI workspace",
     schemaName: "Seriya desktop roadmap",
     imageUrl: seriyaImageUrl,
   },
@@ -178,7 +188,7 @@ const pages = [
       "Merged features, interface refinements and stability fixes by date.",
     staticAction: "View roadmap",
     staticHref: "/en/roadmap/",
-    imageAlt: "Seriya snowy owl companion mark",
+    imageAlt: "Seriya desktop AI workspace",
     schemaName: "Seriya desktop changelog",
     imageUrl: seriyaImageUrl,
   },
@@ -238,25 +248,25 @@ function renderPage(page) {
   /** @type {Record<string, unknown>[]} */
   const graph = [];
 
-  if (isEnglish) {
-    graph.push({
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Seriya",
-      legalName: "Beijing Rongxin Zhiyuan Technology Co., Ltd.",
-      url: siteUrl,
-      logo: seriyaImageUrl,
-      sameAs: ["https://github.com/rongxinzy/RongxinAI"],
-    });
-    graph.push({
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      name: "Seriya",
-      url: `${siteUrl}/en/`,
-      inLanguage: "en",
-      publisher: { "@id": `${siteUrl}/#organization` },
-    });
-  }
+  graph.push({
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: siteName,
+    legalName: isEnglish
+      ? "Beijing Rongxin Zhiyuan Technology Co., Ltd."
+      : "北京荣鑫智远科技有限公司",
+    url: siteUrl,
+    logo: isEnglish ? seriyaLogoUrl : zhiyuanLogoUrl,
+    sameAs: ["https://github.com/rongxinzy/RongxinAI"],
+  });
+  graph.push({
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: siteName,
+    url: isEnglish ? `${siteUrl}/en/` : `${siteUrl}/`,
+    inLanguage: page.lang,
+    publisher: { "@id": `${siteUrl}/#organization` },
+  });
 
   if (page.page === "home") {
     graph.push({
@@ -274,16 +284,12 @@ function renderPage(page) {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows 10, Windows 11, macOS",
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
-      ...(isEnglish
-        ? {
-            isAccessibleForFree: true,
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "USD",
-            },
-          }
-        : {}),
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: isEnglish ? "USD" : "CNY",
+      },
     });
   } else {
     graph.push({
@@ -293,7 +299,7 @@ function renderPage(page) {
       url: canonical,
       inLanguage: page.lang,
       image: pageImage,
-      ...(isEnglish ? { isPartOf: { "@id": `${siteUrl}/#website` } } : {}),
+      isPartOf: { "@id": `${siteUrl}/#website` },
     });
   }
 
@@ -308,27 +314,27 @@ function renderPage(page) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     ${themeTags}
-    <meta name="description" content="${page.description}" />
+    <meta name="description" content="${escapeHtml(page.description)}" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${isEnglish ? alternate : canonical}" />
     <link rel="alternate" hreflang="en" href="${isEnglish ? canonical : alternate}" />
     <link rel="alternate" hreflang="x-default" href="${isEnglish ? alternate : canonical}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="${siteName}" />
+    <meta property="og:site_name" content="${escapeHtml(siteName)}" />
     <meta property="og:locale" content="${page.ogLocale}" />
     <meta property="og:locale:alternate" content="${isEnglish ? "zh_CN" : "en_US"}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:title" content="${page.title}" />
-    <meta property="og:description" content="${page.description}" />
+    <meta property="og:title" content="${escapeHtml(page.title)}" />
+    <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:image" content="${pageImage}" />
-    <meta property="og:image:alt" content="${page.imageAlt}" />
+    <meta property="og:image:alt" content="${escapeHtml(page.imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${page.title}" />
-    <meta name="twitter:description" content="${page.description}" />
+    <meta name="twitter:title" content="${escapeHtml(page.title)}" />
+    <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:image" content="${pageImage}" />
     ${isEnglish ? seriyaFavicons : zhiyuanFavicons}
-    <title>${page.title}</title>
-    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+    <title>${escapeHtml(page.title)}</title>
+    <script type="application/ld+json">${serializeJsonLd(jsonLd)}</script>
     <style>
       html, body { margin: 0; background: ${staticBackground}; }
       .marketing-static-shell { min-height: 100vh; max-width: 1180px; margin: 0 auto; padding: 96px 24px; box-sizing: border-box; color: ${staticText}; font: 16px/1.6 "Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
