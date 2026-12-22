@@ -1,0 +1,144 @@
+name: Auto Merge
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review, synchronize]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Auto Merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      (
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        !github.event.pull_request.draft
+      ) || (
+        github.event_name == 'workflow_run' &&
+        github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      )
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      EVENT_NAME: ${{ github.event_name }}
+      PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+    steps:
+      - name: Enable auto-merge or squash-merge after CI succeeds
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Resolve the target PR when triggered by workflow_run.
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            PR_NUMBER=$(gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --state open \
+              --json number,isDraft,headRefOid,headRepository,headRepositoryOwner \
+              --jq '
+                map(
+                  select(
+                    .isDraft == false
+                    and .headRefOid == "'"$HEAD_SHA"'"
+                    and (((.headRepositoryOwner.login // "") + "/" + (.headRepository.name // "")) | ascii_downcase) == ("'"$GITHUB_REPOSITORY"'" | ascii_downcase)
+                  )
+                )
+                | .[0].number // ""
+              ')
+
+            if [ -z "$PR_NUMBER" ]; then
+              echo "No open, non-draft same-repository PR targeting main found for commit $HEAD_SHA. Skipping."
+              exit 0
+            fi
+          fi
+
+          echo "Processing PR #$PR_NUMBER (head: $HEAD_SHA)"
+
+          # Prefer GitHub native auto-merge so branch protection and required checks are enforced.
+          set +e
+          merge_output=$(gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$HEAD_SHA" 2>&1)
+          merge_status=$?
+          set -e
+
+          if [ "$merge_status" -eq 0 ]; then
+            echo "Enabled auto-merge (squash) for PR #$PR_NUMBER."
+            exit 0
+          fi
+
+          echo "gh pr merge --auto output: $merge_output"
+
+          if echo "$merge_output" | grep -qiE "already merged"; then
+            echo "PR #$PR_NUMBER is already merged."
+            exit 0
+          fi
+
+          # When branch protection rules are not configured, GitHub rejects --auto
+          # because the PR is already in a clean mergeable state. Only fall back to
+          # direct squash-merge after verifying CI (build) and all other checks passed.
+          if ! echo "$merge_output" | grep -qiE "clean status|auto.?merge is not (allowed|enabled)"; then
+            echo "::error::Failed to enable auto-merge for PR #$PR_NUMBER."
+            exit "$merge_status"
+          fi
+
+          echo "Auto-merge is not required/available (clean status). Verifying CI checks for $HEAD_SHA before merging..."
+
+          check_runs=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/check-runs?per_page=100" --jq '.check_runs' | jq -s 'add // [] | group_by(.name) | map(max_by(.id))')
+          ci_state=$(echo "$check_runs" | jq -r '
+            map(select(.name == "build"))
+            | if length == 0 then "missing"
+              elif .[0].status != "completed" then "pending"
+              elif .[0].conclusion == "success" then "success"
+              else "failed"
+              end
+          ')
+
+          if [ "$ci_state" = "missing" ] || [ "$ci_state" = "pending" ]; then
+            echo "CI build check is $ci_state for $HEAD_SHA; waiting for CI workflow_run to complete."
+            exit 0
+          fi
+
+          if [ "$ci_state" != "success" ]; then
+            echo "::notice::CI build check did not succeed ($ci_state) for PR #$PR_NUMBER; skipping merge."
+            exit 0
+          fi
+
+          other_pending=$(echo "$check_runs" | jq '[.[] | select(.name != "Auto Merge" and .status != "completed")] | length')
+          other_failed=$(echo "$check_runs" | jq '[.[] | select(.name != "Auto Merge" and .status == "completed" and (.conclusion != "success" and .conclusion != "neutral" and .conclusion != "skipped"))] | length')
+
+          if [ "$other_pending" -gt 0 ]; then
+            echo "Other check runs are still pending ($other_pending) for $HEAD_SHA; skipping merge for now."
+            exit 0
+          fi
+
+          if [ "$other_failed" -gt 0 ]; then
+            echo "::notice::One or more check runs failed ($other_failed) for PR #$PR_NUMBER; refusing to merge."
+            exit 0
+          fi
+
+          commit_status=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${HEAD_SHA}/status")
+          status_count=$(echo "$commit_status" | jq '.total_count')
+          status_state=$(echo "$commit_status" | jq -r '.state')
+
+          if [ "$status_count" -gt 0 ] && [ "$status_state" != "success" ]; then
+            echo "Commit status is '$status_state' ($status_count statuses) for $HEAD_SHA; skipping merge."
+            exit 0
+          fi
+
+          echo "All checks passed for $HEAD_SHA. Squash-merging PR #$PR_NUMBER..."
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$HEAD_SHA"
