@@ -4,6 +4,7 @@ import { COPY } from "../editorial/copy";
 import { cn } from "../lib/utils";
 import { fitSnapshots } from "../lib/appSnapshot";
 import { findFragmentTarget } from "../shared/site-navigation";
+import { ArticleStarCallout } from "../shared/GitHubStarButton";
 import {
   DOCS_NAV,
   DOCS_NAV_EN,
@@ -481,6 +482,7 @@ export function DocsApp() {
                     className="docs-prose prose max-w-none"
                     dangerouslySetInnerHTML={{ __html: page.html }}
                   />
+                  <ArticleStarCallout locale={siteLocale} copy={copy} />
                   <PrevNext route={route} locale={locale} ui={ui} />
                 </>
               ) : (

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type {
   SiteLocale,
   SitePlatform,
@@ -9,6 +10,7 @@ import { GITHUB, type EditorialCopy } from "./copy";
 import { Icon } from "./icons";
 import { cn } from "../lib/utils";
 import { SectionHead } from "./SectionHead";
+import { GitHubStarButton } from "../shared/GitHubStarButton";
 
 type DownloadPlatform = Exclude<SitePlatform, "macosIntel">;
 
@@ -62,6 +64,166 @@ function detectMacArch(): "arm64" | "x64" {
   return "arm64";
 }
 
+type DownloadedInstaller = {
+  label: string;
+  url: string;
+  version?: string;
+};
+
+function DownloadThankYouModal({
+  installer,
+  locale,
+  copy,
+  onClose,
+}: {
+  installer: DownloadedInstaller;
+  locale: SiteLocale;
+  copy: EditorialCopy;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const container = dialogRef.current;
+      if (!container) return;
+      const focusable = Array.from(
+        container.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (
+        event.shiftKey &&
+        (document.activeElement === first ||
+          !container.contains(document.activeElement))
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last ||
+          !container.contains(document.activeElement))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      if (previousFocused?.isConnected) {
+        previousFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [onClose]);
+
+  const modal = (
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+      data-lenis-prevent
+    >
+      <div
+        className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="download-thanks-title"
+        aria-describedby="download-thanks-desc"
+        className="relative z-10 w-full max-w-lg rounded-2xl border border-hairline bg-ground p-6 text-ink shadow-[0_24px_70px_rgb(11_13_18/0.22)] sm:p-8"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <p className="inline-flex items-center gap-2 font-mono text-micro font-medium uppercase tracking-[0.14em] text-accent">
+            <span
+              className="size-1.5 rounded-full bg-accent"
+              aria-hidden="true"
+            />
+            {copy.downloadModalOverline}
+          </p>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label={copy.downloadModalClose}
+            className="-mr-2 -mt-2 inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-mist hover:text-ink"
+          >
+            <Icon name="close" size={18} />
+          </button>
+        </div>
+
+        <h3
+          id="download-thanks-title"
+          className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink"
+        >
+          {copy.downloadModalTitle}
+        </h3>
+
+        <p className="tnum mt-2 font-mono text-caption text-muted">
+          {installer.version
+            ? `${installer.label} · v${installer.version}`
+            : installer.label}
+        </p>
+
+        <p
+          id="download-thanks-desc"
+          className="mt-4 text-sm leading-6 text-muted"
+        >
+          {copy.downloadModalLead}
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <GitHubStarButton locale={locale} copy={copy} variant="solid" />
+          <a
+            href={`${GITHUB}/releases`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-ground px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-mist"
+          >
+            <span>{copy.downloadModalReleases}</span>
+            <Icon name="arrow-forward" size={14} />
+          </a>
+        </div>
+
+        <p className="mt-6 border-t border-hairline pt-4 text-caption text-muted">
+          {copy.downloadModalDirectPrefix}
+          <a
+            href={installer.url}
+            className="font-medium text-accent underline underline-offset-4 hover:text-ink"
+          >
+            {copy.downloadModalDirectLink}
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(modal, document.body);
+}
+
 export function Downloads({
   locale,
   copy,
@@ -77,7 +239,12 @@ export function Downloads({
 }) {
   const [macArch, setMacArch] = useState<"arm64" | "x64">(detectMacArch);
   const [windowsEdition, setWindowsEdition] = useState<WindowsEdition>("lite");
+  const [downloaded, setDownloaded] = useState<DownloadedInstaller | null>(null);
   const editionLabels = WINDOWS_EDITION_LABELS[locale];
+
+  function handleInstallerClick(label: string, url: string) {
+    setDownloaded({ label, url, version: release?.version });
+  }
 
   function windowsArtifactOf(edition: WindowsEdition) {
     if (!release) return undefined;
@@ -358,6 +525,14 @@ export function Downloads({
                       )}
                       href={artifact.url}
                       aria-label={`${copy.headerDownload} ${platform.title} ${platform.detail}`}
+                      onClick={() =>
+                        handleInstallerClick(
+                          platform.id === "macos"
+                            ? `macOS · ${macArch === "arm64" ? "Apple Silicon" : "Intel"} (.pkg)`
+                            : `Windows · ${editionLabels[activeWindowsEdition].name} (.exe)`,
+                          artifact.url,
+                        )
+                      }
                     >
                       <Icon name="download" size={16} />
                       <span>
@@ -376,6 +551,12 @@ export function Downloads({
                         <a
                           className="tnum font-mono text-micro text-muted transition-colors hover:text-ink hover:underline"
                           href={altMacArtifact.url}
+                          onClick={() =>
+                            handleInstallerClick(
+                              `macOS · ${macArch === "arm64" ? "Intel" : "Apple Silicon"} (.pkg)`,
+                              altMacArtifact.url,
+                            )
+                          }
                         >
                           {macArch === "arm64"
                             ? locale === "en"
@@ -400,6 +581,12 @@ export function Downloads({
                                 key={edition}
                                 className="tnum font-mono text-micro text-muted transition-colors hover:text-ink hover:underline"
                                 href={other.url}
+                                onClick={() =>
+                                  handleInstallerClick(
+                                    `Windows · ${editionLabels[edition].name} (.exe)`,
+                                    other.url,
+                                  )
+                                }
                               >
                                 {`${editionLabels[edition].name} · ${(other.size / 1_000_000).toFixed(0)} MB`}
                               </a>
@@ -454,6 +641,15 @@ export function Downloads({
           {copy.signingNote}
         </p>
       </div>
+
+      {downloaded ? (
+        <DownloadThankYouModal
+          installer={downloaded}
+          locale={locale}
+          copy={copy}
+          onClose={() => setDownloaded(null)}
+        />
+      ) : null}
     </section>
   );
 }

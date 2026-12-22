@@ -14,6 +14,7 @@ import { MovingBorderButton } from "../effects/MovingBorder";
 import { BackgroundBeams } from "../effects/BackgroundBeams";
 import { SmoothScroll } from "../effects/SmoothScroll";
 import { SectionHead } from "./SectionHead";
+import { GitHubStarButton } from "../shared/GitHubStarButton";
 
 const PLATFORM_ICONS = ["laptop", "monitor"] as const;
 
@@ -113,6 +114,7 @@ export function Home({
               <Icon name="play" size={15} />
               {copy.heroCtaSecondary}
             </a>
+            <GitHubStarButton locale={locale} copy={copy} variant="hero" />
           </div>
         </div>
 
