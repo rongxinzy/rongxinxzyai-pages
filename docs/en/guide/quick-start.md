@@ -6,10 +6,10 @@ Seriya is a desktop application. On first use, prepare it in this order: downloa
 
 Select the installer matching your system from the [download section on the official website homepage](https://www.rongxzyai.com/#download). The download section reads the latest stable release and provides:
 
-- Windows x64 installers: lite (without local inference), CPU, and CUDA.
-- macOS installer (available for both Apple Silicon and Intel).
+- Windows x64 installers (`.exe`): Lite (no local inference) and CUDA (built-in NVIDIA CUDA local inference; compatible GPU and driver required, no CPU fallback).
+- macOS installer (`.pkg`, Apple Silicon and Intel): standard installer with no local inference (cloud/API models).
 
-The version number, file size, and download URLs shown in the download section update automatically with the current stable release. Windows users who need local inference can pick the CPU edition, or the CUDA edition for PCs with an RTX 40-series GPU (with a CPU fallback when the GPU is unavailable), right in the download section. Per-edition installers are available starting with the first release built with edition support. See [Installation and Updates](../faq/install.md) for the differences between editions.
+The version number, file size, and download URLs shown in the download section update automatically with the current stable release. Windows users who need local GGUF inference can pick the CUDA edition right in the download section. macOS Metal local inference, Windows CPU, and Linux builds are source-build or roadmap items. See [Installation and Updates](../faq/install.md) for the differences between editions.
 
 ## Installation
 
@@ -19,7 +19,7 @@ If the system asks you to confirm the source or permissions, first confirm the i
 
 ## First Launch
 
-The Windows installer has a single page: confirm the install location, check the box to agree to the license, and click **Install**. Keep the **Install local inference components** switch off: the CPU and CUDA editions already include the local inference runtime, and the lite edition does not provide local inference. The installer UI relies on the system WebView2 and prompts you if it is missing.
+The Windows installer has a single page: confirm the install location, check the box to agree to the license, and click **Install**. Keep the **Install local inference components** switch off: the CUDA edition already bundles the NVIDIA CUDA local inference runtime, and the Lite edition does not provide local inference. The installer UI relies on the system WebView2 and prompts you if it is missing.
 
 ![Seriya installation options](../assets/guide/quick-start/installer-options.png)
 

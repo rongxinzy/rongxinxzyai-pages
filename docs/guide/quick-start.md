@@ -6,10 +6,10 @@
 
 请从[官网首页的下载区域](https://www.rongxzyai.com/#download)选择与你的系统相匹配的安装包。当前下载区会读取最新的稳定版本，并提供：
 
-- Windows x64 安装包：轻量版（不含本地推理）、CPU 版和 CUDA 版。
-- macOS 安装包（提供 Apple Silicon 与 Intel 架构）。
+- Windows x64 安装包（`.exe`）：轻量版（不含本地推理）和 CUDA 版（内置 NVIDIA CUDA 本地推理，需兼容显卡与驱动，不提供 CPU 回退）。
+- macOS 安装包（`.pkg`，提供 Apple Silicon 与 Intel 架构）：标准安装包，不含本地推理（接入云端或 API 模型）。
 
-下载区显示的版本号、文件大小和下载地址会随当前稳定版本自动更新。需要本地推理的 Windows 用户可在下载区直接选择 CPU 版，或适用于 RTX 40 系列显卡电脑的 CUDA 版（显卡不可用时回退到 CPU）。按版本分发的安装包从第一个包含多版本构建的发布开始提供。各版本的区别见[安装与更新](../faq/install.md)。
+下载区显示的版本号、文件大小和下载地址会随当前稳定版本自动更新。需要本机运行 GGUF 模型的 Windows 用户可在下载区选择 CUDA 版。macOS Metal 本地推理、Windows CPU 及 Linux 构建属源码构建或路线图项。各版本的区别见[安装与更新](../faq/install.md)。
 
 ## 安装
 
@@ -19,7 +19,7 @@
 
 ## 第一次启动
 
-Windows 安装器只有一页：确认安装位置，勾选同意许可协议，点击「安装」。「安装本地推理组件」开关保持关闭即可：CPU 版和 CUDA 版已内置本地推理运行时，轻量版不提供本地推理。安装界面依赖系统的 WebView2，缺失时安装器会提示。
+Windows 安装器只有一页：确认安装位置，勾选同意许可协议，点击「安装」。「安装本地推理组件」开关保持关闭即可：CUDA 版已内置本地推理运行时，轻量版不提供本地推理。安装界面依赖系统的 WebView2，缺失时安装器会提示。
 
 ![知远安装选项](../assets/guide/quick-start/installer-options.png)
 

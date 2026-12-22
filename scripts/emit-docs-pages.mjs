@@ -29,7 +29,7 @@ const LOCALES = [
     hrefLang: "en",
     defaultTitle: "Seriya Docs",
     defaultDescription:
-      "Install, use, and develop with Seriya — local-first desktop AI agent with llama.cpp, GGUF models, and an OpenAI-compatible API.",
+      "Install, use, and develop with Seriya, powered by open-source RongxinAI (ZhiYuan Agent) — desktop AI agent with cloud APIs on macOS and Windows and local llama.cpp GGUF inference on Windows CUDA.",
     siteName: "Seriya",
     pathPrefix: "/en/docs/",
     alternatePrefix: "/docs/",

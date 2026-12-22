@@ -1,12 +1,12 @@
 ---
 title: What Is Seriya
-description: Seriya is an open-source, local-first desktop AI agent. It runs on your computer with llama.cpp GGUF models, Skills, tools, and an OpenAI-compatible API.
+description: Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a desktop AI agent for reports, spreadsheets, and code with cloud APIs on macOS and Windows and local llama.cpp GGUF inference on Windows CUDA.
 alternateRoute: guide/what-is-zhiyuan
 ---
 
 # What Is Seriya
 
-Seriya is an open-source, local-first desktop AI agent developed by Beijing Rongxin Zhiyuan. It runs on your computer and connects files, the terminal, models, Skills, and tools to help you push a goal through to a deliverable result.
+Seriya, powered by open-source [RongxinAI (ZhiYuan Agent)](https://github.com/rongxinzy/RongxinAI), is a desktop AI agent developed by Beijing Rongxin Zhiyuan. It runs on your computer and connects files, the terminal, models, Skills, and tools to help you push a goal through to a deliverable result.
 
 Seriya is not a chat tool that only answers questions, nor does it simply forward questions to a model. It can understand tasks, break them into steps, call tools, process materials, and show progress during execution. Whether a tool operation needs your confirmation is decided by the permission mode in the task input area; see [Creating and Running Tasks](./tasks.md#permission-modes).
 
@@ -27,7 +27,7 @@ You can look up usage by task type in the [Capabilities Guide](../capabilities/i
 
 ## What Local-First Means
 
-Seriya stores conversations, configuration, and task metadata locally, and provides local model options. You can also install and run GGUF models to bring model inference into your own working environment.
+Seriya stores conversations, configuration, and task metadata locally. Among shipped installers, Windows x64 CUDA bundles `llama.cpp` for running GGUF models locally (NVIDIA GPU required, no CPU fallback); macOS `.pkg` and Windows Lite `.exe` connect to cloud or OpenAI-compatible API models. macOS Metal local inference, Windows CPU, and Linux builds are source-build or roadmap items.
 
 Whether to use cloud models and which materials are sent to external services depend on your model and tool configuration. Before processing sensitive materials, confirm the data scope and how it is used.
 
