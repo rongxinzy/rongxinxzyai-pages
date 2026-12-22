@@ -281,11 +281,11 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     star: "Star",
     releaseStable: "稳定版",
     releaseFallback: "知远",
-    heroBadgeSub: "开源桌面 AI 工作台",
+    heroBadgeSub: "本地优先的开源桌面 AI 工作台",
     headlineTop: "你的电脑，",
     headlineAccent: "就是 AI 工作台。",
     heroLead:
-      "在一个窗口处理文档、表格与代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。本地推理不出本机，联网工具按所选服务运行。",
+      "在一个窗口处理文档、表格与代码。本地优先，自带 DeepSeek、OpenAI、Anthropic、OpenRouter 或任意兼容 OpenAI 接口的 API Key，或在 Windows x64 CUDA 版运行本地 GGUF 模型。macOS 与 Windows 轻量版使用云端接口，本地推理不出本机。",
     heroCtaPrimary: "免费下载",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "查看界面",
@@ -463,13 +463,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       "限定文件读写目录，按任务切换本地或云端模型，执行前核对工具参数。",
     principles: [
       {
-        title: "数据保存在本机",
-        body: "会话、索引与配置存于本机，仅读写明确授权的文件夹。",
-        foot: "Windows CUDA 版支持离线推理",
+        title: "本地优先，数据留在本机",
+        body: "会话、索引与配置默认保存在本机，仅读写明确授权的文件夹。",
+        foot: "Windows CUDA 版支持离线本地推理",
       },
       {
-        title: "按任务选择本地或云端",
-        body: "敏感资料走本地模型。需更大参数量时，接入兼容 OpenAI 接口的云端服务。",
+        title: "自带 API Key 或本地模型",
+        body: "自带 DeepSeek、OpenAI、Anthropic、OpenRouter 或任意兼容 OpenAI 接口的 API Key；需离线运行时，在 Windows x64 CUDA 版加载本地 GGUF 模型。",
         foot: "API 密钥加密存储于本机",
       },
       {
@@ -480,7 +480,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     ],
     downloadOverline: "DOWNLOAD",
     downloadTitle: "下载知远",
-    downloadLead: "按系统选择安装包，配置本地或云端模型后即可开始。",
+    downloadLead: "按系统选择安装包，接入自带 API Key 或配置本地 GGUF 模型后开始使用。",
     downloadAssurance: "Certum 与 Apple 代码签名 · SHA-256 校验",
     sizeLabel: "大小",
     releases: "版本记录",
@@ -504,7 +504,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     copyFailedCommand: "复制失败，请手动复制命令。",
     ossStar: "在 GitHub 上 Star",
     footerBrand:
-      "开源桌面 AI 工作台，支持本机文件处理与多步骤任务；Windows x64 CUDA 版内置 llama.cpp 本地推理。",
+      "本地优先的开源桌面 AI 工作台，支持自带 API Key 与多步骤本机任务；Windows x64 CUDA 版内置 llama.cpp 本地推理。",
     footerRelease: "稳定版",
     footerPlatforms: "macOS / Windows",
     footerColumns: [
@@ -728,7 +728,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     headlineTop: "Your desktop,",
     headlineAccent: "with an intelligent companion.",
     heroLead:
-      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Write reports, spreadsheets, and code in one window. Use cloud APIs on macOS and Windows, or local llama.cpp models on Windows CUDA.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). A local-first desktop AI agent for reports, spreadsheets, and code. Bring your own API key (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API) on macOS and Windows Lite, or run local GGUF models on Windows CUDA.",
     heroCtaPrimary: "Download for free",
     agplChip: "AGPL-3.0",
     heroCtaSecondary: "Product tour",
@@ -906,13 +906,13 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
       "Scope directory access, pick local or cloud models per task, and review tool arguments before execution.",
     principles: [
       {
-        title: "Data stored on device",
+        title: "Local-first, stored on device",
         body: "Sessions, indexes, and settings stay on your machine. Access is limited to explicitly authorized folders.",
         foot: "Offline local inference on Windows CUDA",
       },
       {
-        title: "Local or cloud per task",
-        body: "Keep sensitive files on local models. Connect any OpenAI-compatible API when you need larger cloud models.",
+        title: "Bring your own API key or local models",
+        body: "Connect DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API. For offline inference, run local GGUF models on Windows x64 CUDA.",
         foot: "API keys encrypted on disk",
       },
       {
@@ -924,7 +924,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     downloadOverline: "DOWNLOAD",
     downloadTitle: "Download Seriya",
     downloadLead:
-      "Pick your OS installer, configure a local or cloud model, and start.",
+      "Pick your OS installer, add your own API key or load a local GGUF model, and start.",
     downloadAssurance: "Certum & Apple code-signed · SHA-256 verified",
     sizeLabel: "Size",
     releases: "Release notes",
@@ -948,7 +948,7 @@ export const COPY: Record<SiteLocale, EditorialCopy> = {
     copyFailedCommand: "Copy failed. Select and copy the command manually.",
     ossStar: "Star on GitHub",
     footerBrand:
-      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Desktop AI workbench for files and multi-step tasks; local llama.cpp inference ships on Windows CUDA.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Local-first desktop AI agent for files and multi-step tasks; supports BYOK cloud APIs and bundled llama.cpp GGUF inference on Windows CUDA.",
     footerRelease: "Stable",
     footerPlatforms: "macOS / Windows",
     footerColumns: [

@@ -43,12 +43,12 @@ const pages = [
     page: "home",
     path: "/",
     alternatePath: "/en/",
-    title: "知远 — 开源桌面 AI 工作台，支持云端接口与本地推理",
+    title: "知远 — 本地优先的开源桌面 AI 工作台，支持自带 API Key 与本地模型",
     description:
-      "知远是开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。",
+      "知远是本地优先的开源桌面 AI 工作台，用于撰写报告、整理表格和修改代码。支持自带 DeepSeek、OpenAI、Anthropic、OpenRouter 等云端 API Key；Windows x64 CUDA 版内置 llama.cpp 本地 GGUF 推理，macOS 与 Windows 轻量版使用云端接口。",
     heroTitle: "你的电脑，就是 AI 工作台。",
     heroLead:
-      "在一个窗口中撰写报告、整理表格和修改代码。macOS 与 Windows 轻量版接入云端接口，Windows x64 CUDA 版内置 llama.cpp 本地推理。本地推理不出本机，联网工具按所选服务处理数据。",
+      "在一个窗口中撰写报告、整理表格和修改代码。本地优先，支持自带 DeepSeek、OpenAI、Anthropic、OpenRouter 或任意兼容 OpenAI 接口的 API Key，或在 Windows x64 CUDA 版运行本地 GGUF 模型。macOS 与 Windows 轻量版使用云端接口，本地推理不出本机。",
     staticAction: "下载知远",
     staticHref: "/#download",
     imageAlt: "知远桌面工作台界面",
@@ -61,12 +61,12 @@ const pages = [
     page: "home",
     path: "/en/",
     alternatePath: "/",
-    title: "Seriya — Desktop AI agent, powered by open-source RongxinAI (ZhiYuan Agent)",
+    title: "Seriya — Local-first desktop AI agent, powered by open-source RongxinAI (ZhiYuan Agent)",
     description:
-      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a desktop AI agent for reports, spreadsheets and code. Ships macOS and Windows Lite installers for cloud APIs, plus Windows x64 CUDA for local llama.cpp GGUF models.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a local-first desktop AI agent for reports, spreadsheets, and code. Bring your own API key (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API) on macOS and Windows Lite, or run local GGUF models with llama.cpp on Windows x64 CUDA.",
     heroTitle: "Your desktop, with an intelligent companion.",
     heroLead:
-      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). Write reports, spreadsheets, and code in one window. Use cloud APIs on macOS and Windows, or local llama.cpp models on Windows CUDA.",
+      "Seriya, powered by open-source RongxinAI (ZhiYuan Agent). A local-first desktop AI agent for reports, spreadsheets, and code. Bring your own API key (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API) on macOS and Windows Lite, or run local GGUF models on Windows CUDA.",
     staticAction: "Download Seriya",
     staticHref: "/en/#download",
     imageAlt: "Seriya snowy owl companion mark",

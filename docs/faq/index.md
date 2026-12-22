@@ -6,7 +6,7 @@
 
 ## 常见情况
 
-- **免费模型提示额度已用完**：免费模型有每日额度，次日恢复。也可以[添加云端模型](../guide/model/cloud.md)或[使用本地模型](../guide/model/local.md)。
+- **尚未配置模型或无法发送任务**：在「设置 → 模型」中自带 API Key [添加云端模型](../guide/model/cloud.md)（支持 DeepSeek、OpenAI、Anthropic、OpenRouter 或兼容 OpenAI 的接口），或在 Windows x64 CUDA 版[加载本地 GGUF 模型](../guide/model/local.md)。
 - **本地模型无法用于任务**：用于智能体任务的本地模型需要至少 32K 上下文，请在「本地推理」中调大上下文长度后重新加载。
 - **侧边栏没有「本地推理」**：当前安装的是 macOS `.pkg` 或 Windows 轻量版。需要官方内置本地推理请使用 Windows x64 CUDA 版（需兼容 NVIDIA 显卡，无 CPU 回退），见[安装与更新](./install.md#选择哪个版本)。
 - **IM 机器人收不到消息**：在「设置 → IM 机器人」中运行连通性诊断。群聊中通常需要 @机器人。

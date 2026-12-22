@@ -31,7 +31,7 @@ Windows 安装器只有一页：确认安装位置，勾选同意许可协议，
 
 建议按下面的顺序完成准备：
 
-1. 确认模型。知远内置「知远」服务商的免费模型（ZhiYuan Free），联网即可使用，无需 API Key。免费模型有每日额度，用完后应用会提示次日再试。也可以在设置中接入 [DeepSeek](./model/cloud.md) 等云端模型，或[使用本地模型](./model/local.md)。
+1. 配置模型。在「设置 → 模型」中自带 API Key 接入 [DeepSeek、OpenAI、Anthropic、OpenRouter 等云端或兼容 OpenAI 接口的模型](./model/cloud.md)；如使用 Windows x64 CUDA 版，也可以[下载并加载本地 GGUF 模型](./model/local.md)。
 2. 创建一个[工作页面](./first-work-page.md)。
 3. 用一个简单任务确认模型可以正常响应。
 

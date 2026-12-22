@@ -1,17 +1,22 @@
 # Seriya — Powered by open-source RongxinAI (ZhiYuan Agent)
 
-> Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is an open-source desktop AI agent (AGPL-3.0) for reports, spreadsheets, and code.
+> Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a local-first, open-source desktop AI agent (AGPL-3.0) for reports, spreadsheets, and code.
 
 Product names:
 - English product brand: Seriya (https://www.rongxzyai.com/en/)
 - Open-source repository: RongxinAI (https://github.com/rongxinzy/RongxinAI)
 - Chinese product name: 知远 / ZhiYuan Agent (https://www.rongxzyai.com/)
 
+## Model configuration
+
+- Bring Your Own API Key (BYOK): connect DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API. API keys are encrypted on disk.
+- Local models: run local GGUF models via bundled `llama.cpp` inference on Windows x64 CUDA (NVIDIA GPU required, no CPU fallback).
+
 ## Shipped desktop installers
 
-- macOS Lite (.pkg, Apple Silicon and Intel): standard installer with no local inference; connects to cloud or OpenAI-compatible API models.
-- Windows x64 Lite (.exe): no local inference; connects to cloud or OpenAI-compatible API models.
-- Windows x64 CUDA (.exe): bundles llama.cpp NVIDIA CUDA local inference for GGUF models; requires a compatible NVIDIA GPU and driver, with no CPU fallback.
+- macOS Lite (.pkg, Apple Silicon and Intel): standard installer with no local inference; uses BYOK cloud or OpenAI-compatible API models.
+- Windows x64 Lite (.exe): no local inference; uses BYOK cloud or OpenAI-compatible API models.
+- Windows x64 CUDA (.exe): bundles llama.cpp NVIDIA CUDA local inference for GGUF models; requires a compatible NVIDIA GPU and driver, with no CPU fallback (also supports BYOK cloud APIs).
 
 macOS Metal local inference builds, Windows CPU builds, Linux (.deb / AppImage) builds, and Kylin V11 (.rpm) packages are source-build or roadmap items rather than shipped installers.
 

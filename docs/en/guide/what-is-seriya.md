@@ -1,6 +1,6 @@
 ---
 title: What Is Seriya
-description: Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a desktop AI agent for reports, spreadsheets, and code with cloud APIs on macOS and Windows and local llama.cpp GGUF inference on Windows CUDA.
+description: Seriya, powered by open-source RongxinAI (ZhiYuan Agent), is a local-first desktop AI agent for reports, spreadsheets, and code. Bring your own API key on macOS and Windows Lite, or run local llama.cpp GGUF models on Windows CUDA.
 alternateRoute: guide/what-is-zhiyuan
 ---
 
@@ -44,7 +44,7 @@ A task usually goes through the following process:
 ## Basic Concepts
 
 - **Work Page**: the main working area that holds tasks, materials, context, and results. Seriya offers Work and Chat modes: Work mode handles multi-step tasks, and Chat mode handles everyday Q&A.
-- **Model**: the model responsible for understanding tasks and generating results. Seriya ships with a free built-in model, and you can also configure cloud models or local models.
+- **Model**: the model responsible for understanding tasks and generating results. Bring your own API key (DeepSeek, OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API), or run local GGUF models on the Windows x64 CUDA edition.
 - **Skills**: reusable capabilities for specific types of work. Seriya ships with dozens of built-in Skills covering office work, research, writing, marketing, data, and coding, and also supports creating custom Skills.
 - **Tools**: capabilities that help Seriya search, read and write files, run commands, or complete other work.
 - **MCP**: an extension mechanism for connecting external tool services or internal services.
