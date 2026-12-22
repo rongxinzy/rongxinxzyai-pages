@@ -8,6 +8,7 @@ import clientSource from '../client-demo/client-source.json';
 import { DemoMessage, readDemoMessage } from '../live-demo/constants';
 import { Icon } from './icons';
 import { SectionHead } from './SectionHead';
+import { trackOutboundCta } from '../shared/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,7 @@ export function Showcase({ copy, locale }: { copy: EditorialCopy; locale: SiteLo
 
   function toggleFullscreen() {
     if (!isFullscreen) {
+      trackOutboundCta('live_demo', locale);
       if (windowRef.current?.requestFullscreen && document.fullscreenEnabled) {
         windowRef.current.requestFullscreen().catch(() => {
           setIsFullscreen(true);

@@ -16,6 +16,7 @@ await build({
   logLevel: "silent",
 });
 const {
+  STAR_ENDPOINT,
   STAR_CACHE_KEY,
   STAR_CACHE_TTL_MS,
   fetchGitHubStarCount,
@@ -156,4 +157,21 @@ test("handles sessionStorage throwing without failing fetch", async () => {
     storage: throwingStorage,
   });
   assert.equal(count, 88);
+});
+
+test("fetches from first-party /api/github endpoint instead of api.github.com directly", async () => {
+  resetStarCountCacheForTests();
+  const storage = createMemoryStorage();
+  let requestedUrl = "";
+
+  assert.equal(STAR_ENDPOINT, "/api/github");
+  const count = await fetchGitHubStarCount({
+    fetchImpl: async (url) => {
+      requestedUrl = String(url);
+      return new Response(JSON.stringify({ stargazers_count: 321 }), { status: 200 });
+    },
+    storage,
+  });
+  assert.equal(count, 321);
+  assert.equal(requestedUrl, "/api/github");
 });

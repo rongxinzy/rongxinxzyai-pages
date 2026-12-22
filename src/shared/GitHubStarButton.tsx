@@ -3,6 +3,7 @@ import type { EditorialCopy } from "../editorial/copy";
 import { GITHUB } from "../editorial/copy";
 import { cn } from "../lib/utils";
 import type { SiteLocale } from "./site-types";
+import { trackOutboundCta } from "./analytics";
 import { fetchGitHubStarCount, readCachedStarCount } from "./github-stars";
 
 export function GitHubMark({ size = 16 }: { size?: number }) {
@@ -60,6 +61,10 @@ export function GitHubStarButton({
       ? copy.roadmapStarAria
       : copy.roadmapStarCountAria.replace("{count}", formattedCount);
 
+  const onStarClick = () => {
+    trackOutboundCta("github_star", locale);
+  };
+
   if (variant === "header") {
     return (
       <a
@@ -67,6 +72,7 @@ export function GitHubStarButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
+        onClick={onStarClick}
         className={cn(
           "inline-flex shrink-0 items-stretch overflow-hidden rounded-full border border-hairline bg-ground/80 text-[13px] font-medium text-ink transition-colors duration-200 ease-out hover:border-ink/25 hover:bg-mist/80",
           className,
@@ -99,6 +105,7 @@ export function GitHubStarButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
+        onClick={onStarClick}
         className={cn(
           "inline-flex shrink-0 items-stretch overflow-hidden rounded-full border border-hairline bg-ground/75 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/30 hover:bg-surface",
           className,
@@ -127,6 +134,7 @@ export function GitHubStarButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
+      onClick={onStarClick}
     >
       <span className="inline-flex items-center gap-2 px-4 py-2.5">
         <GitHubMark size={16} />

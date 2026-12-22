@@ -5,6 +5,7 @@ import { cn } from "../lib/utils";
 import { fitSnapshots } from "../lib/appSnapshot";
 import { findFragmentTarget } from "../shared/site-navigation";
 import { ArticleStarCallout } from "../shared/GitHubStarButton";
+import { useSiteRelease } from "../shared/release";
 import {
   DOCS_NAV,
   DOCS_NAV_EN,
@@ -321,6 +322,7 @@ export function DocsApp() {
     ? CONTENT[locale][route]
     : undefined;
   const isHome = route === "";
+  const { release, releaseStatus } = useSiteRelease();
   const [menuOpen, setMenuOpen] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
@@ -505,7 +507,7 @@ export function DocsApp() {
             </aside>
           </div>
         </div>
-        <Footer locale={siteLocale} copy={copy} release={null} releaseStatus="unavailable" />
+        <Footer locale={siteLocale} copy={copy} release={release} releaseStatus={releaseStatus} />
       </div>
       {menuOpen ? (
         <div className="fixed inset-0 z-[60] lg:hidden">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { SiteLocale, SitePage, SiteRelease } from "../shared/site-types";
 import { cn } from "../lib/utils";
 import { GitHubStarButton } from "../shared/GitHubStarButton";
+import { trackOutboundCta } from "../shared/analytics";
 import { GITHUB, isEnglish, type EditorialCopy } from "./copy";
 import { Icon } from "./icons";
 
@@ -373,6 +374,11 @@ export function Footer({
                   <a
                     key={link.label}
                     href={link.href}
+                    onClick={
+                      link.href.startsWith(GITHUB)
+                        ? () => trackOutboundCta("github_repo", locale)
+                        : undefined
+                    }
                     className="py-1 text-sm text-ink/80 transition-colors duration-200 hover:text-ink"
                   >
                     {link.label}
@@ -393,6 +399,11 @@ export function Footer({
                 ) : null}
                 <a
                   href={legalLinks[index]}
+                  onClick={
+                    legalLinks[index].startsWith(GITHUB)
+                      ? () => trackOutboundCta("github_repo", locale)
+                      : undefined
+                  }
                   className="transition-colors duration-200 hover:text-ink"
                 >
                   {label}

@@ -11,6 +11,7 @@ import { Icon } from "./icons";
 import { cn } from "../lib/utils";
 import { SectionHead } from "./SectionHead";
 import { GitHubStarButton } from "../shared/GitHubStarButton";
+import { trackOutboundCta } from "../shared/analytics";
 
 type DownloadPlatform = Exclude<SitePlatform, "macosIntel">;
 
@@ -200,6 +201,7 @@ function DownloadThankYouModal({
             href={`${GITHUB}/releases`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundCta("github_repo", locale)}
             className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-ground px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-mist"
           >
             <span>{copy.downloadModalReleases}</span>
@@ -211,6 +213,7 @@ function DownloadThankYouModal({
           {copy.downloadModalDirectPrefix}
           <a
             href={installer.url}
+            onClick={() => trackOutboundCta("installer_download", locale)}
             className="font-medium text-accent underline underline-offset-4 hover:text-ink"
           >
             {copy.downloadModalDirectLink}
@@ -243,6 +246,7 @@ export function Downloads({
   const editionLabels = WINDOWS_EDITION_LABELS[locale];
 
   function handleInstallerClick(label: string, url: string) {
+    trackOutboundCta("installer_download", locale);
     setDownloaded({ label, url, version: release?.version });
   }
 
@@ -360,6 +364,7 @@ export function Downloads({
         <a
           className="group inline-flex items-center gap-1.5 text-caption font-medium text-accent transition-colors hover:text-ink"
           href={`${GITHUB}/releases`}
+          onClick={() => trackOutboundCta("github_repo", locale)}
         >
           {copy.releases}
           <Icon
@@ -604,6 +609,7 @@ export function Downloads({
                   <a
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                     href={`${GITHUB}/releases`}
+                    onClick={() => trackOutboundCta("github_repo", locale)}
                   >
                     {release ? copy.noPlatform : copy.releases}
                   </a>
